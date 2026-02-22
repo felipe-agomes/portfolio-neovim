@@ -1,6 +1,5 @@
 import {
   Send,
-  Terminal,
   MessageSquare,
   User,
   AtSign,
@@ -43,12 +42,13 @@ export function Contact() {
 
           <form className="space-y-6">
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+              <label htmlFor="input_yourName" className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
                 Your Name
               </label>
               <div className="flex items-center gap-3">
                 <User className="w-4 h-4 text-[#7aa2f7]" />
                 <input
+                  id="input_yourName"
                   type="text"
                   placeholder="name"
                   className="bg-transparent border-none outline-none text-[#a9b1d6] w-full text-sm font-mono placeholder-[#565f89]"
@@ -57,12 +57,13 @@ export function Contact() {
             </div>
 
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+              <label htmlFor="input_yourEmail" className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
                 Your Email
               </label>
               <div className="flex items-center gap-3">
                 <AtSign className="w-4 h-4 text-[#7aa2f7]" />
                 <input
+                  id="input_yourEmail"
                   type="email"
                   placeholder="email"
                   className="bg-transparent border-none outline-none text-[#a9b1d6] w-full text-sm font-mono placeholder-[#565f89]"
@@ -71,12 +72,13 @@ export function Contact() {
             </div>
 
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+              <label htmlFor="textarea_message" className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
                 Message
               </label>
               <div className="flex items-start gap-3">
                 <MessageSquare className="w-4 h-4 text-[#7aa2f7] mt-1" />
                 <textarea
+                  id="textarea_message"
                   rows={4}
                   placeholder="Send me a message..."
                   className="bg-transparent border-none outline-none text-[#a9b1d6] w-full text-sm font-mono placeholder-[#565f89] resize-none"
@@ -96,14 +98,8 @@ export function Contact() {
       </div>
 
       <div className="flex items-center justify-center gap-8 text-[#565f89]">
-        <a href="#" className="hover:text-[#7aa2f7] transition-colors">
-          <Terminal className="w-6 h-6" />
-        </a>
-        <a href="#" className="hover:text-[#7aa2f7] transition-colors">
+        <a href="https://github.com/felipe-agomes" target="_blank" rel="noopener noreferrer" className="hover:text-[#7aa2f7] transition-colors">
           <Github className="w-6 h-6" />
-        </a>
-        <a href="#" className="hover:text-[#7aa2f7] transition-colors">
-          <AtSign className="w-6 h-6" />
         </a>
       </div>
     </div>

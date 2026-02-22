@@ -6,7 +6,6 @@ import { Statusline } from "./Statusline";
 export function Layout() {
   return (
     <div className="flex flex-col h-screen w-full bg-[#1a1b26] text-[#a9b1d6] font-mono select-none relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.02),rgba(0,255,0,0.01),rgba(0,0,255,0.02))] bg-[length:100%_2px,3px_100%] z-50 opacity-20"></div>
       <Tabline />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
