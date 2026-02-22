@@ -1,26 +1,41 @@
 import { useLocation } from "react-router";
-import { GitBranch, GitCommit, Settings, Terminal, MapPin, Hash } from "lucide-react";
+import {
+  GitBranch,
+  Settings,
+  Terminal,
+  Hash,
+} from "lucide-react";
 
 export function Statusline() {
   const location = useLocation();
 
   const getFileName = () => {
     switch (location.pathname) {
-      case '/': return 'about_me.md';
-      case '/projects': return 'portfolio.js';
-      case '/skills': return 'skills.json';
-      case '/contact': return 'contact.sh';
-      default: return 'unknown';
+      case "/":
+        return "about_me.md";
+      case "/projects":
+        return "portfolio.js";
+      case "/skills":
+        return "skills.json";
+      case "/contact":
+        return "contact.sh";
+      default:
+        return "unknown";
     }
   };
 
   const getFileType = () => {
     switch (location.pathname) {
-      case '/': return 'markdown';
-      case '/projects': return 'javascript';
-      case '/skills': return 'json';
-      case '/contact': return 'shell';
-      default: return 'text';
+      case "/":
+        return "markdown";
+      case "/projects":
+        return "javascript";
+      case "/skills":
+        return "json";
+      case "/contact":
+        return "shell";
+      default:
+        return "text";
     }
   };
 
@@ -29,7 +44,7 @@ export function Statusline() {
       <div className="bg-[#7aa2f7] text-[#16161e] px-3 h-full flex items-center uppercase tracking-tighter">
         NORMAL
       </div>
-      
+
       <div className="bg-[#3b4261] text-[#7aa2f7] px-3 h-full flex items-center gap-2">
         <GitBranch className="w-3 h-3" />
         <span>main</span>

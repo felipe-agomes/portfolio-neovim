@@ -1,12 +1,20 @@
-import { motion } from "motion/react";
-import { Send, Terminal, MessageSquare, User, AtSign, Github } from "lucide-react";
+import {
+  Send,
+  Terminal,
+  MessageSquare,
+  User,
+  AtSign,
+  Github,
+} from "lucide-react";
 
 export function Contact() {
   return (
     <div className="space-y-8 max-w-2xl mx-auto">
       <div className="flex items-center gap-4 border-b border-[#24283b] pb-4">
         <h1 className="text-2xl font-bold text-[#ff9e64]">Contact</h1>
-        <div className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#3b4261] text-[#ff9e64]">sh ./contact.sh</div>
+        <div className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#3b4261] text-[#ff9e64]">
+          sh ./contact.sh
+        </div>
       </div>
 
       <div className="bg-[#16161e] border border-[#24283b] rounded-lg overflow-hidden shadow-2xl">
@@ -16,7 +24,9 @@ export function Contact() {
             <div className="w-3 h-3 rounded-full bg-[#e0af68]" />
             <div className="w-3 h-3 rounded-full bg-[#9ece6a]" />
           </div>
-          <span className="text-[10px] text-[#565f89] font-bold uppercase tracking-widest">zsh</span>
+          <span className="text-[10px] text-[#565f89] font-bold uppercase tracking-widest">
+            zsh
+          </span>
         </div>
 
         <div className="p-8 space-y-6">
@@ -33,42 +43,48 @@ export function Contact() {
 
           <form className="space-y-6">
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">Your Name</label>
+              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+                Your Name
+              </label>
               <div className="flex items-center gap-3">
                 <User className="w-4 h-4 text-[#7aa2f7]" />
-                <input 
-                  type="text" 
-                  placeholder="name" 
+                <input
+                  type="text"
+                  placeholder="name"
                   className="bg-transparent border-none outline-none text-[#a9b1d6] w-full text-sm font-mono placeholder-[#565f89]"
                 />
               </div>
             </div>
 
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">Your Email</label>
+              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+                Your Email
+              </label>
               <div className="flex items-center gap-3">
                 <AtSign className="w-4 h-4 text-[#7aa2f7]" />
-                <input 
-                  type="email" 
-                  placeholder="email" 
+                <input
+                  type="email"
+                  placeholder="email"
                   className="bg-transparent border-none outline-none text-[#a9b1d6] w-full text-sm font-mono placeholder-[#565f89]"
                 />
               </div>
             </div>
 
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">Message</label>
+              <label className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+                Message
+              </label>
               <div className="flex items-start gap-3">
                 <MessageSquare className="w-4 h-4 text-[#7aa2f7] mt-1" />
-                <textarea 
+                <textarea
                   rows={4}
-                  placeholder="Send me a message..." 
+                  placeholder="Send me a message..."
                   className="bg-transparent border-none outline-none text-[#a9b1d6] w-full text-sm font-mono placeholder-[#565f89] resize-none"
                 />
               </div>
             </div>
 
-            <button 
+            <button
               type="button"
               className="w-full py-3 bg-[#7aa2f7] text-[#16161e] font-bold text-sm uppercase flex items-center justify-center gap-2 hover:bg-[#7dcfff] transition-colors group"
             >
@@ -78,11 +94,17 @@ export function Contact() {
           </form>
         </div>
       </div>
-      
+
       <div className="flex items-center justify-center gap-8 text-[#565f89]">
-        <a href="#" className="hover:text-[#7aa2f7] transition-colors"><Terminal className="w-6 h-6" /></a>
-        <a href="#" className="hover:text-[#7aa2f7] transition-colors"><Github className="w-6 h-6" /></a>
-        <a href="#" className="hover:text-[#7aa2f7] transition-colors"><AtSign className="w-6 h-6" /></a>
+        <a href="#" className="hover:text-[#7aa2f7] transition-colors">
+          <Terminal className="w-6 h-6" />
+        </a>
+        <a href="#" className="hover:text-[#7aa2f7] transition-colors">
+          <Github className="w-6 h-6" />
+        </a>
+        <a href="#" className="hover:text-[#7aa2f7] transition-colors">
+          <AtSign className="w-6 h-6" />
+        </a>
       </div>
     </div>
   );
