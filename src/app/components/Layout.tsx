@@ -5,7 +5,7 @@ import { Statusline } from "./Statusline";
 
 export function Layout() {
   return (
-    <div className="flex flex-col h-screen w-full bg-[#1a1b26] text-[#a9b1d6] font-mono select-none relative overflow-hidden">
+    <div className="flex flex-col h-screen w-full bg-[#222436] text-[#a9b1d6] font-mono select-none relative overflow-hidden">
       <Tabline />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
