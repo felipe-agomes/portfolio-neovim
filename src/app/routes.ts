@@ -25,12 +25,12 @@ export const router = createBrowserRouter([
   //     },
   //   ],
   // },
-  {
-    path: "/",
-    Component: Test,
-  },
   // {
   //   path: "/",
-  //   Component: Layout,
-  // }
+  //   Component: Test,
+  // },
+  {
+    path: "/",
+    Component: Layout,
+  }
 ]);
