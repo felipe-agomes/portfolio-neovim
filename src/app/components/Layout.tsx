@@ -47,7 +47,7 @@ const FILE_TREE: SidebarItem = {
 };
 
 export function Layout() {
-  const [selectedFileId, setSelectedFileId] = useState<string | undefined>();
+  const [selectedFile, setSelectedFile] = useState<SidebarItem | undefined>();
   const [tabs, setTabs] = useState<TabItem[]>([]);
 
   const addTab = (file: SidebarItem) => {
@@ -65,17 +65,17 @@ export function Layout() {
   const handleCloseClick = (tabToClose: TabItem) => {
     setTabs((prevTabs) => prevTabs.filter((t) => t.id !== tabToClose.id));
 
-    if (tabToClose.id === selectedFileId) {
-      setSelectedFileId(undefined);
+    if (tabToClose.id === selectedFile?.id) {
+      setSelectedFile(undefined);
     }
   };
 
   const handleTabClick = (tab: TabItem) => {
-    setSelectedFileId(findItemById(FILE_TREE, tab.id)?.id);
+    setSelectedFile(findItemById(FILE_TREE, tab.id));
   };
 
   const handleFileClick = (file: SidebarItem) => {
-    setSelectedFileId(file.id);
+    setSelectedFile(file);
     addTab(file);
   };
 
@@ -83,14 +83,14 @@ export function Layout() {
     <div className="flex flex-col h-screen w-full bg-[#222436] text-[#a9b1d6] font-mono select-none relative overflow-hidden">
       <Tabline
         tabs={tabs}
-        selectedTabId={selectedFileId}
+        selectedTabId={selectedFile?.id}
         onTabClick={handleTabClick}
         onCloseClick={handleCloseClick}
       />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar
           fileTree={FILE_TREE}
-          selectedFileId={selectedFileId}
+          selectedFileId={selectedFile?.id}
           onFileClick={handleFileClick}
         />
         <main className="flex-1 overflow-hidden relative bg-[#222436] border-l border-[#16161e] flex">
@@ -108,7 +108,7 @@ export function Layout() {
           </div>
         </main>
       </div>
-      <Statusline />
+      <Statusline item={selectedFile} />
     </div>
   );
 }

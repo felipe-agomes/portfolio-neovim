@@ -14,4 +14,10 @@ type TabItem = {
   icon?: JSX.Element;
 };
 
-export { SidebarItem, TabItem };
+type StatuslineItem = {
+  id: string;
+  name: string;
+  icon?: JSX.Element;
+};
+
+export { SidebarItem, TabItem, StatuslineItem };

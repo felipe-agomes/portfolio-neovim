@@ -1,41 +1,37 @@
-import { useLocation } from "react-router";
 import { GitBranch, Settings, Terminal, Hash } from "lucide-react";
+import { tmp } from "../../lib/tmp";
+import { useEffect, useState } from "react";
+import { StatuslineItem } from "./types";
 
-export function Statusline() {
-  const location = useLocation();
+type StatuslineProps = {
+  item?: StatuslineItem;
+};
 
-  const getFileName = () => {
-    switch (location.pathname) {
-      case "/":
-        return "about_me.md";
-      case "/projects":
-        return "portfolio.js";
-      case "/skills":
-        return "skills.json";
-      case "/contact":
-        return "contact.sh";
-      default:
-        return "unknown";
-    }
-  };
+export function Statusline({ item }: StatuslineProps) {
+  const ext = item?.name?.match(/\.([^.]+)$/)?.[1].toLowerCase();
+  const filetype = {
+    md: "markdown",
+    json: "json",
+    sh: "shell",
+    default: "projeto",
+  }[ext ?? "default"];
 
-  const getFileType = () => {
-    switch (location.pathname) {
-      case "/":
-        return "markdown";
-      case "/projects":
-        return "javascript";
-      case "/skills":
-        return "json";
-      case "/contact":
-        return "shell";
-      default:
-        return "text";
-    }
-  };
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const hours = currentTime.getHours().toString().padStart(2, "0");
+  const minutes = currentTime.getMinutes().toString().padStart(2, "0");
+  const dateStr = `${hours}:${minutes}`;
 
   return (
-    <div className="w-full bg-[#1e2030] h-6 flex items-center text-[10px] font-bold text-[#a9b1d6]">
+    <div className="w-full bg-[#1e2030] h-6 flex items-center text-sm font-bold text-[#a9b1d6]">
       <div className="bg-[#82aaff] text-[#16161e] px-3 h-full flex items-center uppercase tracking-tighter">
         NORMAL
       </div>
@@ -46,7 +42,7 @@ export function Statusline() {
       </div>
 
       <div className="text-[#565f89] px-4 h-full flex items-center flex-1 truncate">
-        <span>~/portfolio/{getFileName()}</span>
+        <span>{item?.name}</span>
       </div>
 
       <div className="text-[#565f89] px-4 h-full flex items-center gap-4">
@@ -55,12 +51,12 @@ export function Statusline() {
           <span>UTF-8</span>
         </div>
         <div className="flex items-center gap-2">
-          <Settings className="w-3 h-3" />
-          <span className="uppercase">{getFileType()}</span>
+          {item?.icon}
+          <span className="uppercase">{filetype}</span>
         </div>
         <div className="flex items-center gap-1">
-          <span>100%</span>
-          <span>☰ 10:24</span>
+          <span>100% ☰ </span>
+          <span>{dateStr}</span>
         </div>
       </div>
 

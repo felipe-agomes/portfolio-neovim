@@ -22,7 +22,7 @@ function File({ file, isSelected, onClick, indent = 0 }: FileProps) {
       className={`flex items-center gap-2 py-1 text-sm w-full transition-colors text-[#c8d3f5] hover:bg-[#2d3f76] ${isSelected && "bg-[#2f334d]"} ${indentClass}`}
     >
       <span className="flex-shrink-0">{file.icon}</span>
-      <span className="truncate">{file.name}</span>
+      <span className="truncate font-bold">{file.name}</span>
     </button>
   );
 }
