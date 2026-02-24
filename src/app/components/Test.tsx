@@ -4,6 +4,7 @@ import { User, Settings, Mail, Briefcase } from "lucide-react";
 import { JSX, useState } from "react";
 import { SidebarItem } from "./types.ts";
 import { Tab } from "./ui/tabline/tab.tsx";
+import { Statusline } from "./Statusline.tsx";
 
 const FILE_TREE: SidebarItem = {
   id: "root",
@@ -76,30 +77,13 @@ export function Test() {
 
   return (
     <div className="flex justify-center items-center h-screen w-full bg-[#222436] text-[#a9b1d6] font-mono select-none relative overflow-hidden">
-      {FILE_TREE.children && (
-        <>
-          <Tab
-            tab={FILE_TREE.children[0]}
-            isSelected={FILE_TREE.children[0].id === selectedTab?.id}
-            onClick={setSelectedTab}
-          />
-          <Tab
-            tab={FILE_TREE.children[1]}
-            isSelected={FILE_TREE.children[1].id === selectedTab?.id}
-            onClick={setSelectedTab}
-          />
-          <Tab
-            tab={FILE_TREE.children[2]}
-            isSelected={FILE_TREE.children[2].id === selectedTab?.id}
-            onClick={setSelectedTab}
-          />
-          <Tab
-            tab={FILE_TREE.children[3]}
-            isSelected={FILE_TREE.children[3].id === selectedTab?.id}
-            onClick={setSelectedTab}
-          />
-        </>
-      )}
+      <Statusline
+        item={{
+          id: "teste",
+          name: "teste.md",
+          icon: <User className="w-4 h-4 text-[#7aa2f7]" />,
+        }}
+      />
     </div>
   );
 }
