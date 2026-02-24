@@ -1,5 +1,4 @@
-import { useLocation, Link } from "react-router";
-import { X, User, Briefcase, Settings, Mail } from "lucide-react";
+import { User, Briefcase, Settings, Mail } from "lucide-react";
 import { Tab } from "./ui/tabline/tab";
 import { SidebarItem } from "./types.ts";
 import { useState } from "react";
@@ -44,6 +43,7 @@ export function Tabline() {
       {tabs.map((tab) => {
         return (
           <Tab
+            key={tab.id}
             tab={tab}
             isSelected={tab.id === selectedTab?.id}
             onTabClick={setSelectedTab}

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { SidebarItem } from "../../types.ts";
 import { X } from "lucide-react";
 
@@ -24,7 +23,10 @@ function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps) {
       <span className="truncate">{tab.name}</span>
       <X
         className="w-3 h-3 ml-auto text-[#636da6] hover:text-[#f7768e]"
-        onClick={() => onCloseClick(tab)}
+        onClick={(e) => {
+          e.stopPropagation();
+          onCloseClick(tab);
+        }}
       />
     </button>
   );
