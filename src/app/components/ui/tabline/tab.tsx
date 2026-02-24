@@ -5,23 +5,23 @@ import { X } from "lucide-react";
 type TabProps = {
   tab: SidebarItem;
   isSelected: boolean;
+  onClick: (tab: SidebarItem) => void;
 };
 
-function Tab({ tab, isSelected }: TabProps) {
+function Tab({ tab, isSelected, onClick }: TabProps) {
   return (
     <button
       type="button"
-      className={`flex items-center gap-2 px-4 py-1 text-xs border-r border-[#12131d] min-w-[120px] transition-colors ${
+      onClick={() => onClick(tab)}
+      className={`flex items-center gap-2 px-4 py-1 text-xs font-bold border-b-2 border-r border-r-[#12131d] min-w-[120px] transition-colors ${
         isSelected
-          ? "bg-[#222436] text-[#c8d3f5] italic font-bold border-b-2 border-b-[#7ca1f2]"
-          : "bg-[#191b28] text-[#636da6]"
+          ? "bg-[#222436] text-[#c8d3f5] border-b-[#7ca1f2] italic"
+          : "bg-[#191b28] text-[#636da6] border-b-[#191b28]"
       }`}
     >
       <span>{tab.icon}</span>
       <span className="truncate">{tab.name}</span>
-      {isSelected && (
-        <X className="w-3 h-3 ml-auto text-[#636da6] hover:text-[#f7768e]" />
-      )}
+      <X className="w-3 h-3 ml-auto text-[#636da6] hover:text-[#f7768e]" />
     </button>
   );
 }
