@@ -1,10 +1,5 @@
 import { useLocation } from "react-router";
-import {
-  GitBranch,
-  Settings,
-  Terminal,
-  Hash,
-} from "lucide-react";
+import { GitBranch, Settings, Terminal, Hash } from "lucide-react";
 
 export function Statusline() {
   const location = useLocation();
@@ -40,8 +35,8 @@ export function Statusline() {
   };
 
   return (
-    <div className="h-6 bg-[#16161e] border-t border-[#16161e] flex items-center text-[10px] font-bold text-[#a9b1d6] select-none">
-      <div className="bg-[#7aa2f7] text-[#16161e] px-3 h-full flex items-center uppercase tracking-tighter">
+    <div className="w-full bg-[#1e2030] h-6 flex items-center text-[10px] font-bold text-[#a9b1d6]">
+      <div className="bg-[#82aaff] text-[#16161e] px-3 h-full flex items-center uppercase tracking-tighter">
         NORMAL
       </div>
 
@@ -50,11 +45,11 @@ export function Statusline() {
         <span>main</span>
       </div>
 
-      <div className="bg-[#24283b] text-[#565f89] px-4 h-full flex items-center flex-1 truncate">
+      <div className="text-[#565f89] px-4 h-full flex items-center flex-1 truncate">
         <span>~/portfolio/{getFileName()}</span>
       </div>
 
-      <div className="bg-[#24283b] text-[#565f89] px-4 h-full flex items-center gap-4">
+      <div className="text-[#565f89] px-4 h-full flex items-center gap-4">
         <div className="flex items-center gap-2">
           <Hash className="w-3 h-3" />
           <span>UTF-8</span>
