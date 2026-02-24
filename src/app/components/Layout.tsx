@@ -93,9 +93,8 @@ export function Layout() {
           selectedFileId={selectedFile?.id}
           onFileClick={handleFileClick}
         />
-        <main className="flex-1 overflow-hidden relative bg-[#222436] border-l border-[#16161e] flex">
-          {/* Line Numbers Column */}
-          <div className="w-12 bg-[#222436] border-r border-[#16161e] py-8 text-right pr-4 text-[#565f89] select-none text-xs font-mono leading-6 opacity-40">
+        <main className="flex flex-1 relative overflow-hidden bg-[#222436] border-l border-[#12131d]">
+          <div className="w-18 text-right pr-4 text-[#3b4261] font-bold text-xs font-mono leading-6">
             {Array.from({ length: 60 }).map((_, i) => (
               <div key={i}>{i + 1}</div>
             ))}
