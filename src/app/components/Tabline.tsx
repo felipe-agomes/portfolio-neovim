@@ -3,14 +3,14 @@ import { Tab } from "./ui/tabline/tab";
 
 type TablineProps = {
   tabs: TabItem[];
-  selectedTab?: TabItem;
+  selectedTabId?: string;
   onTabClick: (tab: TabItem) => void;
   onCloseClick: (tab: TabItem) => void;
 };
 
 export function Tabline({
   tabs,
-  selectedTab,
+  selectedTabId,
   onTabClick,
   onCloseClick,
 }: TablineProps) {
@@ -21,7 +21,7 @@ export function Tabline({
           <Tab
             key={tab.id}
             tab={tab}
-            isSelected={tab.id === selectedTab?.id}
+            isSelected={tab.id === selectedTabId}
             onTabClick={onTabClick}
             onCloseClick={onCloseClick}
           />

@@ -47,10 +47,7 @@ const FILE_TREE: SidebarItem = {
 };
 
 export function Layout() {
-  const [selectedFile, setSelectedFile] = useState<SidebarItem | undefined>();
-  const [selectedTab, setSelectedTab] = useState<TabItem | undefined>(
-    undefined,
-  );
+  const [selectedFileId, setSelectedFileId] = useState<string | undefined>();
   const [tabs, setTabs] = useState<TabItem[]>([]);
 
   const addTab = (file: SidebarItem) => {
@@ -65,41 +62,35 @@ export function Layout() {
     });
   };
 
-  const handleCloseClick = (tab: TabItem) => {
-    setTabs(tabs.filter((t) => t.id != tab.id));
+  const handleCloseClick = (tabToClose: TabItem) => {
+    setTabs((prevTabs) => prevTabs.filter((t) => t.id !== tabToClose.id));
 
-    if (tab.id === selectedTab?.id) {
-      setSelectedTab(undefined);
-    }
-
-    if (tab.id === selectedFile?.id) {
-      setSelectedFile(undefined);
+    if (tabToClose.id === selectedFileId) {
+      setSelectedFileId(undefined);
     }
   };
 
   const handleTabClick = (tab: TabItem) => {
-    setSelectedTab(tab);
-    setSelectedFile(findItemById(FILE_TREE, tab.id));
+    setSelectedFileId(findItemById(FILE_TREE, tab.id)?.id);
   };
 
   const handleFileClick = (file: SidebarItem) => {
-    setSelectedFile(file);
+    setSelectedFileId(file.id);
     addTab(file);
-    setSelectedTab(file);
   };
 
   return (
     <div className="flex flex-col h-screen w-full bg-[#222436] text-[#a9b1d6] font-mono select-none relative overflow-hidden">
       <Tabline
         tabs={tabs}
-        selectedTab={selectedTab}
+        selectedTabId={selectedFileId}
         onTabClick={handleTabClick}
         onCloseClick={handleCloseClick}
       />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar
           fileTree={FILE_TREE}
-          selectedFile={selectedFile}
+          selectedFileId={selectedFileId}
           onFileClick={handleFileClick}
         />
         <main className="flex-1 overflow-hidden relative bg-[#222436] border-l border-[#16161e] flex">

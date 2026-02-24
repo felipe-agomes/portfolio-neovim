@@ -6,11 +6,11 @@ import { Hash } from "lucide-react";
 
 type SidebarProps = {
   fileTree: SidebarItem;
-  selectedFile?: SidebarItem;
+  selectedFileId?: string;
   onFileClick: (file: SidebarItem) => void;
 };
 
-export function Sidebar({ fileTree, selectedFile, onFileClick }: SidebarProps) {
+export function Sidebar({ fileTree, selectedFileId, onFileClick }: SidebarProps) {
   const createDirectoryStructure = (
     item: SidebarItem,
     indent = 0,
@@ -20,7 +20,7 @@ export function Sidebar({ fileTree, selectedFile, onFileClick }: SidebarProps) {
         <File
           key={item.id}
           file={item}
-          isSelected={selectedFile?.id == item.id}
+          isSelected={selectedFileId === item.id}
           onClick={() => onFileClick(item)}
           indent={indent}
         />
