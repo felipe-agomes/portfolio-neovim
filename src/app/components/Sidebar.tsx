@@ -73,7 +73,7 @@ export function Sidebar() {
   };
 
   return (
-    <div className="w-64 bg-[#222436] border-r border-[#16161e] flex flex-col h-full select-none overflow-y-auto">
+    <div className="w-64 bg-[#1e2030] border-r border-[#16161e] flex flex-col h-full select-none overflow-y-auto">
       <div className="flex items-center justify-between p-2 px-3 text-[#565f89] uppercase text-xs font-bold tracking-wider">
         <span>Explorer</span>
       </div>

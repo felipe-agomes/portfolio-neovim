@@ -9,9 +9,9 @@ export function Layout() {
       <Tabline />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
-        <main className="flex-1 overflow-hidden relative bg-[#1a1b26] border-l border-[#16161e] flex">
+        <main className="flex-1 overflow-hidden relative bg-[#222436] border-l border-[#16161e] flex">
           {/* Line Numbers Column */}
-          <div className="w-12 bg-[#1a1b26] border-r border-[#16161e] py-8 text-right pr-4 text-[#565f89] select-none text-xs font-mono leading-6 opacity-40">
+          <div className="w-12 bg-[#222436] border-r border-[#16161e] py-8 text-right pr-4 text-[#565f89] select-none text-xs font-mono leading-6 opacity-40">
             {Array.from({ length: 60 }).map((_, i) => (
               <div key={i}>{i + 1}</div>
             ))}

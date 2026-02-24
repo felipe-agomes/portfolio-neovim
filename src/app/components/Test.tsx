@@ -3,6 +3,7 @@ import { Directory } from "./ui/sidebar/directory.tsx";
 import { User, Settings, Mail, Briefcase } from "lucide-react";
 import { JSX, useState } from "react";
 import { SidebarItem } from "./types.ts";
+import { Tab } from "./ui/tabline/tab.tsx";
 
 const FILE_TREE: SidebarItem = {
   id: "root",
@@ -79,40 +80,9 @@ export function Test() {
 
   return (
     <div className="flex flex-col justify-center items-center h-screen w-full bg-[#222436] text-[#a9b1d6] font-mono select-none relative overflow-hidden">
-      {createDirectoryStructure(FILE_TREE)}
-      {/*
-        <>
-          <File
-            file={{
-              id: "about_me",
-              name: "about_me.md",
-              type: "file",
-              icon: <User className="w-4 h-4 text-[#7aa2f7]" />,
-            }}
-            isSelected={selectedFile?.id === "about_me"}
-            onClick={handleFileClick}
-          />
-          <Directory
-            file={{
-              id: "projects",
-              name: "projects",
-              type: "directory",
-            }}
-          >
-            <File
-              file={{
-                id: "folha",
-                name: "folha.js",
-                type: "file",
-                icon: <User className="w-4 h-4 text-[#7aa2f7]" />,
-              }}
-              isSelected={selectedFile?.id === "folha"}
-              onClick={handleFileClick}
-              indent={1}
-            />
-          </Directory>
-        </>
-      */}
+      {FILE_TREE.children && (
+        <Tab tab={FILE_TREE.children[0]} isSelected={true} />
+      )}
     </div>
   );
 }
