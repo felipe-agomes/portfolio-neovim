@@ -8,4 +8,10 @@ type SidebarItem = {
   children?: SidebarItem[];
 };
 
-export { SidebarItem };
+type TabItem = {
+  id: string;
+  name: string;
+  icon?: JSX.Element;
+};
+
+export { SidebarItem, TabItem };

@@ -1,11 +1,11 @@
-import { SidebarItem } from "../../types.ts";
+import { TabItem } from "../../types.ts";
 import { X } from "lucide-react";
 
 type TabProps = {
-  tab: SidebarItem;
+  tab: TabItem;
   isSelected: boolean;
-  onTabClick: (tab: SidebarItem) => void;
-  onCloseClick: (tab: SidebarItem) => void;
+  onTabClick: (tab: TabItem) => void;
+  onCloseClick: (tab: TabItem) => void;
 };
 
 function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps) {

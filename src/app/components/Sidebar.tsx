@@ -1,52 +1,16 @@
 import { File } from "./ui/sidebar/file.tsx";
 import { Directory } from "./ui/sidebar/directory.tsx";
-import { JSX, useState } from "react";
+import { JSX } from "react";
 import { SidebarItem } from "./types.ts";
-import { useLocation } from "react-router";
-import { Hash, Mail, User, Briefcase, Settings } from "lucide-react";
+import { Hash } from "lucide-react";
 
-const FILE_TREE: SidebarItem = {
-  id: "root",
-  name: "portifolio",
-  type: "directory",
-  children: [
-    {
-      id: "about",
-      name: "about_me.md",
-      type: "file",
-      icon: <User className="w-4 h-4 text-[#7aa2f7]" />,
-    },
-    {
-      id: "projects",
-      name: "projects",
-      type: "directory",
-      children: [
-        {
-          id: "project1",
-          name: "project1.js",
-          icon: <Briefcase className="w-4 h-4 text-[#e0af68]" />,
-          type: "file",
-        },
-      ],
-    },
-    {
-      id: "skills",
-      name: "skills.json",
-      type: "file",
-      icon: <Settings className="w-4 h-4 text-[#9ece6a]" />,
-    },
-    {
-      id: "contact",
-      name: "contact.sh",
-      type: "file",
-      icon: <Mail className="w-4 h-4 text-[#ff9e64]" />,
-    },
-  ],
+type SidebarProps = {
+  fileTree: SidebarItem;
+  selectedFile?: SidebarItem;
+  onFileClick: (file: SidebarItem) => void;
 };
 
-export function Sidebar() {
-  const [selected, setSelected] = useState<SidebarItem | undefined>();
-
+export function Sidebar({ fileTree, selectedFile, onFileClick }: SidebarProps) {
   const createDirectoryStructure = (
     item: SidebarItem,
     indent = 0,
@@ -56,8 +20,8 @@ export function Sidebar() {
         <File
           key={item.id}
           file={item}
-          isSelected={selected?.id == item.id}
-          onClick={setSelected}
+          isSelected={selectedFile?.id == item.id}
+          onClick={() => onFileClick(item)}
           indent={indent}
         />
       );
@@ -78,7 +42,7 @@ export function Sidebar() {
         <span>Explorer</span>
       </div>
 
-      <div className="flex-1 py-2">{createDirectoryStructure(FILE_TREE)}</div>
+      <div className="flex-1 py-2">{createDirectoryStructure(fileTree)}</div>
 
       <div className="p-4 border-t border-[#24283b]">
         <div className="text-[10px] text-[#565f89] font-bold uppercase mb-2">
