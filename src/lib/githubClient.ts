@@ -1,21 +1,33 @@
-const TOKEN = import.meta.env.GITHUB_TOKEN;
-const USER = import.meta.env.GITHUB_USER;
-const REPO = import.meta.env.GITHUB_REPO;
+const TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
+const USER = import.meta.env.VITE_GITHUB_USER;
 
-const GITHUB_RAW_URL = "https://api.github.com/repos/";
+const GITHUB_URL = "https://api.github.com/";
 
-async function tmp() {
+async function fetchFileContent(repo: string, path: string) {
   const response = await fetch(
-    `${GITHUB_RAW_URL}/${USER}/${REPO}/contents/about_me.md`,
+    `${GITHUB_URL}repos/${USER}/${repo}/contents/${path}`,
     {
       headers: {
         Authorization: `Bearer ${TOKEN}`,
-        Accept: "application/vnd.github.v3.raw", // Isso retorna o conteúdo do arquivo direto, sem o JSON da API
+        Accept: "application/vnd.github.raw+json",
+        "X-GitHub-Api-Version": "2022-11-28",
       },
     },
   );
 
-  console.log(response);
+  return await response.text();
 }
 
-export { tmp };
+async function fetchUserRepos() {
+  const response = await fetch(`${GITHUB_URL}user/repos?per_page=100`, {
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${TOKEN}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+  });
+
+  return await response.json();
+}
+
+export { fetchFileContent, fetchUserRepos };
