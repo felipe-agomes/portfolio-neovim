@@ -1,4 +1,4 @@
-import { fetchUserRepos } from "../../lib/githubClient.ts";
+import { fetchUserRepos } from "../../lib/githubClient";
 
 export function Test() {
   fetchUserRepos();

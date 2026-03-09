@@ -1,6 +1,6 @@
-import { JSX, useRef, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { SidebarItem } from "../../types.ts";
+import type { SidebarItem } from "../../types";
+import { type JSX, useRef, useState } from "react";
 
 type DirectoryProps = {
   directory: SidebarItem;

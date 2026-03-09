@@ -1,4 +1,4 @@
-import { JSX } from "react";
+import type { JSX } from "react";
 
 type SidebarItem = {
   id: string;
@@ -20,4 +20,4 @@ type StatuslineItem = {
   icon?: JSX.Element;
 };
 
-export { SidebarItem, TabItem, StatuslineItem };
+export type { SidebarItem, TabItem, StatuslineItem };

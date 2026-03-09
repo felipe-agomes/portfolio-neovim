@@ -1,7 +1,6 @@
-import { GitBranch, Settings, Terminal, Hash } from "lucide-react";
-import { tmp } from "../../lib/tmp";
+import { GitBranch, Terminal, Hash } from "lucide-react";
 import { useEffect, useState } from "react";
-import { StatuslineItem } from "./types";
+import type { StatuslineItem } from "./types";
 
 type StatuslineProps = {
   item?: StatuslineItem;
@@ -9,12 +8,12 @@ type StatuslineProps = {
 
 export function Statusline({ item }: StatuslineProps) {
   const ext = item?.name?.match(/\.([^.]+)$/)?.[1].toLowerCase();
-  const filetype = {
-    md: "markdown",
-    json: "json",
-    sh: "shell",
-    default: "projeto",
-  }[ext ?? "default"];
+  const filetype =
+    {
+      md: "markdown",
+      json: "json",
+      sh: "shell",
+    }[ext as "md" | "json" | "sh"] ?? "projeto";
 
   const [currentTime, setCurrentTime] = useState(new Date());
 

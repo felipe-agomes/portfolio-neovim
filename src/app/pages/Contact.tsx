@@ -1,10 +1,4 @@
-import {
-  Send,
-  MessageSquare,
-  User,
-  AtSign,
-  Github,
-} from "lucide-react";
+import { Send, MessageSquare, User, AtSign, Github } from "lucide-react";
 
 export function Contact() {
   return (
@@ -42,7 +36,10 @@ export function Contact() {
 
           <form className="space-y-6">
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label htmlFor="input_yourName" className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+              <label
+                htmlFor="input_yourName"
+                className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1"
+              >
                 Your Name
               </label>
               <div className="flex items-center gap-3">
@@ -57,7 +54,10 @@ export function Contact() {
             </div>
 
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label htmlFor="input_yourEmail" className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+              <label
+                htmlFor="input_yourEmail"
+                className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1"
+              >
                 Your Email
               </label>
               <div className="flex items-center gap-3">
@@ -72,7 +72,10 @@ export function Contact() {
             </div>
 
             <div className="group border-b border-[#24283b] hover:border-[#7aa2f7] transition-colors pb-2">
-              <label htmlFor="textarea_message" className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1">
+              <label
+                htmlFor="textarea_message"
+                className="text-[10px] font-bold text-[#565f89] uppercase tracking-wider block mb-1"
+              >
                 Message
               </label>
               <div className="flex items-start gap-3">
@@ -98,7 +101,12 @@ export function Contact() {
       </div>
 
       <div className="flex items-center justify-center gap-8 text-[#565f89]">
-        <a href="https://github.com/felipe-agomes" target="_blank" rel="noopener noreferrer" className="hover:text-[#7aa2f7] transition-colors">
+        <a
+          href="https://github.com/felipe-agomes"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-[#7aa2f7] transition-colors"
+        >
           <Github className="w-6 h-6" />
         </a>
       </div>

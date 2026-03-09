@@ -1,4 +1,4 @@
-import { SidebarItem } from "../app/components/types.ts";
+import type { SidebarItem } from "../app/components/types";
 
 function findItemById(
   node: SidebarItem,

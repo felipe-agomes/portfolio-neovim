@@ -1,5 +1,5 @@
-import { TabItem } from "./types";
-import { Tab } from "./ui/tabline/tab";
+import type { TabItem } from "./types";
+import { Tab } from "./ui/tabline/Tab";
 
 type TablineProps = {
   tabs: TabItem[];

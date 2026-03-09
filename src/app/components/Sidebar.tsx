@@ -1,8 +1,8 @@
-import { File } from "./ui/sidebar/file.tsx";
-import { Directory } from "./ui/sidebar/directory.tsx";
-import { JSX } from "react";
-import { SidebarItem } from "./types.ts";
+import { File } from "./ui/sidebar/File";
+import { Directory } from "./ui/sidebar/Directory";
+import type { JSX } from "react";
 import { Hash } from "lucide-react";
+import type { SidebarItem } from "./types";
 
 type SidebarProps = {
   fileTree: SidebarItem;
@@ -10,7 +10,11 @@ type SidebarProps = {
   onFileClick: (file: SidebarItem) => void;
 };
 
-export function Sidebar({ fileTree, selectedFileId, onFileClick }: SidebarProps) {
+export function Sidebar({
+  fileTree,
+  selectedFileId,
+  onFileClick,
+}: SidebarProps) {
   const createDirectoryStructure = (
     item: SidebarItem,
     indent = 0,

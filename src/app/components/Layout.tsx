@@ -3,9 +3,9 @@ import { Sidebar } from "./Sidebar";
 import { Tabline } from "./Tabline";
 import { Statusline } from "./Statusline";
 import { useState } from "react";
-import { SidebarItem, TabItem } from "./types";
 import { Briefcase, Mail, Settings, User } from "lucide-react";
 import { findItemById } from "../../lib/fileTreeService";
+import type { SidebarItem, TabItem } from "./types";
 
 const FILE_TREE: SidebarItem = {
   id: "root",

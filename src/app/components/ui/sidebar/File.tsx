@@ -1,4 +1,4 @@
-import { SidebarItem } from "../../types.ts";
+import type { SidebarItem } from "../../types";
 
 type FileProps = {
   file: SidebarItem;

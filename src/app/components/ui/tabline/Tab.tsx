@@ -1,4 +1,4 @@
-import { TabItem } from "../../types.ts";
+import type { TabItem } from "../../types";
 import { X } from "lucide-react";
 
 type TabProps = {
@@ -22,6 +22,7 @@ function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps) {
       <span>{tab.icon}</span>
       <span className="truncate">{tab.name}</span>
       <X
+        data-testid="tab-close"
         className="w-3 h-3 ml-auto text-[#636da6] hover:text-[#f7768e]"
         onClick={(e) => {
           e.stopPropagation();
