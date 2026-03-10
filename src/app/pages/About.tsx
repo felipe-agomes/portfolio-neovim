@@ -1,6 +1,15 @@
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { loadProfile } from "../../lib/profile";
+import type { Profile } from "../../lib/types";
 
 export function About() {
+  const [profile, setProfile] = useState<Profile | undefined>();
+
+  useEffect(() => {
+    loadProfile().then(setProfile);
+  }, []);
+
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4 border-b border-[#24283b] pb-4">
@@ -17,7 +26,7 @@ export function About() {
         </p>
         <p className="text-[#a9b1d6] pl-4 leading-6">
           <span className="text-[#7dcfff]">name:</span>{" "}
-          <span className="text-[#9ece6a]">'John Doe'</span>,
+          <span className="text-[#9ece6a]">{profile?.name}</span>,
         </p>
         <p className="text-[#a9b1d6] pl-4 leading-6">
           <span className="text-[#7dcfff]">role:</span>{" "}
