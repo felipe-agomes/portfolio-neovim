@@ -1,6 +1,6 @@
 import type { SidebarItem } from "../app/components/types";
 
-function findItemById(
+export function findItemById(
   node: SidebarItem,
   targetId: string,
 ): SidebarItem | undefined {
@@ -20,5 +20,3 @@ function findItemById(
 
   return undefined;
 }
-
-export { findItemById };
