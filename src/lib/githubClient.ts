@@ -61,7 +61,5 @@ export async function getFileContent(
   const url = `${GITHUB_URL}/repos/${USER}/${name}/contents/${path}`;
   const result = await fetchGithub<GitHubFileContent | null>(url);
 
-  return result?.content
-    ? Buffer.from(result.content, "base64").toString("utf8")
-    : null;
+  return result?.content ? atob(result.content) : null;
 }
