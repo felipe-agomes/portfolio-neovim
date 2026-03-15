@@ -1,6 +1,7 @@
 import { Button } from "../Button";
 
 type ProjectCardProps = {
+  id: string;
   name: string;
   content: string;
   src: string;
@@ -9,6 +10,7 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({
+  id,
   name,
   content,
   src,
@@ -17,8 +19,9 @@ export function ProjectCard({
 }: ProjectCardProps) {
   return (
     <div className="w-full max-w-92 flex flex-col gap-4 text-[#7aa2f7]">
-      <div>
+      <div className="flex gap-4">
         <h2>{name}</h2>
+        <p className="text-[#565f89] italic">{`// ${id}`}</p>
       </div>
       <div className="rounded-lg overflow-hidden border border-[#7aa2f7]">
         <div className="h-30 w-full">
