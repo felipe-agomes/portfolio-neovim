@@ -5,6 +5,7 @@ type ProjectCardProps = {
   content: string;
   src: string;
   viewProjectLink?: string;
+  lineClamp?: number;
 };
 
 export function ProjectCard({
@@ -12,6 +13,7 @@ export function ProjectCard({
   content,
   src,
   viewProjectLink,
+  lineClamp,
 }: ProjectCardProps) {
   return (
     <div className="w-full max-w-92 flex flex-col gap-4 text-[#7aa2f7]">
@@ -27,7 +29,17 @@ export function ProjectCard({
           />
         </div>
         <div className="flex flex-col gap-4 p-4 text-xs border-t border-[#7aa2f7]">
-          <p className="text-[#c8d3f5]">{content}</p>
+          <p
+            className={`text-[#c8d3f5] overflow-hidden`}
+            style={{
+              display: "-webkit-box",
+              WebkitBoxOrient: "vertical",
+              WebkitLineClamp: lineClamp,
+              minHeight: `calc(${lineClamp} * 1lh)`,
+            }}
+          >
+            {content}
+          </p>
 
           <Button
             isDisabled={!viewProjectLink}
