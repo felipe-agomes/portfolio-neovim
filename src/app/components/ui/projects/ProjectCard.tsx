@@ -18,13 +18,13 @@ export function ProjectCard({
   lineClamp,
 }: ProjectCardProps) {
   return (
-    <div className="w-full max-w-92 flex flex-col gap-4 text-[#7aa2f7]">
+    <div className="w-full min-w-80 max-w-120 flex flex-col gap-4 text-[#7aa2f7]">
       <div className="flex gap-4">
         <h2>{name}</h2>
         <p className="text-[#565f89] italic">{`// ${id}`}</p>
       </div>
       <div className="rounded-lg overflow-hidden border border-[#7aa2f7]">
-        <div className="h-30 w-full">
+        <div className="w-full">
           <img
             alt={name}
             src={src}
