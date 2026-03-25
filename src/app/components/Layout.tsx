@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Navigate, Outlet, useNavigate } from "react-router";
 import { Sidebar } from "./Sidebar";
 import { Tabline } from "./Tabline";
 import { Statusline } from "./Statusline";
@@ -24,8 +24,9 @@ const FILE_TREE: SidebarItem = {
       type: "directory",
       children: [
         {
-          id: "project1",
-          name: "project1.js",
+          id: "resume",
+          name: "RESUME.md",
+          path: "/projects",
           icon: <Briefcase className="w-4 h-4 text-[#e0af68]" />,
           type: "file",
         },
@@ -47,6 +48,7 @@ const FILE_TREE: SidebarItem = {
 };
 
 export function Layout() {
+  const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState<SidebarItem | undefined>();
   const [tabs, setTabs] = useState<TabItem[]>([]);
 
@@ -71,12 +73,18 @@ export function Layout() {
   };
 
   const handleTabClick = (tab: TabItem) => {
-    setSelectedFile(findItemById(FILE_TREE, tab.id));
+    const file = findItemById(FILE_TREE, tab.id);
+
+    setSelectedFile(file);
+
+    if (file?.path) navigate(file.path);
   };
 
   const handleFileClick = (file: SidebarItem) => {
     setSelectedFile(file);
     addTab(file);
+
+    if (file?.path) navigate(file.path);
   };
 
   return (
@@ -101,7 +109,7 @@ export function Layout() {
           </div>
 
           <div className="flex-1 overflow-auto scrollbar-thin scrollbar-thumb-[#24283b] scrollbar-track-transparent">
-            <div className="p-8 max-w-5xl mx-auto min-h-full">
+            <div className="w-full h-full px-8">
               <Outlet />
             </div>
           </div>

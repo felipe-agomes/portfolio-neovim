@@ -4,6 +4,7 @@ type SidebarItem = {
   id: string;
   name: string;
   type: "file" | "directory";
+  path?: string;
   icon?: JSX.Element;
   children?: SidebarItem[];
 };
