@@ -44,4 +44,19 @@ describe("Layout", () => {
 
     expect(await screen.findByText("projetos")).toBeInTheDocument();
   });
+
+  it("abre e fecha a tab do arquivo", async () => {
+    const user = userEvent.setup();
+    renderLayout();
+
+    await user.click(screen.getByText("portifolio"));
+    await user.click(await screen.findByText("projects"));
+    await user.click(await screen.findByText("RESUME.md"));
+
+    expect(await screen.findByRole("tab", { name: /RESUME.md/ })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /fechar RESUME.md/i }));
+
+    expect(screen.queryByRole("tab", { name: /RESUME.md/ })).not.toBeInTheDocument();
+  });
 });

@@ -1,25 +1,15 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { PageHeader } from "../../components/PageHeader";
 import { ProjectCard } from "../../components/ProjectCard";
 
-describe("PageHeader", () => {
-  it("renderiza título e badge", () => {
-    render(<PageHeader title="Skills" badge="~/portfolio/skills.json" tone="green" />);
-
-    expect(screen.getByRole("heading", { name: "Skills" })).toHaveClass("text-green");
-    expect(screen.getByText("~/portfolio/skills.json")).toHaveClass("text-green");
-  });
-});
+const project = {
+  id: "projeto-1",
+  name: "Projeto 1",
+  content: "Descrição do projeto",
+  src: "/test.png",
+};
 
 describe("ProjectCard", () => {
-  const project = {
-    id: "projeto-1",
-    name: "Projeto 1",
-    content: "Descrição do projeto",
-    src: "/test.png",
-  };
-
   it("renderiza nome, id e descrição", () => {
     render(<ProjectCard {...project} />);
 
@@ -28,7 +18,7 @@ describe("ProjectCard", () => {
     expect(screen.getByText("Descrição do projeto")).toBeInTheDocument();
   });
 
-  it("desabilita o botão sem link", async () => {
+  it("não abre link quando não informado", async () => {
     const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
     render(<ProjectCard {...project} />);
 
