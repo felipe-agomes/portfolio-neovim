@@ -10,15 +10,8 @@ type SidebarProps = {
   onFileClick: (file: SidebarItem) => void;
 };
 
-export function Sidebar({
-  fileTree,
-  selectedFileId,
-  onFileClick,
-}: SidebarProps) {
-  const createDirectoryStructure = (
-    item: SidebarItem,
-    indent = 0,
-  ): JSX.Element => {
+export function Sidebar({ fileTree, selectedFileId, onFileClick }: SidebarProps) {
+  const createDirectoryStructure = (item: SidebarItem, indent = 0): JSX.Element => {
     if (item.type === "file") {
       return (
         <File
@@ -32,9 +25,7 @@ export function Sidebar({
     } else {
       return (
         <Directory key={item.id} directory={item} indent={indent}>
-          {item.children?.map((child) =>
-            createDirectoryStructure(child, indent + 1),
-          )}
+          {item.children?.map((child) => createDirectoryStructure(child, indent + 1))}
         </Directory>
       );
     }
@@ -49,9 +40,7 @@ export function Sidebar({
       <div className="flex-1 py-2">{createDirectoryStructure(fileTree)}</div>
 
       <div className="p-4 border-t border-[#24283b]">
-        <div className="text-[10px] text-[#565f89] font-bold uppercase mb-2">
-          Socials
-        </div>
+        <div className="text-[10px] text-[#565f89] font-bold uppercase mb-2">Socials</div>
         <div className="space-y-1">
           <a
             href="#"

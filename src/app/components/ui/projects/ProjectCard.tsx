@@ -25,11 +25,7 @@ export function ProjectCard({
       </div>
       <div className="rounded-lg overflow-hidden border border-[#7aa2f7]">
         <div className="w-full">
-          <img
-            alt={name}
-            src={src}
-            className="w-full h-full object-cover object-top"
-          />
+          <img alt={name} src={src} className="w-full h-full object-cover object-top" />
         </div>
         <div className="flex flex-col gap-4 p-4 text-xs border-t border-[#7aa2f7]">
           <p

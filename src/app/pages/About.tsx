@@ -43,12 +43,10 @@ export function About() {
         </p>
 
         <p className="text-[#a9b1d6] leading-relaxed">
-          Passionate about building efficient tools and crafting seamless user
-          experiences. Currently obsessed with{" "}
-          <span className="text-[#7aa2f7] underline decoration-dotted">
-            Neovim
-          </span>
-          , Rust, and React.
+          Passionate about building efficient tools and crafting seamless user experiences.
+          Currently obsessed with{" "}
+          <span className="text-[#7aa2f7] underline decoration-dotted">Neovim</span>, Rust, and
+          React.
         </p>
 
         <div className="flex items-center">

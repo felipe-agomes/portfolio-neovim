@@ -64,11 +64,7 @@ describe("Directory", () => {
   });
 
   it("renderiza os filhos quando aberto", async () => {
-    render(
-      <Directory directory={mockDirectory}>
-        {[<span key="child">filho.tsx</span>]}
-      </Directory>,
-    );
+    render(<Directory directory={mockDirectory}>{[<span key="child">filho.tsx</span>]}</Directory>);
 
     await userEvent.click(screen.getByRole("button"));
 
@@ -76,11 +72,7 @@ describe("Directory", () => {
   });
 
   it("não renderiza filhos quando fechado", () => {
-    render(
-      <Directory directory={mockDirectory}>
-        {[<span key="child">filho.tsx</span>]}
-      </Directory>,
-    );
+    render(<Directory directory={mockDirectory}>{[<span key="child">filho.tsx</span>]}</Directory>);
 
     const content = screen.getByText("components").closest("button")!
       .nextElementSibling as HTMLElement;
@@ -93,17 +85,9 @@ describe("Directory", () => {
     { indent: 1, expectedClass: "pl-6" },
     { indent: 2, expectedClass: "pl-10" },
     { indent: 3, expectedClass: "pl-14" },
-  ])(
-    "aplica $expectedClass quando indent é $indent",
-    ({ indent, expectedClass }) => {
-      render(
-        <Directory
-          directory={mockDirectory}
-          indent={indent as 0 | 1 | 2 | 3}
-        />,
-      );
+  ])("aplica $expectedClass quando indent é $indent", ({ indent, expectedClass }) => {
+    render(<Directory directory={mockDirectory} indent={indent as 0 | 1 | 2 | 3} />);
 
-      expect(screen.getByRole("button")).toHaveClass(expectedClass);
-    },
-  );
+    expect(screen.getByRole("button")).toHaveClass(expectedClass);
+  });
 });

@@ -7,12 +7,12 @@ export interface GitHubFileContent {
 }
 
 export interface Experience {
-  company: string
-  position: string
-  location: string
+  company: string;
+  position: string;
+  location: string;
   dt_start: Date;
   dt_end: Date;
-  description: string[]
+  description: string[];
 }
 
 export interface Education {
@@ -30,7 +30,7 @@ export interface Link {
 
 export interface Profile {
   name: string;
-  title:  string;
+  title: string;
   email: string;
   phone: string;
   location: string;

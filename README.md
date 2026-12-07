@@ -30,14 +30,14 @@ A aplicação sobe em `http://localhost:5173`.
 
 ## Scripts
 
-| Script | Descrição |
-| --- | --- |
-| `bun run dev` | Servidor de desenvolvimento |
-| `bun run build` | Typecheck + build de produção |
-| `bun run preview` | Pré-visualiza o build |
-| `bun run lint` | ESLint |
-| `bun run test` | Vitest em modo watch |
-| `bun run coverage` | Cobertura de testes |
+| Script             | Descrição                     |
+| ------------------ | ----------------------------- |
+| `bun run dev`      | Servidor de desenvolvimento   |
+| `bun run build`    | Typecheck + build de produção |
+| `bun run preview`  | Pré-visualiza o build         |
+| `bun run lint`     | ESLint                        |
+| `bun run test`     | Vitest em modo watch          |
+| `bun run coverage` | Cobertura de testes           |
 
 ## Estrutura
 

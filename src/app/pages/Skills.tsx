@@ -21,10 +21,7 @@ export function Skills() {
           <p className="text-[#a9b1d6]">{"{"}</p>
 
           {Object.entries(SKILLS).map(([key, value], idx) => (
-            <div
-              key={key}
-              className="pl-6 group hover:bg-[#24283b] transition-colors -mx-8 px-8"
-            >
+            <div key={key} className="pl-6 group hover:bg-[#24283b] transition-colors -mx-8 px-8">
               <span className="text-[#7dcfff]">"{key}"</span>:{" "}
               {Array.isArray(value) ? (
                 <>

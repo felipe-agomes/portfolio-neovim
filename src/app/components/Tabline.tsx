@@ -8,12 +8,7 @@ type TablineProps = {
   onCloseClick: (tab: TabItem) => void;
 };
 
-export function Tabline({
-  tabs,
-  selectedTabId,
-  onTabClick,
-  onCloseClick,
-}: TablineProps) {
+export function Tabline({ tabs, selectedTabId, onTabClick, onCloseClick }: TablineProps) {
   return (
     <div className="flex bg-[#12131d] border-b border-[#16161e] overflow-x-auto no-scrollbar">
       {tabs.map((tab) => {

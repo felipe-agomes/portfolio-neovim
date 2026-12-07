@@ -30,11 +30,7 @@ function Directory({ directory, children, indent = 0 }: DirectoryProps) {
         onClick={toggleIsOpen}
         className={`flex flex-1 items-center gap-2 py-1 text-sm w-full transition-colors hover:bg-[#2d3f76] text-[#82aaff] ${indentClass}`}
       >
-        {isOpen ? (
-          <ChevronDown className="w-3 h-3" />
-        ) : (
-          <ChevronUp className="w-3 h-3" />
-        )}
+        {isOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
         <span className="truncate font-bold">{directory.name}</span>
       </button>
       <div

@@ -5,12 +5,7 @@ type ButtonProps = {
   isDisabled?: boolean;
 };
 
-export function Button({
-  text,
-  onClick,
-  className,
-  isDisabled = false,
-}: ButtonProps) {
+export function Button({ text, onClick, className, isDisabled = false }: ButtonProps) {
   return (
     <button
       type="button"

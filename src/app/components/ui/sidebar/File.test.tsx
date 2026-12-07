@@ -52,19 +52,16 @@ describe("File", () => {
     { indent: 1, expectedClass: "pl-6" },
     { indent: 2, expectedClass: "pl-10" },
     { indent: 3, expectedClass: "pl-14" },
-  ])(
-    "aplica $expectedClass quando indent é $indent",
-    ({ indent, expectedClass }) => {
-      render(
-        <File
-          file={mockFile}
-          isSelected={false}
-          onClick={vi.fn()}
-          indent={indent as 0 | 1 | 2 | 3}
-        />,
-      );
+  ])("aplica $expectedClass quando indent é $indent", ({ indent, expectedClass }) => {
+    render(
+      <File
+        file={mockFile}
+        isSelected={false}
+        onClick={vi.fn()}
+        indent={indent as 0 | 1 | 2 | 3}
+      />,
+    );
 
-      expect(screen.getByRole("button")).toHaveClass(expectedClass);
-    },
-  );
+    expect(screen.getByRole("button")).toHaveClass(expectedClass);
+  });
 });

@@ -16,9 +16,7 @@ export async function fetchGithub<T>(url: string): Promise<T> {
 
   if (response.status === 403) {
     const resetAt = response.headers.get("x-ratelimit-reset");
-    const resetDate = resetAt
-      ? new Date(Number(resetAt) * 1000).toISOString()
-      : "unknown";
+    const resetDate = resetAt ? new Date(Number(resetAt) * 1000).toISOString() : "unknown";
     throw new Error(`GitHub rate limit exceeded. Resets at: ${resetDate}`);
   }
 
@@ -27,9 +25,7 @@ export async function fetchGithub<T>(url: string): Promise<T> {
   }
 
   if (!response.ok) {
-    throw new Error(
-      `GitHub API error: ${response.status} ${response.statusText} — ${url}`,
-    );
+    throw new Error(`GitHub API error: ${response.status} ${response.statusText} — ${url}`);
   }
 
   return response.json() as Promise<T>;
@@ -54,10 +50,7 @@ export async function getAllRepos(): Promise<GitHubRepo[]> {
   return repos;
 }
 
-export async function getFileContent(
-  name: string,
-  path: string,
-): Promise<string | null> {
+export async function getFileContent(name: string, path: string): Promise<string | null> {
   const url = `${GITHUB_URL}/repos/${USER}/${name}/contents/${path}`;
   const result = await fetchGithub<GitHubFileContent | null>(url);
 

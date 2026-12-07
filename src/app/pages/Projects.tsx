@@ -86,9 +86,7 @@ export function Projects() {
             key={p}
             onClick={() => setPage(p)}
             className={`px-3 py-1 border rounded transition-colors ${
-              p === page
-                ? "border-[#7aa2f7] text-[#7aa2f7]"
-                : "border-[#3b4261] hover:bg-[#3b4261]"
+              p === page ? "border-[#7aa2f7] text-[#7aa2f7]" : "border-[#3b4261] hover:bg-[#3b4261]"
             }`}
           >
             {p}
