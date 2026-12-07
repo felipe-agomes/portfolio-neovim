@@ -1,4 +1,3 @@
-import { ExternalLink, Github, Folder } from "lucide-react";
 import { ProjectCard } from "../components/ui/projects/ProjectCard";
 import { useState } from "react";
 

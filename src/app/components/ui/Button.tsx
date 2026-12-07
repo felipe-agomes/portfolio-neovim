@@ -16,7 +16,7 @@ export function Button({
       type="button"
       className={`${isDisabled ? "bg-[#3b4261] text-[#565f89]" : "bg-[#7aa2f7] text-[#16161e] "} rounded-lg px-3 py-2 text-xs ${className}`}
       onClick={() => {
-        !isDisabled && onClick();
+        if (!isDisabled) onClick();
       }}
     >
       {text}

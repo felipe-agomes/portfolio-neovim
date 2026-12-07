@@ -12,7 +12,7 @@ const headers = {
 };
 
 export async function fetchGithub<T>(url: string): Promise<T> {
-  const response = (await fetch(url, { headers })) as any;
+  const response = await fetch(url, { headers });
 
   if (response.status === 403) {
     const resetAt = response.headers.get("x-ratelimit-reset");

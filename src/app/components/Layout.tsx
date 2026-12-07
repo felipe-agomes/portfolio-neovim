@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useNavigate } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 import { Sidebar } from "./Sidebar";
 import { Tabline } from "./Tabline";
 import { Statusline } from "./Statusline";
