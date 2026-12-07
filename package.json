@@ -28,7 +28,8 @@
     "test:ui": "vitest --ui",
     "coverage": "vitest run --coverage",
     "check": "bun run format:check && bun run lint && bun run typecheck && bun run test:run && bun run build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "sync:content": "bun run scripts/sync-content.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json,css,md,yml,yaml}": "prettier --write",
