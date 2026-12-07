@@ -2,13 +2,13 @@ import type { JSX } from "react";
 import { ProjectCard } from "../components/ProjectCard";
 import { useState } from "react";
 import { env } from "../config/env";
-import { projects } from "../data/projects";
+import { profile } from "../lib/profile";
 import { paginate } from "../lib/paginate";
 
 export function Projects(): JSX.Element {
   const [page, setPage] = useState(1);
 
-  const { items, page: currentPage, totalPages } = paginate(projects, page, env.pageSize);
+  const { items, page: currentPage, totalPages } = paginate(profile.projects, page, env.pageSize);
 
   return (
     <div className="h-full flex flex-col items-end justify-between gap-8">
@@ -18,8 +18,8 @@ export function Projects(): JSX.Element {
             key={project.id}
             id={project.id}
             name={project.name}
-            src={project.src}
-            content={project.resume}
+            content={project.summary}
+            stack={project.stack}
           />
         ))}
       </div>

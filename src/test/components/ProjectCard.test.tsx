@@ -1,12 +1,11 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { ProjectCard } from "../../components/ProjectCard";
 
 const project = {
   id: "projeto-1",
   name: "Projeto 1",
   content: "Descrição do projeto",
-  src: "/test.png",
+  stack: ["Python", "FastAPI"],
 };
 
 describe("ProjectCard", () => {
@@ -18,23 +17,16 @@ describe("ProjectCard", () => {
     expect(screen.getByText("Descrição do projeto")).toBeInTheDocument();
   });
 
-  it("não abre link quando não informado", async () => {
-    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+  it("renderiza a stack", () => {
     render(<ProjectCard {...project} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "view-project" }));
-
-    expect(openSpy).not.toHaveBeenCalled();
-    openSpy.mockRestore();
+    expect(screen.getByText("Python")).toBeInTheDocument();
+    expect(screen.getByText("FastAPI")).toBeInTheDocument();
   });
 
-  it("abre o link do projeto em nova aba", async () => {
-    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
-    render(<ProjectCard {...project} viewProjectLink="https://example.com" />);
+  it("não renderiza lista quando a stack está vazia", () => {
+    render(<ProjectCard {...project} stack={[]} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "view-project" }));
-
-    expect(openSpy).toHaveBeenCalledWith("https://example.com", "_blank", "noopener,noreferrer");
-    openSpy.mockRestore();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 });

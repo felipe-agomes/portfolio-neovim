@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { About } from "../../pages/About";
 import { Contact } from "../../pages/Contact";
+import { Experience } from "../../pages/Experience";
 import { Projects } from "../../pages/Projects";
 import { Skills } from "../../pages/Skills";
 import { profile } from "../../lib/profile";
@@ -17,10 +18,19 @@ describe("páginas", () => {
     expect(screen.getByText(new RegExp(escapeRegExp(profile.career.headline)))).toBeInTheDocument();
   });
 
+  it("Experience lista a experiência profissional", () => {
+    render(<Experience />);
+
+    expect(screen.getByRole("heading", { name: /^experience$/i })).toBeInTheDocument();
+    expect(
+      screen.getAllByText(new RegExp(profile.experience[0]?.company ?? "")).length,
+    ).toBeGreaterThan(0);
+  });
+
   it("Projects lista os cards e a paginação", () => {
     render(<Projects />);
 
-    expect(screen.getByText("Projeto 1")).toBeInTheDocument();
+    expect(screen.getByText(profile.projects[0]?.name ?? "")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /próxima página/i })).toBeInTheDocument();
   });
 

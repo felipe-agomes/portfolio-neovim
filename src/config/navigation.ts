@@ -1,4 +1,4 @@
-import { Briefcase, Mail, Settings, User } from "lucide-react";
+import { Briefcase, History, Mail, Settings, User } from "lucide-react";
 import type { SidebarItem } from "../types/ui";
 import { app } from "./app";
 
@@ -13,6 +13,13 @@ export const fileTree: SidebarItem = {
       type: "file",
       icon: User,
       iconClassName: "w-4 h-4 text-accent",
+    },
+    {
+      id: "experience",
+      name: "experience.md",
+      type: "file",
+      icon: History,
+      iconClassName: "w-4 h-4 text-purple",
     },
     {
       id: "projects",

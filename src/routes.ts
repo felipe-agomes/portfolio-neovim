@@ -11,6 +11,10 @@ const About = lazy(async (): Promise<PageModule> => ({
   default: (await import("./pages/About")).About,
 }));
 
+const Experience = lazy(async (): Promise<PageModule> => ({
+  default: (await import("./pages/Experience")).Experience,
+}));
+
 const Projects = lazy(async (): Promise<PageModule> => ({
   default: (await import("./pages/Projects")).Projects,
 }));
@@ -30,6 +34,7 @@ export const router = createBrowserRouter(
       Component: Layout,
       children: [
         { index: true, Component: About },
+        { path: "experience", Component: Experience },
         { path: "projects", Component: Projects },
         { path: "skills", Component: Skills },
         { path: "contact", Component: Contact },

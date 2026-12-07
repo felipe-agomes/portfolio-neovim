@@ -11,7 +11,6 @@ export const app = {
   labels: {
     explorer: "Explorer",
     socials: "Socials",
-    viewProject: "view-project",
   },
   statusline: {
     mode: "NORMAL",

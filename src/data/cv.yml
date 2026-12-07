@@ -1,0 +1,55 @@
+lang: pt
+page_limit: 2
+
+highlight_skills:
+  - Java
+  - Python
+  - Spring
+  - Oracle PL/SQL
+  - REST
+  - JSF
+  - JPA
+  - Linux
+  - Git
+
+sections:
+  - summary
+  - experience
+  - projects
+  - skills
+  - education
+  - certifications
+
+experience:
+  - id: admrh
+    bullets:
+      - admrh-escala
+      - admrh-plsql-performance
+      - admrh-bpmn-yaml
+      - admrh-integracao-rest
+      - admrh-testes-automatizados
+      - admrh-refatoracao
+    show_stack: true
+
+projects:
+  - bpmn-yaml-editor
+  - payroll-performance-monitor
+  - payroll-comparator
+
+skills:
+  - languages
+  - frameworks
+  - databases
+  - tools
+  - platforms
+  - practices
+
+education:
+  - postgrad-oop-java
+  - ads
+
+certifications:
+  - udemy-web
+  - udemy-csharp
+
+spoken_languages: []

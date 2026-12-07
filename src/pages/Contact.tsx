@@ -50,6 +50,15 @@ export function Contact(): JSX.Element {
         </form>
       </TerminalWindow>
 
+      <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted">
+        <a href={`mailto:${profile.person.email}`} className="hover:text-accent">
+          {profile.person.email}
+        </a>
+        <a href={`tel:${profile.person.phone.replace(/\s/g, "")}`} className="hover:text-accent">
+          {profile.person.phone}
+        </a>
+      </div>
+
       <div className="flex items-center justify-center gap-8 text-muted">
         {profile.person.links.map((link) => {
           const Icon = socialIcons[link.id];

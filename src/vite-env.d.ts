@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_BASE_PATH?: string;
   readonly VITE_PAGE_SIZE?: string;
   readonly VITE_GIT_BRANCH?: string;
+  readonly VITE_CV_VIEW?: string;
 }
 
 interface ImportMeta {
