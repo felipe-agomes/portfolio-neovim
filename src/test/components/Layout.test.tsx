@@ -1,10 +1,11 @@
 import { render, screen } from "@testing-library/react";
+import type { RenderResult } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 import { Layout } from "../../components/Layout";
 
-function renderLayout() {
+function renderLayout(): RenderResult {
   const router = createMemoryRouter(
     [
       {

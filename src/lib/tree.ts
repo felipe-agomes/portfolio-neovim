@@ -1,4 +1,4 @@
-import type { SidebarItem } from "../components/types";
+import type { SidebarItem } from "../types/ui";
 
 export function findItemById(node: SidebarItem, targetId: string): SidebarItem | undefined {
   if (node.id === targetId) {

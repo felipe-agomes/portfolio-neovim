@@ -1,6 +1,7 @@
+import type { JSX } from "react";
 import { Send, MessageSquare, User, AtSign, Github } from "lucide-react";
 
-export function Contact() {
+export function Contact(): JSX.Element {
   return (
     <div className="space-y-8 max-w-2xl mx-auto">
       <div className="flex items-center gap-4 border-b border-line pb-4">

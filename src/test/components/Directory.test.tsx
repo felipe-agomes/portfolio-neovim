@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Directory } from "../../components/Directory";
-import type { SidebarItem } from "../../components/types";
+import type { SidebarItem } from "../../types/ui";
 
 const mockDirectory: SidebarItem = {
   id: "1",
@@ -52,13 +52,13 @@ describe("Directory", () => {
     render(<Directory directory={mockDirectory} />);
 
     const button = screen.getByRole("button");
-    const svgs = () => button.querySelectorAll("svg");
+    const svgs = (): NodeListOf<Element> => button.querySelectorAll("svg");
 
     expect(svgs()).toHaveLength(1);
 
-    const closedSvg = svgs()[0].outerHTML;
+    const closedSvg = svgs()[0]?.outerHTML ?? "";
     await userEvent.click(button);
-    const openSvg = svgs()[0].outerHTML;
+    const openSvg = svgs()[0]?.outerHTML ?? "";
 
     expect(closedSvg).not.toBe(openSvg);
   });

@@ -4,13 +4,13 @@ import { app } from "../config/app";
 import { profile } from "../lib/profile";
 import { Directory } from "./Directory";
 import { File } from "./File";
-import type { SidebarItem } from "./types";
+import type { SidebarItem } from "../types/ui";
 
-type SidebarProps = {
+interface SidebarProps {
   fileTree: SidebarItem;
   selectedFileId?: string;
   onFileClick: (file: SidebarItem) => void;
-};
+}
 
 const linkIcons: Record<string, JSX.Element> = {
   linkedin: <Linkedin className="w-3 h-3" />,
@@ -18,7 +18,7 @@ const linkIcons: Record<string, JSX.Element> = {
   portfolio: <Globe className="w-3 h-3" />,
 };
 
-export function Sidebar({ fileTree, selectedFileId, onFileClick }: SidebarProps) {
+export function Sidebar({ fileTree, selectedFileId, onFileClick }: SidebarProps): JSX.Element {
   const createDirectoryStructure = (item: SidebarItem, indent = 0): JSX.Element => {
     if (item.type === "file") {
       return (

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { User } from "lucide-react";
 import { File } from "../../components/File";
-import type { SidebarItem } from "../../components/types";
+import type { SidebarItem } from "../../types/ui";
 
 const mockFile: SidebarItem = {
   id: "1",

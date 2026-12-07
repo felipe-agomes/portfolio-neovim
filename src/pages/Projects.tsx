@@ -1,9 +1,10 @@
+import type { JSX } from "react";
 import { ProjectCard } from "../components/ProjectCard";
 import { useState } from "react";
 import { env } from "../config/env";
 import { projects } from "../data/projects";
 
-export function Projects() {
+export function Projects(): JSX.Element {
   const [page, setPage] = useState(1);
 
   const totalPages = Math.ceil(projects.length / env.pageSize);

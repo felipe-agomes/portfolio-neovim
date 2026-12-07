@@ -1,24 +1,24 @@
 import type { JSX } from "react";
 
-type SidebarItem = {
+interface SidebarItem {
   id: string;
   name: string;
   type: "file" | "directory";
   path?: string;
   icon?: JSX.Element;
   children?: SidebarItem[];
-};
+}
 
-type TabItem = {
+interface TabItem {
   id: string;
   name: string;
   icon?: JSX.Element;
-};
+}
 
-type StatuslineItem = {
+interface StatuslineItem {
   id: string;
   name: string;
   icon?: JSX.Element;
-};
+}
 
 export type { SidebarItem, TabItem, StatuslineItem };

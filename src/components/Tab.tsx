@@ -1,14 +1,15 @@
-import type { TabItem } from "./types";
+import type { JSX } from "react";
+import type { TabItem } from "../types/ui";
 import { X } from "lucide-react";
 
-type TabProps = {
+interface TabProps {
   tab: TabItem;
   isSelected: boolean;
   onTabClick: (tab: TabItem) => void;
   onCloseClick: (tab: TabItem) => void;
-};
+}
 
-function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps) {
+function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps): JSX.Element {
   return (
     <button
       type="button"

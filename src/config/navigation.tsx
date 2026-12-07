@@ -1,5 +1,5 @@
 import { Briefcase, Mail, Settings, User } from "lucide-react";
-import type { SidebarItem } from "../components/types";
+import type { SidebarItem } from "../types/ui";
 
 export const fileTree: SidebarItem = {
   id: "root",

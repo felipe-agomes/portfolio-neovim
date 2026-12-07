@@ -1,11 +1,12 @@
-type ButtonProps = {
+import type { JSX } from "react";
+interface ButtonProps {
   text: string;
   onClick: () => void;
   className?: string;
   isDisabled?: boolean;
-};
+}
 
-export function Button({ text, onClick, className, isDisabled = false }: ButtonProps) {
+export function Button({ text, onClick, className, isDisabled = false }: ButtonProps): JSX.Element {
   return (
     <button
       type="button"

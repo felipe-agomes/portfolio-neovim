@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { TabItem } from "../../components/types";
+import type { TabItem } from "../../types/ui";
 import { Tab } from "../../components/Tab";
 import { User } from "lucide-react";
 

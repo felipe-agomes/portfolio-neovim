@@ -1,3 +1,9 @@
+const filetypes: Record<string, string> = {
+  md: "markdown",
+  json: "json",
+  sh: "shell",
+};
+
 export const app = {
   editorLineCount: 60,
   labels: {
@@ -12,9 +18,5 @@ export const app = {
     zoom: "100% ☰",
     defaultFiletype: "projeto",
   },
-  filetypes: {
-    md: "markdown",
-    json: "json",
-    sh: "shell",
-  } as Record<string, string>,
+  filetypes,
 };

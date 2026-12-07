@@ -1,14 +1,15 @@
+import type { JSX } from "react";
 import { Button } from "./Button";
 import { app } from "../config/app";
 
-type ProjectCardProps = {
+interface ProjectCardProps {
   id: string;
   name: string;
   content: string;
   src: string;
   viewProjectLink?: string;
   lineClamp?: number;
-};
+}
 
 export function ProjectCard({
   id,
@@ -16,8 +17,14 @@ export function ProjectCard({
   content,
   src,
   viewProjectLink,
-  lineClamp,
-}: ProjectCardProps) {
+  lineClamp = 4,
+}: ProjectCardProps): JSX.Element {
+  const openProject = (): void => {
+    if (viewProjectLink) {
+      window.open(viewProjectLink, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <div className="w-full min-w-80 max-w-120 flex flex-col gap-4 text-accent">
       <div className="flex gap-4">
@@ -45,7 +52,7 @@ export function ProjectCard({
             isDisabled={!viewProjectLink}
             className="self-start"
             text={app.labels.viewProject}
-            onClick={() => window.open(viewProjectLink, "_blank")}
+            onClick={openProject}
           />
         </div>
       </div>

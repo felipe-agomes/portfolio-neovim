@@ -1,7 +1,13 @@
-const read = (value: string | undefined, fallback: string) => value ?? fallback;
+const read = (value: string | undefined, fallback: string): string => value ?? fallback;
+
+const readPageSize = (value: string | undefined, fallback: number): number => {
+  const parsed = Number(value);
+
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+};
 
 export const env = {
   appVersion: read(import.meta.env.VITE_APP_VERSION, "1.2.0"),
-  pageSize: Number(read(import.meta.env.VITE_PAGE_SIZE, "6")),
+  pageSize: readPageSize(import.meta.env.VITE_PAGE_SIZE, 6),
   gitBranch: read(import.meta.env.VITE_GIT_BRANCH, "main"),
 };

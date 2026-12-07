@@ -1,6 +1,7 @@
+import type { JSX } from "react";
 import { skills } from "../data/skills";
 
-export function Skills() {
+export function Skills(): JSX.Element {
   return (
     <div className="space-y-6 max-w-2xl mx-auto">
       <div className="flex items-center gap-4 border-b border-line pb-4">

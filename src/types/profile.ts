@@ -1,4 +1,4 @@
-export interface Location {
+export interface ProfileLocation {
   city: string;
   state: string;
   country: string;
@@ -14,7 +14,7 @@ export interface Person {
   name: string;
   email: string;
   phone: string;
-  location: Location;
+  location: ProfileLocation;
   links: ProfileLink[];
 }
 

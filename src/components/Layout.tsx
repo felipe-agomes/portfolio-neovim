@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { Outlet, useNavigate } from "react-router";
 import { useState } from "react";
 import { Sidebar } from "./Sidebar";
@@ -6,14 +7,14 @@ import { Statusline } from "./Statusline";
 import { findItemById } from "../lib/tree";
 import { app } from "../config/app";
 import { fileTree } from "../config/navigation";
-import type { SidebarItem, TabItem } from "./types";
+import type { SidebarItem, TabItem } from "../types/ui";
 
-export function Layout() {
+export function Layout(): JSX.Element {
   const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState<SidebarItem | undefined>();
   const [tabs, setTabs] = useState<TabItem[]>([]);
 
-  const addTab = (file: SidebarItem) => {
+  const addTab = (file: SidebarItem): void => {
     setTabs((prevTabs) => {
       const isTabAlreadyOpen = prevTabs.some((tab) => tab.id === file.id);
 
@@ -25,7 +26,7 @@ export function Layout() {
     });
   };
 
-  const handleCloseClick = (tabToClose: TabItem) => {
+  const handleCloseClick = (tabToClose: TabItem): void => {
     setTabs((prevTabs) => prevTabs.filter((t) => t.id !== tabToClose.id));
 
     if (tabToClose.id === selectedFile?.id) {
@@ -33,19 +34,19 @@ export function Layout() {
     }
   };
 
-  const handleTabClick = (tab: TabItem) => {
+  const handleTabClick = (tab: TabItem): void => {
     const file = findItemById(fileTree, tab.id);
 
     setSelectedFile(file);
 
-    if (file?.path) navigate(file.path);
+    if (file?.path) void navigate(file.path);
   };
 
-  const handleFileClick = (file: SidebarItem) => {
+  const handleFileClick = (file: SidebarItem): void => {
     setSelectedFile(file);
     addTab(file);
 
-    if (file?.path) navigate(file.path);
+    if (file.path) void navigate(file.path);
   };
 
   return (

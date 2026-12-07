@@ -1,15 +1,16 @@
+import type { JSX } from "react";
 import { GitBranch, Hash, Terminal } from "lucide-react";
 import { useEffect, useState } from "react";
 import { app } from "../config/app";
 import { env } from "../config/env";
-import type { StatuslineItem } from "./types";
+import type { StatuslineItem } from "../types/ui";
 
-type StatuslineProps = {
+interface StatuslineProps {
   item?: StatuslineItem;
-};
+}
 
-export function Statusline({ item }: StatuslineProps) {
-  const ext = item?.name?.match(/\.([^.]+)$/)?.[1].toLowerCase();
+export function Statusline({ item }: StatuslineProps): JSX.Element {
+  const ext = item?.name.match(/\.([^.]+)$/)?.[1]?.toLowerCase();
   const filetype = app.filetypes[ext ?? ""] ?? app.statusline.defaultFiletype;
 
   const [currentTime, setCurrentTime] = useState(new Date());

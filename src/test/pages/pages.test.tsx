@@ -7,7 +7,7 @@ import { Skills } from "../../pages/Skills";
 import { profile } from "../../lib/profile";
 
 describe("páginas", () => {
-  const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   it("About renderiza os dados do perfil", () => {
     render(<About />);

@@ -1,8 +1,9 @@
+import type { JSX } from "react";
 import { motion } from "motion/react";
 import { env } from "../config/env";
 import { profile } from "../lib/profile";
 
-export function About() {
+export function About(): JSX.Element {
   const location = `${profile.person.location.city}, ${profile.person.location.state}`;
 
   return (

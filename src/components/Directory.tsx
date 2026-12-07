@@ -1,24 +1,25 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import type { SidebarItem } from "./types";
+import type { SidebarItem } from "../types/ui";
 import { type JSX, useState } from "react";
 
-type DirectoryProps = {
+interface DirectoryProps {
   directory: SidebarItem;
   children?: JSX.Element[];
   indent?: number;
-};
+}
 
-function Directory({ directory, children, indent = 0 }: DirectoryProps) {
+function Directory({ directory, children, indent = 0 }: DirectoryProps): JSX.Element {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const indentClass = {
-    0: "pl-2",
-    1: "pl-6",
-    2: "pl-10",
-    3: "pl-14",
-  }[indent];
+  const indentClass =
+    {
+      0: "pl-2",
+      1: "pl-6",
+      2: "pl-10",
+      3: "pl-14",
+    }[indent] ?? "pl-2";
 
-  const toggleIsOpen = () => {
+  const toggleIsOpen = (): void => {
     setIsOpen(!isOpen);
   };
 
