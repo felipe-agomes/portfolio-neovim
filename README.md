@@ -52,16 +52,31 @@ A aplicação sobe em `http://localhost:5173`.
 
 ```
 src/
-├── app/
-│   ├── components/   # Layout, Sidebar, Tabline, Statusline e UI
-│   ├── pages/        # About, Projects, Skills, Contact
-│   ├── App.tsx
-│   └── routes.ts
-├── data/             # profile.yml (dados do currículo embutidos no build)
-├── lib/              # Tipos e carregamento do perfil
-├── styles/           # Tailwind e fontes
-└── test/             # Testes e setup
+├── components/   # Layout, Sidebar, Tabline, Statusline e UI
+├── pages/        # About, Projects, Skills, Contact
+├── config/       # env, labels e árvore de navegação
+├── data/         # profile.yml, projects e skills
+├── lib/          # Tipos, perfil e utilitários
+├── styles/       # Tailwind e fontes
+├── test/         # Testes e setup
+├── App.tsx
+├── routes.ts
+└── main.tsx
 ```
+
+## Variáveis de ambiente
+
+Copie `.env.example` para `.env`. Todas têm valores padrão no código, então o
+build funciona sem `.env`:
+
+| Variável               | Descrição                    |
+| ---------------------- | ---------------------------- |
+| `VITE_APP_TITLE`       | Título da página e OG title  |
+| `VITE_APP_DESCRIPTION` | Descrição e OG description   |
+| `VITE_APP_VERSION`     | Versão exibida no About      |
+| `VITE_BASE_PATH`       | Base do build (GitHub Pages) |
+| `VITE_PAGE_SIZE`       | Itens por página em Projects |
+| `VITE_GIT_BRANCH`      | Branch exibida na statusline |
 
 ## Dados do perfil
 

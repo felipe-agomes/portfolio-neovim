@@ -1,0 +1,75 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { TabItem } from "../../components/types";
+import { Tab } from "../../components/Tab";
+import { User } from "lucide-react";
+
+const mockTab: TabItem = {
+  id: "1",
+  name: "index.tsx",
+  icon: <User className="w-4 h-4 text-accent" />,
+};
+
+describe("Tab", () => {
+  it("renderiza o nome e o ícone da tab", () => {
+    render(<Tab tab={mockTab} isSelected={false} onTabClick={vi.fn()} onCloseClick={vi.fn()} />);
+
+    expect(screen.getByText("index.tsx")).toBeInTheDocument();
+  });
+
+  it("aplica estilos de selecionada quando isSelected é true", () => {
+    render(<Tab tab={mockTab} isSelected={true} onTabClick={vi.fn()} onCloseClick={vi.fn()} />);
+
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("bg-surface", "text-bright", "italic");
+  });
+
+  it("aplica estilos de não selecionada quando isSelected é false", () => {
+    render(<Tab tab={mockTab} isSelected={false} onTabClick={vi.fn()} onCloseClick={vi.fn()} />);
+
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("bg-tab", "text-dim");
+  });
+
+  it("chama onTabClick com a tab ao clicar no botão", async () => {
+    const handleTabClick = vi.fn();
+    render(
+      <Tab tab={mockTab} isSelected={false} onTabClick={handleTabClick} onCloseClick={vi.fn()} />,
+    );
+
+    await userEvent.click(screen.getByRole("button"));
+
+    expect(handleTabClick).toHaveBeenCalledOnce();
+    expect(handleTabClick).toHaveBeenCalledWith(mockTab);
+  });
+
+  it("chama onCloseClick com a tab ao clicar no ícone X", async () => {
+    const handleCloseClick = vi.fn();
+    render(
+      <Tab tab={mockTab} isSelected={false} onTabClick={vi.fn()} onCloseClick={handleCloseClick} />,
+    );
+
+    await userEvent.click(screen.getByTestId("tab-close"));
+
+    expect(handleCloseClick).toHaveBeenCalledOnce();
+    expect(handleCloseClick).toHaveBeenCalledWith(mockTab);
+  });
+
+  it("não chama onTabClick ao clicar no X (stopPropagation)", async () => {
+    const handleTabClick = vi.fn();
+    const handleCloseClick = vi.fn();
+    render(
+      <Tab
+        tab={mockTab}
+        isSelected={false}
+        onTabClick={handleTabClick}
+        onCloseClick={handleCloseClick}
+      />,
+    );
+
+    await userEvent.click(screen.getByTestId("tab-close"));
+
+    expect(handleCloseClick).toHaveBeenCalledOnce();
+    expect(handleTabClick).not.toHaveBeenCalled();
+  });
+});
