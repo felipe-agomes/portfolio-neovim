@@ -1,9 +1,10 @@
 import type { JSX } from "react";
 import { GitBranch, Hash, Terminal } from "lucide-react";
-import { useEffect, useState } from "react";
 import { app } from "../config/app";
 import { env } from "../config/env";
+import { useClock } from "../lib/useClock";
 import type { EditorItem } from "../types/ui";
+import { ItemIcon } from "./ItemIcon";
 
 interface StatuslineProps {
   item?: EditorItem;
@@ -13,15 +14,7 @@ export function Statusline({ item }: StatuslineProps): JSX.Element {
   const ext = item?.name.match(/\.([^.]+)$/)?.[1]?.toLowerCase();
   const filetype = app.filetypes[ext ?? ""] ?? app.statusline.defaultFiletype;
 
-  const [currentTime, setCurrentTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 30_000);
-
-    return () => clearInterval(timer);
-  }, []);
+  const currentTime = useClock();
 
   const hours = currentTime.getHours().toString().padStart(2, "0");
   const minutes = currentTime.getMinutes().toString().padStart(2, "0");
@@ -48,7 +41,7 @@ export function Statusline({ item }: StatuslineProps): JSX.Element {
           <span>{app.statusline.encoding}</span>
         </div>
         <div className="flex items-center gap-2">
-          {item?.icon}
+          <ItemIcon icon={item?.icon} className="w-3 h-3" />
           <span className="uppercase">{filetype}</span>
         </div>
         <div className="flex items-center gap-1">

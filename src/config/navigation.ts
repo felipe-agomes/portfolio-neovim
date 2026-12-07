@@ -1,16 +1,18 @@
 import { Briefcase, Mail, Settings, User } from "lucide-react";
 import type { SidebarItem } from "../types/ui";
+import { app } from "./app";
 
 export const fileTree: SidebarItem = {
   id: "root",
-  name: "portifolio",
+  name: app.workspaceName,
   type: "directory",
   children: [
     {
       id: "about",
       name: "about_me.md",
       type: "file",
-      icon: <User className="w-4 h-4 text-accent" />,
+      icon: User,
+      iconClassName: "w-4 h-4 text-accent",
     },
     {
       id: "projects",
@@ -21,8 +23,9 @@ export const fileTree: SidebarItem = {
           id: "resume",
           name: "RESUME.md",
           path: "/projects",
-          icon: <Briefcase className="w-4 h-4 text-yellow" />,
           type: "file",
+          icon: Briefcase,
+          iconClassName: "w-4 h-4 text-yellow",
         },
       ],
     },
@@ -30,13 +33,15 @@ export const fileTree: SidebarItem = {
       id: "skills",
       name: "skills.json",
       type: "file",
-      icon: <Settings className="w-4 h-4 text-green" />,
+      icon: Settings,
+      iconClassName: "w-4 h-4 text-green",
     },
     {
       id: "contact",
       name: "contact.sh",
       type: "file",
-      icon: <Mail className="w-4 h-4 text-orange" />,
+      icon: Mail,
+      iconClassName: "w-4 h-4 text-orange",
     },
   ],
 };

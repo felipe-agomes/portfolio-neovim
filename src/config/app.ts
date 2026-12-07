@@ -6,6 +6,8 @@ const filetypes: Record<string, string> = {
 
 export const app = {
   editorLineCount: 60,
+  projectPath: "~/portfolio",
+  workspaceName: "portifolio",
   labels: {
     explorer: "Explorer",
     socials: "Socials",

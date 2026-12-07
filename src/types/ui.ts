@@ -1,9 +1,10 @@
-import type { JSX } from "react";
+import type { LucideIcon } from "lucide-react";
 
 interface EditorItem {
   id: string;
   name: string;
-  icon?: JSX.Element;
+  icon?: LucideIcon;
+  iconClassName?: string;
 }
 
 interface SidebarItem extends EditorItem {

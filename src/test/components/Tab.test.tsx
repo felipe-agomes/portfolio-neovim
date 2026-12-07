@@ -7,7 +7,7 @@ import type { EditorItem } from "../../types/ui";
 const mockTab: EditorItem = {
   id: "1",
   name: "index.tsx",
-  icon: <User data-testid="file-icon" className="w-4 h-4 text-accent" />,
+  icon: User,
 };
 
 describe("Tab", () => {

@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import { X } from "lucide-react";
 import type { EditorItem } from "../types/ui";
+import { ItemIcon } from "./ItemIcon";
 
 interface TabProps {
   tab: EditorItem;
@@ -28,7 +29,7 @@ export function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps): JS
           : "bg-tab text-dim border-b-tab"
       }`}
     >
-      <span>{tab.icon}</span>
+      <ItemIcon icon={tab.icon} />
       <span className="truncate">{tab.name}</span>
       <button
         type="button"

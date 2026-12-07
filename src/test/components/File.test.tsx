@@ -8,7 +8,8 @@ const mockFile: SidebarItem = {
   id: "1",
   name: "index.tsx",
   type: "file",
-  icon: <User data-testid="file-icon" className="w-4 h-4 text-accent" />,
+  icon: User,
+  iconClassName: "w-4 h-4 text-accent",
 };
 
 describe("File", () => {
@@ -16,7 +17,7 @@ describe("File", () => {
     render(<File file={mockFile} isSelected={false} onClick={vi.fn()} />);
 
     expect(screen.getByText("index.tsx")).toBeInTheDocument();
-    expect(screen.getByTestId("file-icon")).toBeInTheDocument();
+    expect(document.querySelector("svg")).toBeInTheDocument();
   });
 
   it("aplica bg de selecionado quando isSelected é true", () => {
