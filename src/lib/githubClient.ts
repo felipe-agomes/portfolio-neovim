@@ -1,18 +1,23 @@
 import type { GitHubRepo, GitHubFileContent } from "./types";
 
-const TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
-const USER = import.meta.env.VITE_GITHUB_USER;
-
 const GITHUB_URL = "https://api.github.com";
 
-const headers = {
-  Authorization: `Bearer ${TOKEN}`,
-  Accept: "application/vnd.github+json",
-  "X-GitHub-Api-Version": "2022-11-28",
-};
+function getHeaders(): HeadersInit {
+  const token = import.meta.env.VITE_GITHUB_TOKEN;
+
+  return {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+function getGithubUser(): string {
+  return import.meta.env.VITE_GITHUB_USER ?? "";
+}
 
 export async function fetchGithub<T>(url: string): Promise<T> {
-  const response = await fetch(url, { headers });
+  const response = await fetch(url, { headers: getHeaders() });
 
   if (response.status === 403) {
     const resetAt = response.headers.get("x-ratelimit-reset");
@@ -51,7 +56,7 @@ export async function getAllRepos(): Promise<GitHubRepo[]> {
 }
 
 export async function getFileContent(name: string, path: string): Promise<string | null> {
-  const url = `${GITHUB_URL}/repos/${USER}/${name}/contents/${path}`;
+  const url = `${GITHUB_URL}/repos/${getGithubUser()}/${name}/contents/${path}`;
   const result = await fetchGithub<GitHubFileContent | null>(url);
 
   return result?.content ? atob(result.content) : null;

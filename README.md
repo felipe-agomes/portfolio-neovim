@@ -30,14 +30,19 @@ A aplicação sobe em `http://localhost:5173`.
 
 ## Scripts
 
-| Script             | Descrição                     |
-| ------------------ | ----------------------------- |
-| `bun run dev`      | Servidor de desenvolvimento   |
-| `bun run build`    | Typecheck + build de produção |
-| `bun run preview`  | Pré-visualiza o build         |
-| `bun run lint`     | ESLint                        |
-| `bun run test`     | Vitest em modo watch          |
-| `bun run coverage` | Cobertura de testes           |
+| Script                     | Descrição                                  |
+| -------------------------- | ------------------------------------------ |
+| `bun run dev`              | Servidor de desenvolvimento                |
+| `bun run build`            | Typecheck + build de produção              |
+| `bun run preview`          | Pré-visualiza o build                      |
+| `bun run lint`             | ESLint                                     |
+| `bun run typecheck`        | Checagem de tipos (`tsc -b`)               |
+| `bun run format`           | Formata com Prettier                       |
+| `bun run test`             | Vitest em modo watch                       |
+| `bun run test:run`         | Vitest uma vez                             |
+| `bun run test:integration` | Testes reais contra a API do GitHub        |
+| `bun run coverage`         | Cobertura de testes                        |
+| `bun run check`            | format + lint + typecheck + testes + build |
 
 ## Estrutura
 

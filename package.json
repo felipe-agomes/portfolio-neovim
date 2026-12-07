@@ -18,9 +18,10 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
+    "test:integration": "VITE_INTEGRATION=1 vitest run src/test/integration",
     "test:ui": "vitest --ui",
     "coverage": "vitest run --coverage",
-    "check": "bun run format:check && bun run lint && bun run typecheck && bun run build",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test:run && bun run build",
     "prepare": "husky"
   },
   "lint-staged": {
