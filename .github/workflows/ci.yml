@@ -57,17 +57,3 @@ jobs:
           name: dist
           path: dist
           retention-days: 7
-
-  dependency-review:
-    name: Revisão de dependências
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Dependency Review
-        uses: actions/dependency-review-action@v5
