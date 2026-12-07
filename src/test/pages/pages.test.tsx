@@ -21,7 +21,7 @@ describe("páginas", () => {
     render(<Projects />);
 
     expect(screen.getByText("Projeto 1")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "→" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /próxima página/i })).toBeInTheDocument();
   });
 
   it("Skills renderiza os grupos de skills", () => {

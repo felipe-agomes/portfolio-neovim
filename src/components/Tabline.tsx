@@ -1,12 +1,12 @@
 import type { JSX } from "react";
-import type { TabItem } from "../types/ui";
+import type { EditorItem } from "../types/ui";
 import { Tab } from "./Tab";
 
 interface TablineProps {
-  tabs: TabItem[];
+  tabs: EditorItem[];
   selectedTabId?: string;
-  onTabClick: (tab: TabItem) => void;
-  onCloseClick: (tab: TabItem) => void;
+  onTabClick: (tab: EditorItem) => void;
+  onCloseClick: (tab: EditorItem) => void;
 }
 
 export function Tabline({

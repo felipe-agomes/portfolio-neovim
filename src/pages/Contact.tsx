@@ -1,15 +1,11 @@
 import type { JSX } from "react";
 import { Send, MessageSquare, User, AtSign, Github } from "lucide-react";
+import { PageHeader } from "../components/PageHeader";
 
 export function Contact(): JSX.Element {
   return (
     <div className="space-y-8 max-w-2xl mx-auto">
-      <div className="flex items-center gap-4 border-b border-line pb-4">
-        <h1 className="text-2xl font-bold text-orange">Contact</h1>
-        <div className="px-2 py-0.5 rounded text-[10px] font-bold bg-overlay text-orange">
-          sh ./contact.sh
-        </div>
-      </div>
+      <PageHeader title="Contact" badge="sh ./contact.sh" tone="orange" />
 
       <div className="bg-deep border border-line rounded-lg overflow-hidden shadow-2xl">
         <div className="flex items-center justify-between p-2 px-4 bg-line border-b border-line">

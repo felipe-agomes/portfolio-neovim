@@ -1,4 +1,6 @@
-export const projects = [
+import type { ProjectPreview } from "../types/content";
+
+export const projects: ProjectPreview[] = [
   {
     id: "project_1",
     name: "Projeto 1",

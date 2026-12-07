@@ -1,20 +1,28 @@
 import type { JSX } from "react";
-import type { TabItem } from "../types/ui";
 import { X } from "lucide-react";
+import type { EditorItem } from "../types/ui";
 
 interface TabProps {
-  tab: TabItem;
+  tab: EditorItem;
   isSelected: boolean;
-  onTabClick: (tab: TabItem) => void;
-  onCloseClick: (tab: TabItem) => void;
+  onTabClick: (tab: EditorItem) => void;
+  onCloseClick: (tab: EditorItem) => void;
 }
 
-function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps): JSX.Element {
+export function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps): JSX.Element {
   return (
-    <button
-      type="button"
+    <div
+      role="tab"
+      aria-selected={isSelected}
+      tabIndex={0}
       onClick={() => onTabClick(tab)}
-      className={`flex items-center gap-2 px-4 py-1 text-xs font-bold border-b-2 border-r border-r-ink min-w-[120px] transition-colors ${
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onTabClick(tab);
+        }
+      }}
+      className={`flex items-center gap-2 px-4 py-1 text-xs font-bold border-b-2 border-r border-r-ink min-w-[120px] transition-colors cursor-pointer ${
         isSelected
           ? "bg-surface text-bright border-b-accent-border italic"
           : "bg-tab text-dim border-b-tab"
@@ -22,16 +30,17 @@ function Tab({ tab, isSelected, onTabClick, onCloseClick }: TabProps): JSX.Eleme
     >
       <span>{tab.icon}</span>
       <span className="truncate">{tab.name}</span>
-      <X
-        data-testid="tab-close"
-        className="w-3 h-3 ml-auto text-dim hover:text-red"
-        onClick={(e) => {
-          e.stopPropagation();
+      <button
+        type="button"
+        aria-label={`Fechar ${tab.name}`}
+        className="ml-auto text-dim hover:text-red"
+        onClick={(event) => {
+          event.stopPropagation();
           onCloseClick(tab);
         }}
-      />
-    </button>
+      >
+        <X data-testid="tab-close" className="w-3 h-3" />
+      </button>
+    </div>
   );
 }
-
-export { Tab };

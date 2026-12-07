@@ -8,7 +8,6 @@ interface ProjectCardProps {
   content: string;
   src: string;
   viewProjectLink?: string;
-  lineClamp?: number;
 }
 
 export function ProjectCard({
@@ -17,7 +16,6 @@ export function ProjectCard({
   content,
   src,
   viewProjectLink,
-  lineClamp = 4,
 }: ProjectCardProps): JSX.Element {
   const openProject = (): void => {
     if (viewProjectLink) {
@@ -36,17 +34,7 @@ export function ProjectCard({
           <img alt={name} src={src} className="w-full h-full object-cover object-top" />
         </div>
         <div className="flex flex-col gap-4 p-4 text-xs border-t border-accent">
-          <p
-            className={`text-bright overflow-hidden`}
-            style={{
-              display: "-webkit-box",
-              WebkitBoxOrient: "vertical",
-              WebkitLineClamp: lineClamp,
-              minHeight: `calc(${lineClamp} * 1lh)`,
-            }}
-          >
-            {content}
-          </p>
+          <p className="text-bright overflow-hidden line-clamp-4">{content}</p>
 
           <Button
             isDisabled={!viewProjectLink}

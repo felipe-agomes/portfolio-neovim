@@ -21,13 +21,14 @@ export function Projects(): JSX.Element {
             name={project.name}
             src={project.src}
             content={project.resume}
-            lineClamp={4}
           />
         ))}
       </div>
 
       <div className="flex items-center gap-2 text-sm">
         <button
+          type="button"
+          aria-label="Página anterior"
           onClick={() => setPage((p) => p - 1)}
           disabled={page === 1}
           className="px-3 py-1 border border-overlay rounded hover:bg-overlay disabled:opacity-30 transition-colors"
@@ -38,6 +39,8 @@ export function Projects(): JSX.Element {
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
           <button
             key={p}
+            type="button"
+            aria-label={`Página ${p}`}
             onClick={() => setPage(p)}
             className={`px-3 py-1 border rounded transition-colors ${
               p === page ? "border-accent text-accent" : "border-overlay hover:bg-overlay"
@@ -48,6 +51,8 @@ export function Projects(): JSX.Element {
         ))}
 
         <button
+          type="button"
+          aria-label="Próxima página"
           onClick={() => setPage((p) => p + 1)}
           disabled={page === totalPages}
           className="px-3 py-1 border border-overlay rounded hover:bg-overlay disabled:opacity-30 transition-colors"

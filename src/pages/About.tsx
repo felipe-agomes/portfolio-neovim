@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { motion } from "motion/react";
+import { PageHeader } from "../components/PageHeader";
 import { env } from "../config/env";
 import { profile } from "../lib/profile";
 
@@ -8,12 +9,7 @@ export function About(): JSX.Element {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4 border-b border-line pb-4">
-        <h1 className="text-2xl font-bold text-accent">About Me</h1>
-        <div className="px-2 py-0.5 rounded text-[10px] font-bold bg-badge text-accent">
-          {env.appVersion}
-        </div>
-      </div>
+      <PageHeader title="About Me" badge={env.appVersion} tone="accent" />
 
       <div className="space-y-4">
         <p className="text-fg leading-6">

@@ -1,18 +1,20 @@
 import type { JSX } from "react";
 import { Outlet, useNavigate } from "react-router";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Sidebar } from "./Sidebar";
 import { Tabline } from "./Tabline";
 import { Statusline } from "./Statusline";
-import { findItemById } from "../lib/tree";
 import { app } from "../config/app";
+import { findItemById } from "../lib/tree";
 import { fileTree } from "../config/navigation";
-import type { SidebarItem, TabItem } from "../types/ui";
+import type { EditorItem, SidebarItem } from "../types/ui";
+
+const LINE_NUMBERS = Array.from({ length: app.editorLineCount }, (_, index) => index + 1);
 
 export function Layout(): JSX.Element {
   const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState<SidebarItem | undefined>();
-  const [tabs, setTabs] = useState<TabItem[]>([]);
+  const [tabs, setTabs] = useState<EditorItem[]>([]);
 
   const addTab = (file: SidebarItem): void => {
     setTabs((prevTabs) => {
@@ -26,7 +28,7 @@ export function Layout(): JSX.Element {
     });
   };
 
-  const handleCloseClick = (tabToClose: TabItem): void => {
+  const handleCloseClick = (tabToClose: EditorItem): void => {
     setTabs((prevTabs) => prevTabs.filter((t) => t.id !== tabToClose.id));
 
     if (tabToClose.id === selectedFile?.id) {
@@ -34,7 +36,7 @@ export function Layout(): JSX.Element {
     }
   };
 
-  const handleTabClick = (tab: TabItem): void => {
+  const handleTabClick = (tab: EditorItem): void => {
     const file = findItemById(fileTree, tab.id);
 
     setSelectedFile(file);
@@ -65,14 +67,16 @@ export function Layout(): JSX.Element {
         />
         <main className="flex flex-1 relative overflow-hidden bg-surface border-l border-ink">
           <div className="w-18 text-right pr-4 text-overlay font-bold text-xs font-mono leading-6">
-            {Array.from({ length: app.editorLineCount }).map((_, i) => (
-              <div key={i}>{i + 1}</div>
+            {LINE_NUMBERS.map((line) => (
+              <div key={line}>{line}</div>
             ))}
           </div>
 
-          <div className="flex-1 overflow-auto ">
+          <div className="flex-1 overflow-auto">
             <div className="w-full h-full px-8">
-              <Outlet />
+              <Suspense fallback={<p className="p-8 text-muted">Carregando...</p>}>
+                <Outlet />
+              </Suspense>
             </div>
           </div>
         </main>

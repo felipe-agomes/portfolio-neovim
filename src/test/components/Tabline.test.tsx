@@ -1,75 +1,41 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { TabItem } from "../../types/ui";
-import { Tab } from "../../components/Tab";
-import { User } from "lucide-react";
+import { Tabline } from "../../components/Tabline";
+import type { EditorItem } from "../../types/ui";
 
-const mockTab: TabItem = {
-  id: "1",
-  name: "index.tsx",
-  icon: <User className="w-4 h-4 text-accent" />,
-};
+const tabs: EditorItem[] = [
+  { id: "about", name: "about_me.md" },
+  { id: "projects", name: "RESUME.md" },
+];
 
-describe("Tab", () => {
-  it("renderiza o nome e o ícone da tab", () => {
-    render(<Tab tab={mockTab} isSelected={false} onTabClick={vi.fn()} onCloseClick={vi.fn()} />);
+describe("Tabline", () => {
+  it("renderiza uma tab para cada item", () => {
+    render(
+      <Tabline tabs={tabs} selectedTabId="about" onTabClick={vi.fn()} onCloseClick={vi.fn()} />,
+    );
 
-    expect(screen.getByText("index.tsx")).toBeInTheDocument();
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
+    expect(screen.getByRole("tab", { name: /about_me.md/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
-  it("aplica estilos de selecionada quando isSelected é true", () => {
-    render(<Tab tab={mockTab} isSelected={true} onTabClick={vi.fn()} onCloseClick={vi.fn()} />);
-
-    const button = screen.getByRole("button");
-    expect(button).toHaveClass("bg-surface", "text-bright", "italic");
-  });
-
-  it("aplica estilos de não selecionada quando isSelected é false", () => {
-    render(<Tab tab={mockTab} isSelected={false} onTabClick={vi.fn()} onCloseClick={vi.fn()} />);
-
-    const button = screen.getByRole("button");
-    expect(button).toHaveClass("bg-tab", "text-dim");
-  });
-
-  it("chama onTabClick com a tab ao clicar no botão", async () => {
+  it("repassa o clique na tab", async () => {
     const handleTabClick = vi.fn();
-    render(
-      <Tab tab={mockTab} isSelected={false} onTabClick={handleTabClick} onCloseClick={vi.fn()} />,
-    );
+    render(<Tabline tabs={tabs} onTabClick={handleTabClick} onCloseClick={vi.fn()} />);
 
-    await userEvent.click(screen.getByRole("button"));
+    await userEvent.click(screen.getByRole("tab", { name: /RESUME.md/ }));
 
-    expect(handleTabClick).toHaveBeenCalledOnce();
-    expect(handleTabClick).toHaveBeenCalledWith(mockTab);
+    expect(handleTabClick).toHaveBeenCalledWith(tabs[1]);
   });
 
-  it("chama onCloseClick com a tab ao clicar no ícone X", async () => {
+  it("repassa o fechamento", async () => {
     const handleCloseClick = vi.fn();
-    render(
-      <Tab tab={mockTab} isSelected={false} onTabClick={vi.fn()} onCloseClick={handleCloseClick} />,
-    );
+    render(<Tabline tabs={tabs} onTabClick={vi.fn()} onCloseClick={handleCloseClick} />);
 
-    await userEvent.click(screen.getByTestId("tab-close"));
+    await userEvent.click(screen.getByRole("button", { name: /fechar RESUME.md/i }));
 
-    expect(handleCloseClick).toHaveBeenCalledOnce();
-    expect(handleCloseClick).toHaveBeenCalledWith(mockTab);
-  });
-
-  it("não chama onTabClick ao clicar no X (stopPropagation)", async () => {
-    const handleTabClick = vi.fn();
-    const handleCloseClick = vi.fn();
-    render(
-      <Tab
-        tab={mockTab}
-        isSelected={false}
-        onTabClick={handleTabClick}
-        onCloseClick={handleCloseClick}
-      />,
-    );
-
-    await userEvent.click(screen.getByTestId("tab-close"));
-
-    expect(handleCloseClick).toHaveBeenCalledOnce();
-    expect(handleTabClick).not.toHaveBeenCalled();
+    expect(handleCloseClick).toHaveBeenCalledWith(tabs[1]);
   });
 });

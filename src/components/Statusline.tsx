@@ -3,10 +3,10 @@ import { GitBranch, Hash, Terminal } from "lucide-react";
 import { useEffect, useState } from "react";
 import { app } from "../config/app";
 import { env } from "../config/env";
-import type { StatuslineItem } from "../types/ui";
+import type { EditorItem } from "../types/ui";
 
 interface StatuslineProps {
-  item?: StatuslineItem;
+  item?: EditorItem;
 }
 
 export function Statusline({ item }: StatuslineProps): JSX.Element {
@@ -18,7 +18,7 @@ export function Statusline({ item }: StatuslineProps): JSX.Element {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
-    }, 1000);
+    }, 30_000);
 
     return () => clearInterval(timer);
   }, []);
