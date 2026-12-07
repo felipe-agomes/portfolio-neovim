@@ -1,0 +1,330 @@
+# yaml-language-server: $schema=../schema.json
+version: 2
+
+person:
+  name: Felipe de Almeida Gomes
+  email: falmeidagomes13@gmail.com
+  phone: "+55 48 98800-6507"
+  location:
+    city: Florianópolis
+    state: SC
+    country: BR
+  links:
+    - id: linkedin
+      label: LinkedIn
+      url: https://www.linkedin.com/in/felipe-de-almeida-gomes
+    - id: github
+      label: GitHub
+      url: https://github.com/felipe-agomes
+    - id: portfolio
+      label: Portfólio
+      url: https://felipegomes.netlify.app
+
+career:
+  since: 2023-10
+  headline: Desenvolvedor Backend Java | Oracle PL/SQL | APIs REST
+  summary: |-
+    Desenvolvedor backend pleno com 3 anos de experiência em sistemas de RH e folha de pagamento para o setor público, atendendo mais de 80 órgãos e bases com dezenas de milhares de servidores. Atua com Java, Oracle PL/SQL e APIs REST, com foco em performance, refatoração de código legado e integrações. Aplica Clean Code, SOLID, Design Patterns e testes automatizados.
+  long_bio: |-
+    Desenvolvedor Full Stack com foco em Java e Oracle PL/SQL, atuando principalmente em backend, integrações e otimização de performance. Trabalho no desenvolvimento de sistemas corporativos de RH, refinando consultas, melhorando rotinas críticas e garantindo estabilidade em ambientes Linux. Tenho domínio de múltiplas stacks, como JSF, React, Node e TypeScript, e gosto de criar soluções limpas, escaláveis e fáceis de manter. Meu objetivo é elevar a qualidade do software, reduzir complexidade e entregar resultados consistentes.
+  objectives: |-
+    Atuar como desenvolvedor backend Java em produtos de alta escala, com foco em performance, integrações e evolução de sistemas corporativos.
+  availability:
+    work_models:
+      - remote
+      - hybrid
+    start: immediate
+
+experience:
+  - id: admrh
+    company: ADMRH
+    company_description: Empresa de software de gestão de RH para órgãos públicos.
+    role: Desenvolvedor Full Stack
+    start: 2023-10
+    end: null
+    location: Florianópolis, SC
+    work_model: hybrid
+    scale:
+      employees: 100
+      clients: 80
+      team_size: null
+      largest_client:
+        name: TJSC
+        active_employees: 40000
+    stack:
+      - Java 11
+      - Python
+      - JSF
+      - PrimeFaces
+      - JPA
+      - REST
+      - Spring Boot
+      - WildFly
+      - Oracle
+      - PL/SQL
+      - JUnit
+      - Mockito
+      - Maven
+      - Docker
+    achievements:
+      - id: admrh-escala
+        text: |-
+          Atuação em sistema de RH usado por mais de 80 órgãos públicos, incluindo o TJSC, com mais de 40 mil servidores ativos.
+        tags:
+          - setor-publico
+          - escala
+      - id: admrh-plsql-performance
+        text: |-
+          Otimização de procedures, functions, triggers e consultas PL/SQL críticas, com criação de índices no Oracle, reduzindo o tempo de rotinas de fechamento de folha sobre bases de grande volume.
+        tags:
+          - oracle
+          - plsql
+          - performance
+        metrics:
+          before: null
+          after: null
+      - id: admrh-bpmn-yaml
+        text: |-
+          Desenvolvimento de ferramenta de exportação, edição em massa e importação de fluxos BPMN em YAML, reduzindo a migração de homologação para produção de 2 a 3 dias para menos de 1 minuto.
+        tags:
+          - automacao
+          - bpmn
+        metrics:
+          before: 2 a 3 dias
+          after: menos de 1 minuto
+      - id: admrh-integracao-rest
+        text: |-
+          Refatoração de integração REST com órgão público em camadas (cliente HTTP, gateway, mapper, repositório e serviço), com autenticação, retry e sincronização com Oracle.
+        tags:
+          - rest
+          - integracao
+      - id: admrh-testes-automatizados
+        text: |-
+          Desenvolvimento de CLI para automação de testes de fluxos JSF/PrimeFaces a partir de cenários em YAML, reduzindo conferências manuais.
+        tags:
+          - testes
+          - automacao
+      - id: admrh-refatoracao
+        text: |-
+          Refatoração de código legado com Clean Code e Design Patterns, reduzindo complexidade e facilitando a manutenção.
+        tags:
+          - clean-code
+          - design-patterns
+      - id: admrh-automacoes
+        text: |-
+          Identificação e implementação de automações para reduzir tarefas manuais e retrabalho em rotinas de RH.
+        tags:
+          - automacao
+    notes: |-
+      Contexto adicional: sistemas de RH/folha usados por prefeituras, tribunais e câmaras. O TJSC é o maior cliente em volume de servidores ativos. A stack principal é Java + JSF + JPA + Oracle PL/SQL, com integrações REST e rotinas em Linux.
+
+projects:
+  - id: fastapi-tasks-api
+    name: API com FastAPI
+    context: ADMRH
+    kind: work
+    summary: |-
+      API REST com autenticação JWT, filtros e paginação, usando FastAPI, Pydantic, SQLAlchemy e PLSQL. Inclui migrações com Alembic, testes com pytest, Docker Compose e CI no GitHub Actions.
+    stack:
+      - Python
+      - FastAPI
+      - Pydantic
+      - SQLAlchemy
+      - PLSQL
+      - Alembic
+      - JWT
+      - pytest
+      - Docker
+
+  - id: bpmn-yaml-editor
+    name: Gerenciador de fluxos BPMN em YAML
+    context: ADMRH
+    kind: work
+    summary: |-
+      CLI em Java 21/Spring Boot para exportar, editar em massa e importar fluxos BPMN do FlowFast WFL (Oracle) em YAML, com sincronização entre ambientes. Automatiza migrações e ajustes repetitivos, reduzindo erros e retrabalho.
+    stack:
+      - Java
+      - Oracle
+      - YAML
+      - BPMN
+    notes: |-
+      O ganho principal foi trocar um processo manual de 2 a 3 dias por uma importação de menos de 1 minuto.
+
+  - id: payroll-performance-monitor
+    name: Monitor de performance do cálculo de folha
+    context: ADMRH
+    kind: work
+    summary: |-
+      Monitor de tempo por fórmula, tempo médio por servidor e tempo total do cálculo da folha, usado para identificar gargalos.
+    stack:
+      - Java
+      - PL/SQL
+      - Oracle
+    notes: |-
+      A ferramenta revelou fórmulas que levavam até 1 minuto por colaborador.
+
+  - id: payroll-comparator
+    name: Comparador de cálculos de folha
+    context: ADMRH
+    kind: work
+    summary: |-
+      Compara duas execuções de folha e identifica registros adicionados, removidos e alterados, com estatísticas para acelerar a conferência.
+    stack:
+      - Java
+      - PL/SQL
+      - Oracle
+
+  - id: jsf-test-cli
+    name: Automação de testes de fluxos
+    context: ADMRH
+    kind: work
+    summary: |-
+      CLI que automatiza interações em telas JSF/PrimeFaces a partir de cenários descritos em YAML, usada para testar fluxos BPMN e reduzir conferências manuais.
+    stack:
+      - Java
+      - Spring Boot
+      - Spring Shell
+      - Playwright
+      - YAML
+
+  - id: protocol-integration
+    name: Integração com sistema externo de protocolos
+    context: ADMRH
+    kind: work
+    summary: |-
+      Refatoração de integração REST em camadas (cliente HTTP, gateway, mapper, repositório e serviço), com autenticação, retry e sincronização com Oracle.
+    stack:
+      - Java
+      - REST
+      - Gson
+      - JPA
+      - Oracle
+
+skills:
+  - id: python
+    label: Python e APIs
+    items:
+      - Python
+      - FastAPI
+      - Pydantic
+      - SQLAlchemy
+      - Alembic
+      - REST
+      - SQL
+      - JWT
+      - pytest
+
+  - id: languages
+    label: Linguagens
+    items:
+      - Java
+      - JavaScript
+      - TypeScript
+      - Python
+      - PL/SQL
+      - SQL
+      - C#
+      - HTML
+      - CSS
+
+  - id: frameworks
+    label: Frameworks e Bibliotecas
+    items:
+      - JSF
+      - JPA
+      - Java EE
+      - Spring
+      - Spring Boot
+      - Spring Shell
+      - REST
+      - React
+      - Node.js
+      - Express
+      - Playwright
+      - PrimeFaces
+      - JUnit
+      - Mockito
+
+  - id: databases
+    label: Bancos de Dados
+    items:
+      - Oracle
+      - PostgreSQL
+
+  - id: tools
+    label: Ferramentas
+    items:
+      - Git
+      - GitHub
+      - Docker
+      - Postman
+      - IntelliJ IDEA
+      - VS Code
+      - Neovim
+      - Eclipse
+      - Maven
+      - Gradle
+
+  - id: platforms
+    label: Plataformas
+    items:
+      - Linux
+      - Windows
+      - Wildfly
+
+  - id: practices
+    label: Práticas de Engenharia
+    items:
+      - Clean Code
+      - SOLID
+      - Design Patterns
+      - CI/CD
+      - Testes automatizados
+      - Code Review
+      - Levantamento de Requisitos
+      - Arquitetura de Software
+
+education:
+  - id: postgrad-oop-java
+    degree: Pós-graduação em Desenvolvimento Orientado a Objetos com Java
+    institution: Estácio
+    type: postgraduate
+    start: 2024-10
+    end: 2025-10
+    status: completed
+
+  - id: ads
+    degree: Superior em Análise e Desenvolvimento de Sistemas
+    institution: Estácio
+    type: degree
+    start: 2022-06
+    end: 2024-12
+    status: completed
+
+certifications:
+  - id: udemy-web
+    name: Desenvolvimento Web
+    institution: Udemy
+    year: 2023
+    workload_hours: null
+    url: null
+
+  - id: udemy-csharp
+    name: C# Programação Orientada a Objetos
+    institution: Udemy
+    year: 2023
+    workload_hours: null
+    url: null
+
+spoken_languages:
+  - id: portuguese
+    language: Português
+    level: Nativo
+  - id: english
+    language: Inglês
+    level: Básico
+    notes: |-
+      Informação mantida na base de conhecimento, mas omitida do PDF por decisão do candidato.
+
+notes: |-
+  Base de conhecimento da carreira. Informações que não aparecem no currículo ficam nos campos `notes`, `long_bio`, `objectives` e nos itens não selecionados em `cv.yml`.

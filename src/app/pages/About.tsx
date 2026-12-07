@@ -1,14 +1,8 @@
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
-import { loadProfile } from "../../lib/profile";
-import type { Profile } from "../../lib/types";
+import { profile } from "../../lib/profile";
 
 export function About() {
-  const [profile, setProfile] = useState<Profile | undefined>();
-
-  useEffect(() => {
-    loadProfile().then(setProfile);
-  }, []);
+  const location = `${profile.person.location.city}, ${profile.person.location.state}`;
 
   return (
     <div className="space-y-6">
@@ -26,28 +20,21 @@ export function About() {
         </p>
         <p className="text-[#a9b1d6] pl-4 leading-6">
           <span className="text-[#7dcfff]">name:</span>{" "}
-          <span className="text-[#9ece6a]">{profile?.name}</span>,
+          <span className="text-[#9ece6a]">'{profile.person.name}'</span>,
         </p>
         <p className="text-[#a9b1d6] pl-4 leading-6">
           <span className="text-[#7dcfff]">role:</span>{" "}
-          <span className="text-[#9ece6a]">'Full-stack Architect'</span>,
+          <span className="text-[#9ece6a]">'{profile.career.headline}'</span>,
         </p>
         <p className="text-[#a9b1d6] pl-4 leading-6">
           <span className="text-[#7dcfff]">location:</span>{" "}
-          <span className="text-[#9ece6a]">'San Francisco, CA'</span>,
+          <span className="text-[#9ece6a]">'{location}'</span>,
         </p>
         <p className="text-[#a9b1d6] leading-6">{"}"};</p>
 
-        <p className="text-[#565f89] leading-6 italic">
-          /* High-performance web applications focused on scalability */
-        </p>
+        <p className="text-[#565f89] leading-6 italic">/* {profile.career.objectives} */</p>
 
-        <p className="text-[#a9b1d6] leading-relaxed">
-          Passionate about building efficient tools and crafting seamless user experiences.
-          Currently obsessed with{" "}
-          <span className="text-[#7aa2f7] underline decoration-dotted">Neovim</span>, Rust, and
-          React.
-        </p>
+        <p className="text-[#a9b1d6] leading-relaxed">{profile.career.summary}</p>
 
         <div className="flex items-center">
           <motion.div

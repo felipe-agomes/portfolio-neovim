@@ -32,19 +32,18 @@ A aplicação sobe em `http://localhost:5173`.
 
 ## Scripts
 
-| Script                     | Descrição                                  |
-| -------------------------- | ------------------------------------------ |
-| `bun run dev`              | Servidor de desenvolvimento                |
-| `bun run build`            | Typecheck + build de produção              |
-| `bun run preview`          | Pré-visualiza o build                      |
-| `bun run lint`             | ESLint                                     |
-| `bun run typecheck`        | Checagem de tipos (`tsc -b`)               |
-| `bun run format`           | Formata com Prettier                       |
-| `bun run test`             | Vitest em modo watch                       |
-| `bun run test:run`         | Vitest uma vez                             |
-| `bun run test:integration` | Testes reais contra a API do GitHub        |
-| `bun run coverage`         | Cobertura de testes                        |
-| `bun run check`            | format + lint + typecheck + testes + build |
+| Script              | Descrição                                  |
+| ------------------- | ------------------------------------------ |
+| `bun run dev`       | Servidor de desenvolvimento                |
+| `bun run build`     | Typecheck + build de produção              |
+| `bun run preview`   | Pré-visualiza o build                      |
+| `bun run lint`      | ESLint                                     |
+| `bun run typecheck` | Checagem de tipos (`tsc -b`)               |
+| `bun run format`    | Formata com Prettier                       |
+| `bun run test`      | Vitest em modo watch                       |
+| `bun run test:run`  | Vitest uma vez                             |
+| `bun run coverage`  | Cobertura de testes                        |
+| `bun run check`     | format + lint + typecheck + testes + build |
 
 ## Estrutura
 
@@ -55,10 +54,17 @@ src/
 │   ├── pages/        # About, Projects, Skills, Contact
 │   ├── App.tsx
 │   └── routes.ts
-├── lib/              # Cliente GitHub, perfil e serviços
+├── data/             # profile.yml (dados do currículo embutidos no build)
+├── lib/              # Tipos e carregamento do perfil
 ├── styles/           # Tailwind e fontes
 └── test/             # Testes e setup
 ```
+
+## Dados do perfil
+
+O perfil fica em `src/data/profile.yml` e é embutido no build (sem chamadas à
+API do GitHub e sem token no navegador). Para atualizar, basta substituir o
+arquivo pelo conteúdo atualizado do repositório `curriculo`.
 
 ## Licença
 

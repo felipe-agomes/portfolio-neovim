@@ -1,49 +1,127 @@
-export interface GitHubRepo {
-  name: string;
+export interface Location {
+  city: string;
+  state: string;
+  country: string;
 }
 
-export interface GitHubFileContent {
-  content?: string;
+export interface ProfileLink {
+  id: string;
+  label: string;
+  url: string;
+}
+
+export interface Person {
+  name: string;
+  email: string;
+  phone: string;
+  location: Location;
+  links: ProfileLink[];
+}
+
+export interface Availability {
+  work_models: string[];
+  start: string;
+}
+
+export interface Career {
+  since: string;
+  headline: string;
+  summary: string;
+  long_bio: string;
+  objectives: string;
+  availability: Availability;
+}
+
+export interface AchievementMetric {
+  before: string | null;
+  after: string | null;
+}
+
+export interface Achievement {
+  id: string;
+  text: string;
+  tags: string[];
+  metrics?: AchievementMetric;
+}
+
+export interface ExperienceScaleClient {
+  name: string;
+  active_employees: number;
+}
+
+export interface ExperienceScale {
+  employees: number | null;
+  clients: number | null;
+  team_size: number | null;
+  largest_client: ExperienceScaleClient | null;
 }
 
 export interface Experience {
+  id: string;
   company: string;
-  position: string;
+  company_description: string;
+  role: string;
+  start: string;
+  end: string | null;
   location: string;
-  dt_start: Date;
-  dt_end: Date;
-  description: string[];
+  work_model: string;
+  scale: ExperienceScale;
+  stack: string[];
+  achievements: Achievement[];
+  notes?: string;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  context: string;
+  kind: string;
+  summary: string;
+  stack: string[];
+  notes?: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  label: string;
+  items: string[];
 }
 
 export interface Education {
+  id: string;
   degree: string;
   institution: string;
-  dt_start: Date;
-  dt_end: Date;
+  type: string;
+  start: string;
+  end: string;
+  status: string;
 }
 
-export interface Link {
-  site: string;
-  label: string;
-  link: string;
+export interface Certification {
+  id: string;
+  name: string;
+  institution: string;
+  year: number;
+  workload_hours: number | null;
+  url: string | null;
+}
+
+export interface SpokenLanguage {
+  id: string;
+  language: string;
+  level: string;
+  notes?: string;
 }
 
 export interface Profile {
-  name: string;
-  title: string;
-  email: string;
-  phone: string;
-  location: string;
-  about_me: string;
-  summary: string;
+  version: number;
+  person: Person;
+  career: Career;
   experience: Experience[];
-  languages: string[];
-  frameworks: string[];
-  databases: string[];
-  tools: string[];
-  platforms: string[];
-  practices: string[];
-  soft_skills: string[];
+  projects: Project[];
+  skills: SkillGroup[];
   education: Education[];
-  links: Link[];
+  certifications: Certification[];
+  spoken_languages: SpokenLanguage[];
+  notes?: string;
 }
