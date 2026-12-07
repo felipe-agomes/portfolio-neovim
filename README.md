@@ -1,5 +1,7 @@
 # Portfolio Neovim
 
+[![CI](https://github.com/felipe-agomes/portfolio-neovim/actions/workflows/ci.yml/badge.svg)](https://github.com/felipe-agomes/portfolio-neovim/actions/workflows/ci.yml)
+
 Portfólio pessoal com interface inspirada no Neovim: sidebar com árvore de arquivos, tabline, statusline e páginas navegáveis como buffers.
 
 > 🚧 Em desenvolvimento. A base visual está pronta; os dados reais (projetos, skills e perfil) ainda estão sendo integrados.
