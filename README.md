@@ -11,7 +11,8 @@ Portfólio pessoal com interface inspirada no Neovim: sidebar com árvore de arq
 
 - Layout estilo editor: explorer, tabs e statusline com relógio e tipo de arquivo
 - Navegação por rotas com carregamento sob demanda (`React.lazy`)
-- Perfil e currículo embutidos no build a partir de `profile.yml`
+- Páginas About, Experience, Projects, Skills e Contact alimentadas pelo currículo
+- Views Java/Python escolhidas por variável de ambiente no build
 - Tema Tokyo Night com tokens no Tailwind
 - Links sociais gerados a partir do perfil
 - Deploy automático no GitHub Pages a cada push em `master`
@@ -64,7 +65,7 @@ src/
 ├── components/   # Layout, Sidebar, Tabline, Statusline e UI
 ├── pages/        # About, Projects, Skills, Contact
 ├── config/       # env, labels e árvore de navegação
-├── data/         # profile.yml, projects e skills
+├── data/         # profile.yml, cv.yml e cv-python.yml
 ├── lib/          # perfil e utilitários
 ├── types/        # tipos de domínio, UI e conteúdo
 ├── styles/       # Tailwind e fontes
@@ -73,8 +74,10 @@ src/
 ├── routes.ts
 └── main.tsx
 
+scripts/
+└── sync-content.ts   # sincroniza os YAMLs do curriculo
 vite/
-└── plugins/      # htmlEnv e spaFallback
+└── plugins/          # htmlEnv e spaFallback
 ```
 
 ## Variáveis de ambiente
@@ -90,6 +93,20 @@ build funciona sem `.env`:
 | `VITE_BASE_PATH`       | Base do build (GitHub Pages) |
 | `VITE_PAGE_SIZE`       | Itens por página em Projects |
 | `VITE_GIT_BRANCH`      | Branch exibida na statusline |
+
+## Integração com o currículo
+
+O deploy roda `bun run sync:content` antes do build para baixar `profile.yml`,
+`cv.yml` e `cv-python.yml` do repositório privado `curriculo`. É necessário o
+secret **`CONTENT_TOKEN`** (fine-grained, `Contents: Read` nesse repositório).
+Sem o secret, o build usa os YAMLs commitados.
+
+O workflow de deploy roda em `push`, **schedule diário** e `workflow_dispatch`
+(com input `cv_view`). Para publicar a visão Python:
+
+```bash
+gh workflow run deploy.yml -f cv_view=python
+```
 
 ## Dados do perfil
 
