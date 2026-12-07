@@ -1,9 +1,27 @@
+import { lazy } from "react";
+import type { ComponentType } from "react";
 import { createBrowserRouter } from "react-router";
 import { Layout } from "./components/Layout";
-import { About } from "./pages/About";
-import { Projects } from "./pages/Projects";
-import { Skills } from "./pages/Skills";
-import { Contact } from "./pages/Contact";
+
+interface PageModule {
+  default: ComponentType;
+}
+
+const About = lazy(async (): Promise<PageModule> => ({
+  default: (await import("./pages/About")).About,
+}));
+
+const Projects = lazy(async (): Promise<PageModule> => ({
+  default: (await import("./pages/Projects")).Projects,
+}));
+
+const Skills = lazy(async (): Promise<PageModule> => ({
+  default: (await import("./pages/Skills")).Skills,
+}));
+
+const Contact = lazy(async (): Promise<PageModule> => ({
+  default: (await import("./pages/Contact")).Contact,
+}));
 
 export const router = createBrowserRouter(
   [
@@ -11,22 +29,10 @@ export const router = createBrowserRouter(
       path: "/",
       Component: Layout,
       children: [
-        {
-          index: true,
-          Component: About,
-        },
-        {
-          path: "projects",
-          Component: Projects,
-        },
-        {
-          path: "skills",
-          Component: Skills,
-        },
-        {
-          path: "contact",
-          Component: Contact,
-        },
+        { index: true, Component: About },
+        { path: "projects", Component: Projects },
+        { path: "skills", Component: Skills },
+        { path: "contact", Component: Contact },
       ],
     },
   ],

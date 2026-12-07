@@ -56,12 +56,16 @@ src/
 ├── pages/        # About, Projects, Skills, Contact
 ├── config/       # env, labels e árvore de navegação
 ├── data/         # profile.yml, projects e skills
-├── lib/          # Tipos, perfil e utilitários
+├── lib/          # perfil e utilitários
+├── types/        # tipos de domínio, UI e conteúdo
 ├── styles/       # Tailwind e fontes
 ├── test/         # Testes e setup
 ├── App.tsx
 ├── routes.ts
 └── main.tsx
+
+vite/
+└── plugins/      # htmlEnv e spaFallback
 ```
 
 ## Variáveis de ambiente
