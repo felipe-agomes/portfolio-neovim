@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { PageHeader } from "../components/PageHeader";
+import { app } from "../config/app";
 import { skills, skillsStatus } from "../data/skills";
 
 export function Skills(): JSX.Element {
@@ -7,7 +8,7 @@ export function Skills(): JSX.Element {
 
   return (
     <div className="space-y-6 max-w-2xl mx-auto">
-      <PageHeader title="Skills" badge="~/portfolio/skills.json" tone="green" />
+      <PageHeader title="Skills" badge={`${app.projectPath}/skills.json`} tone="green" />
 
       <div className="bg-deep border border-line rounded-lg p-8 font-mono overflow-auto shadow-2xl">
         <div className="space-y-2">

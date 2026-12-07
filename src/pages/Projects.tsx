@@ -3,18 +3,17 @@ import { ProjectCard } from "../components/ProjectCard";
 import { useState } from "react";
 import { env } from "../config/env";
 import { projects } from "../data/projects";
+import { paginate } from "../lib/paginate";
 
 export function Projects(): JSX.Element {
   const [page, setPage] = useState(1);
 
-  const totalPages = Math.ceil(projects.length / env.pageSize);
-  const start = (page - 1) * env.pageSize;
-  const paginated = projects.slice(start, start + env.pageSize);
+  const { items, page: currentPage, totalPages } = paginate(projects, page, env.pageSize);
 
   return (
     <div className="h-full flex flex-col items-end justify-between gap-8">
       <div className="w-full flex flex-wrap justify-center gap-6">
-        {paginated.map((project) => (
+        {items.map((project) => (
           <ProjectCard
             key={project.id}
             id={project.id}
@@ -30,7 +29,7 @@ export function Projects(): JSX.Element {
           type="button"
           aria-label="Página anterior"
           onClick={() => setPage((p) => p - 1)}
-          disabled={page === 1}
+          disabled={currentPage === 1}
           className="px-3 py-1 border border-overlay rounded hover:bg-overlay disabled:opacity-30 transition-colors"
         >
           ←
@@ -43,7 +42,7 @@ export function Projects(): JSX.Element {
             aria-label={`Página ${p}`}
             onClick={() => setPage(p)}
             className={`px-3 py-1 border rounded transition-colors ${
-              p === page ? "border-accent text-accent" : "border-overlay hover:bg-overlay"
+              p === currentPage ? "border-accent text-accent" : "border-overlay hover:bg-overlay"
             }`}
           >
             {p}
@@ -54,7 +53,7 @@ export function Projects(): JSX.Element {
           type="button"
           aria-label="Próxima página"
           onClick={() => setPage((p) => p + 1)}
-          disabled={page === totalPages}
+          disabled={currentPage === totalPages}
           className="px-3 py-1 border border-overlay rounded hover:bg-overlay disabled:opacity-30 transition-colors"
         >
           →
