@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+# Portfolio Neovim
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio pessoal com interface inspirada no Neovim: sidebar com árvore de arquivos, tabline, statusline e páginas navegáveis como buffers.
 
-Currently, two official plugins are available:
+> 🚧 Em desenvolvimento. A base visual está pronta; os dados reais (projetos, skills e perfil) ainda estão sendo integrados.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite 7](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [React Router 7](https://reactrouter.com/)
+- [Motion](https://motion.dev/) e [Lucide](https://lucide.dev/)
+- [Vitest](https://vitest.dev/) + Testing Library
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Requisitos
 
-## Expanding the ESLint configuration
+- [Bun](https://bun.sh/) 1.3+
+- Node.js 22 LTS (veja `.nvmrc`)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Como rodar
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun install
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+A aplicação sobe em `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Script | Descrição |
+| --- | --- |
+| `bun run dev` | Servidor de desenvolvimento |
+| `bun run build` | Typecheck + build de produção |
+| `bun run preview` | Pré-visualiza o build |
+| `bun run lint` | ESLint |
+| `bun run test` | Vitest em modo watch |
+| `bun run coverage` | Cobertura de testes |
+
+## Estrutura
+
 ```
+src/
+├── app/
+│   ├── components/   # Layout, Sidebar, Tabline, Statusline e UI
+│   ├── pages/        # About, Projects, Skills, Contact
+│   ├── App.tsx
+│   └── routes.ts
+├── lib/              # Cliente GitHub, perfil e serviços
+├── styles/           # Tailwind e fontes
+└── test/             # Testes e setup
+```
+
+## Licença
+
+Uso pessoal.
