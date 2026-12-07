@@ -7,6 +7,15 @@
 
 Portfólio pessoal com interface inspirada no Neovim: sidebar com árvore de arquivos, tabline, statusline e páginas navegáveis como buffers.
 
+## Funcionalidades
+
+- Layout estilo editor: explorer, tabs e statusline com relógio e tipo de arquivo
+- Navegação por rotas com carregamento sob demanda (`React.lazy`)
+- Perfil e currículo embutidos no build a partir de `profile.yml`
+- Tema Tokyo Night com tokens no Tailwind
+- Links sociais gerados a partir do perfil
+- Deploy automático no GitHub Pages a cada push em `master`
+
 > 🚧 Em desenvolvimento. A base visual está pronta; os dados reais (projetos, skills e perfil) ainda estão sendo integrados.
 
 ## Stack

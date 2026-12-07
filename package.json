@@ -2,11 +2,18 @@
   "name": "portfolio-neovim",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
+  "description": "Portfólio pessoal com interface inspirada no Neovim",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/felipe-agomes/portfolio-neovim.git"
+  },
+  "homepage": "https://felipe-agomes.github.io/portfolio-neovim/",
   "packageManager": "bun@1.3.10",
   "engines": {
     "node": ">=22.12"
   },
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
