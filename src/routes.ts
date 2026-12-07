@@ -2,6 +2,7 @@ import { lazy } from "react";
 import type { ComponentType } from "react";
 import { createBrowserRouter } from "react-router";
 import { Layout } from "./components/Layout";
+import { paths } from "./config/paths";
 
 interface PageModule {
   default: ComponentType;
@@ -34,10 +35,10 @@ export const router = createBrowserRouter(
       Component: Layout,
       children: [
         { index: true, Component: About },
-        { path: "experience", Component: Experience },
-        { path: "projects", Component: Projects },
-        { path: "skills", Component: Skills },
-        { path: "contact", Component: Contact },
+        { path: paths.experience, Component: Experience },
+        { path: paths.projects, Component: Projects },
+        { path: paths.skills, Component: Skills },
+        { path: paths.contact, Component: Contact },
       ],
     },
   ],

@@ -5,7 +5,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 import { Layout } from "../../components/Layout";
 
-function renderLayout(): RenderResult {
+function renderLayout(initialEntry = "/"): RenderResult {
   const router = createMemoryRouter(
     [
       {
@@ -13,13 +13,14 @@ function renderLayout(): RenderResult {
         Component: Layout,
         children: [
           { index: true, Component: () => <div>inicio</div> },
+          { path: "experience", Component: () => <div>experiencia</div> },
           { path: "projects", Component: () => <div>projetos</div> },
           { path: "skills", Component: () => <div>skills</div> },
           { path: "contact", Component: () => <div>contato</div> },
         ],
       },
     ],
-    { initialEntries: ["/"] },
+    { initialEntries: [initialEntry] },
   );
 
   return render(<RouterProvider router={router} />);
@@ -43,6 +44,35 @@ describe("Layout", () => {
     await user.click(await screen.findByText("RESUME.md"));
 
     expect(await screen.findByText("projetos")).toBeInTheDocument();
+  });
+
+  it("navega ao clicar em cada arquivo da sidebar", async () => {
+    const user = userEvent.setup();
+    renderLayout();
+
+    await user.click(screen.getByText("portifolio"));
+
+    await user.click(await screen.findByRole("button", { name: /^about_me\.md$/ }));
+    expect(await screen.findByText("inicio")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^experience\.md$/ }));
+    expect(await screen.findByText("experiencia")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^skills\.json$/ }));
+    expect(await screen.findByText("skills")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^contact\.sh$/ }));
+    expect(await screen.findByText("contato")).toBeInTheDocument();
+  });
+
+  it("sincroniza a tab com a URL inicial", () => {
+    renderLayout("/skills");
+
+    expect(screen.getByText("skills")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /skills.json/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   it("abre e fecha a tab do arquivo", async () => {

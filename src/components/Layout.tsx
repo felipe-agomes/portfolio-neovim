@@ -1,54 +1,55 @@
 import type { JSX } from "react";
-import { Outlet, useNavigate } from "react-router";
-import { Suspense, useState } from "react";
-import { Sidebar } from "./Sidebar";
-import { Tabline } from "./Tabline";
-import { Statusline } from "./Statusline";
+import { Suspense, useCallback, useState } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router";
 import { app } from "../config/app";
-import { findItemById } from "../lib/tree";
 import { fileTree } from "../config/navigation";
+import { paths } from "../config/paths";
+import { findItemById, findItemByPath } from "../lib/tree";
 import type { EditorItem, SidebarItem } from "../types/ui";
+import { Sidebar } from "./Sidebar";
+import { Statusline } from "./Statusline";
+import { Tabline } from "./Tabline";
 
 const LINE_NUMBERS = Array.from({ length: app.editorLineCount }, (_, index) => index + 1);
 
 export function Layout(): JSX.Element {
   const navigate = useNavigate();
-  const [selectedFile, setSelectedFile] = useState<SidebarItem | undefined>();
-  const [tabs, setTabs] = useState<EditorItem[]>([]);
+  const location = useLocation();
+  const selectedFile = findItemByPath(fileTree, location.pathname);
+  const [tabs, setTabs] = useState<EditorItem[]>(() => {
+    const current = findItemByPath(fileTree, location.pathname);
 
-  const addTab = (file: SidebarItem): void => {
-    setTabs((prevTabs) => {
-      const isTabAlreadyOpen = prevTabs.some((tab) => tab.id === file.id);
+    return current ? [current] : [];
+  });
 
-      if (isTabAlreadyOpen) {
-        return prevTabs;
-      }
-
-      return [...prevTabs, file];
-    });
-  };
+  const addTab = useCallback((file: SidebarItem): void => {
+    setTabs((prevTabs) =>
+      prevTabs.some((tab) => tab.id === file.id) ? prevTabs : [...prevTabs, file],
+    );
+  }, []);
 
   const handleCloseClick = (tabToClose: EditorItem): void => {
-    setTabs((prevTabs) => prevTabs.filter((t) => t.id !== tabToClose.id));
+    setTabs((prevTabs) => prevTabs.filter((tab) => tab.id !== tabToClose.id));
 
     if (tabToClose.id === selectedFile?.id) {
-      setSelectedFile(undefined);
+      void navigate(paths.about);
     }
   };
 
   const handleTabClick = (tab: EditorItem): void => {
     const file = findItemById(fileTree, tab.id);
 
-    setSelectedFile(file);
-
-    if (file?.path) void navigate(file.path);
+    if (file?.path) {
+      void navigate(file.path);
+    }
   };
 
   const handleFileClick = (file: SidebarItem): void => {
-    setSelectedFile(file);
     addTab(file);
 
-    if (file.path) void navigate(file.path);
+    if (file.path) {
+      void navigate(file.path);
+    }
   };
 
   return (

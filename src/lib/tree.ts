@@ -17,3 +17,21 @@ export function findItemById(node: SidebarItem, targetId: string): SidebarItem |
 
   return undefined;
 }
+
+export function findItemByPath(node: SidebarItem, path: string): SidebarItem | undefined {
+  if (node.path === path) {
+    return node;
+  }
+
+  if (node.children) {
+    for (const child of node.children) {
+      const found = findItemByPath(child, path);
+
+      if (found) {
+        return found;
+      }
+    }
+  }
+
+  return undefined;
+}
