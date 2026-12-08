@@ -35,6 +35,7 @@ projects:
   - bpmn-yaml-editor
   - payroll-performance-monitor
   - payroll-comparator
+  - job-scraper
 
 skills:
   - languages

@@ -17,7 +17,7 @@ person:
       url: https://github.com/felipe-agomes
     - id: portfolio
       label: Portfólio
-      url: https://felipegomes.netlify.app
+      url: https://felipe-agomes.github.io/portfolio-neovim/
 
 career:
   since: 2023-10
@@ -198,6 +198,22 @@ projects:
       - Gson
       - JPA
       - Oracle
+
+  - id: job-scraper
+    name: Job Scraper
+    context: Pessoal
+    kind: personal
+    summary: |-
+      Web scraper configurável de vagas, orientado por conectores em YAML. Navega por portais, lida com paginação, extrai detalhes das vagas e exporta tudo para um relatório .xlsx.
+    stack:
+      - TypeScript
+      - Bun
+      - Playwright
+      - YAML
+    links:
+      - id: github
+        label: Código
+        url: https://github.com/felipe-agomes/job-scraper
 
 skills:
   - id: python

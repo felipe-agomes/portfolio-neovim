@@ -71,13 +71,16 @@ export interface Experience {
   notes?: string;
 }
 
+export type ProjectKind = "work" | "personal" | "open_source";
+
 export interface Project {
   id: string;
   name: string;
   context: string;
-  kind: string;
+  kind: ProjectKind;
   summary: string;
   stack: string[];
+  links?: ProfileLink[];
   notes?: string;
 }
 
