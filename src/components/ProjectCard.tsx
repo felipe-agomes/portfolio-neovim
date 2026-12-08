@@ -43,7 +43,7 @@ export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
         {links.length > 0 && (
           <ul className="flex flex-wrap gap-3">
             {links.map((link) => {
-              const Icon = link.id === "github" ? Github : ExternalLink;
+              const Icon = link.url.includes("github.com") ? Github : ExternalLink;
 
               return (
                 <li key={link.id}>

@@ -211,7 +211,7 @@ projects:
       - Playwright
       - YAML
     links:
-      - id: github
+      - id: repo
         label: Código
         url: https://github.com/felipe-agomes/job-scraper
 
