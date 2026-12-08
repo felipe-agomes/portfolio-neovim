@@ -73,6 +73,13 @@ export interface Experience {
 
 export type ProjectKind = "work" | "personal" | "open_source";
 
+export interface ProjectExample {
+  id: string;
+  label: string;
+  request: string;
+  response: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -82,6 +89,11 @@ export interface Project {
   stack: string[];
   links?: ProfileLink[];
   notes?: string;
+  problem?: string;
+  solution?: string;
+  architecture?: string;
+  metrics?: AchievementMetric;
+  examples?: ProjectExample[];
 }
 
 export interface SkillGroup {

@@ -134,6 +134,31 @@ projects:
       - JWT
       - pytest
       - Docker
+    problem: |-
+      Expor dados de tarefas a sistemas externos de forma segura e padronizada, com autenticação, filtros e paginação.
+    solution: |-
+      API REST em camadas: FastAPI com Pydantic para validação, SQLAlchemy + PL/SQL para acesso a dados, JWT para autenticação e Alembic para migrações. Testes com pytest e empacotamento com Docker Compose.
+    architecture: |-
+      Cliente ──▶ FastAPI ──▶ SQLAlchemy ──▶ Oracle (PL/SQL)
+                    │
+                    └──▶ JWT (autenticação)
+    examples:
+      - id: login
+        label: Autenticação (JWT)
+        request: |-
+          POST /auth/login
+          {"username": "admin", "password": "secret"}
+        response: |-
+          200 OK
+          {"access_token": "eyJhbGciOi...", "token_type": "bearer"}
+      - id: list-tasks
+        label: Listar tarefas com paginação
+        request: |-
+          GET /tasks?page=2&limit=10&status=open
+          Authorization: Bearer eyJhbGciOi...
+        response: |-
+          200 OK
+          {"items": [...], "page": 2, "total": 42}
 
   - id: bpmn-yaml-editor
     name: Gerenciador de fluxos BPMN em YAML
@@ -148,6 +173,21 @@ projects:
       - BPMN
     notes: |-
       O ganho principal foi trocar um processo manual de 2 a 3 dias por uma importação de menos de 1 minuto.
+    problem: |-
+      A migração de fluxos BPMN entre homologação e produção era manual, levava de 2 a 3 dias e estava sujeita a erros.
+    solution: |-
+      CLI em Java 21/Spring Boot que exporta os fluxos do FlowFast WFL (Oracle) para YAML, permite edição em massa e importa de volta, com sincronização entre ambientes.
+    architecture: |-
+      FlowFast WFL (Oracle)
+            │  export
+            ▼
+      YAML versionado ◀──▶ edição em massa (CLI)
+            │  import
+            ▼
+      FlowFast WFL (Oracle)
+    metrics:
+      before: 2 a 3 dias
+      after: menos de 1 minuto
 
   - id: payroll-performance-monitor
     name: Monitor de performance do cálculo de folha
@@ -198,6 +238,12 @@ projects:
       - Gson
       - JPA
       - Oracle
+    problem: |-
+      Integração REST com órgão público era acoplada e sem resiliência, dificultando manutenção e evolução.
+    solution: |-
+      Refatoração em camadas: cliente HTTP, gateway, mapper, repositório e serviço, com autenticação, retry e sincronização com Oracle.
+    architecture: |-
+      Cliente HTTP ──▶ Gateway ──▶ Mapper ──▶ Repositório ──▶ Serviço ──▶ Oracle
 
   - id: job-scraper
     name: Job Scraper

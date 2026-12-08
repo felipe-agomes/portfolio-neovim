@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { About } from "../../pages/About";
 import { Contact } from "../../pages/Contact";
@@ -28,7 +29,11 @@ describe("páginas", () => {
   });
 
   it("Projects lista os cards e a paginação", () => {
-    render(<Projects />);
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByText(profile.projects[0]?.name ?? "")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /próxima página/i })).toBeInTheDocument();

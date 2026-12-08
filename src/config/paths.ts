@@ -5,3 +5,7 @@ export const paths = {
   skills: "/skills",
   contact: "/contact",
 } as const;
+
+export function projectPath(id: string): string {
+  return `${paths.projects}/${id}`;
+}

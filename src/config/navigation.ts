@@ -1,7 +1,17 @@
 import { Briefcase, History, Mail, Settings, User } from "lucide-react";
+import { profile } from "../lib/profile";
 import type { SidebarItem } from "../types/ui";
 import { app } from "./app";
-import { paths } from "./paths";
+import { paths, projectPath } from "./paths";
+
+const projectFiles: SidebarItem[] = profile.projects.map((project) => ({
+  id: `project-${project.id}`,
+  name: `${project.id}.md`,
+  path: projectPath(project.id),
+  type: "file",
+  icon: Briefcase,
+  iconClassName: "w-4 h-4 text-yellow",
+}));
 
 export const fileTree: SidebarItem = {
   id: "root",
@@ -37,6 +47,7 @@ export const fileTree: SidebarItem = {
           icon: Briefcase,
           iconClassName: "w-4 h-4 text-yellow",
         },
+        ...projectFiles,
       ],
     },
     {

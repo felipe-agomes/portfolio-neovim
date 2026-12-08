@@ -36,6 +36,7 @@ projects:
   - payroll-performance-monitor
   - payroll-comparator
   - job-scraper
+  - protocol-integration
 
 skills:
   - languages
