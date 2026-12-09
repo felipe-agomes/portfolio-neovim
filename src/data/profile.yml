@@ -233,11 +233,29 @@ projects:
     context: ADMRH
     kind: work
     summary: |-
-      Compara duas execuções de folha e identifica registros adicionados, removidos e alterados, com estatísticas para acelerar a conferência.
+      Compara duas execuções do cálculo de folha e aponta, por servidor e por conta, o que foi adicionado, removido ou alterado — com estatísticas (totais e variação de valor) e exportação CSV, agilizando a conferência.
     stack:
       - Java
+      - JSF
+      - JPA
       - PL/SQL
       - Oracle
+    problem: |-
+      Conferir uma nova execução de folha — para dezenas de milhares de servidores — era inviável manualmente: comparar os cálculos anteriores com os atuais, um a um, deixava mudanças passar despercebidas.
+    solution: |-
+      Ferramenta que tira um snapshot de cada execução e compara via FULL OUTER JOIN, classificando cada lançamento como novo, removido ou alterado — entre execuções salvas ou a folha atual contra a anterior — com estatísticas de totais e variação de valor, além de exportação CSV.
+    architecture: |-
+      execução A ──▶ snapshot (calculos_compara)
+      execução B ──▶ snapshot (calculos_compara)
+            │  FULL OUTER JOIN
+            ▼
+      diferenças: NOVO · REMOVIDO · ALTERADO
+            │
+            ├──▶ estatísticas (totais + Δ valor)
+            └──▶ exportação CSV
+    metrics:
+      before: conferência manual inviável
+      after: menos de 30 segundos
 
   - id: flow-test-cli-java
     name: Automação de testes de fluxos
