@@ -39,7 +39,7 @@ jobs:
       - name: Sincronizar conteúdo
         env:
           CONTENT_TOKEN: ${{ secrets.CONTENT_TOKEN }}
-        run: bun run sync:content
+        run: bun run content
 
       - name: Formatação
         run: bun run format:check

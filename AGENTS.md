@@ -24,19 +24,24 @@ Portfólio pessoal com interface inspirada no Neovim (React 19 + Vite 7 + Tailwi
 
 ## Dados e fluxo de conteúdo
 
-- Os dados do site ficam em `src/data/{profile.yml,cv-java.yml,cv-python.yml,portfolio.yml}`, importados
-  com `?raw` e parseados (js-yaml `JSON_SCHEMA`) no carregamento do módulo em `src/lib/profile.ts`. Os type guards
-  desse arquivo lançam erro se a estrutura do YAML estiver errada — então edições no YAML devem manter
-  os campos guardados (`person.name`, `career.headline`, arrays de experience/projects/skills, etc.).
+- O site consome `src/data/resolved.yml` (importado com `?raw`, parseado com js-yaml `JSON_SCHEMA`
+  em `src/lib/profile.ts`). Os type guards desse arquivo lançam erro se a estrutura estiver errada —
+  então o YAML resolvido deve manter os campos guardados (`person.name`, `career.headline`, arrays de
+  experience/projects/skills, `highlightSkills`).
 - `VITE_CV_VIEW` (`cv-java`|`cv-python`|`portfolio`, padrão `portfolio`) seleciona qual visão guia o site,
   mesclado com `profile.yml` via
   `resolveCv` (src/lib/cv.ts) em um único objeto `profile` de nível de módulo. As env vars são apenas
   de **build** (`import.meta.env.VITE_*`, lidas em `src/config/env.ts`); todas têm valor padrão no
   código, então o build funciona sem `.env`.
-- Os YAMLs de `src/data/` são **gitignored** (não commitados). `bun run sync:content` os baixa do repo
-  privado `felipe-agomes/curriculo` (env `CONTENT_REPO`/`CONTENT_TOKEN`) e grava em `src/data/`. O
-  `CONTENT_REPO` pode apontar para um caminho local (ex.: `~/Work/curriculo`), copiando de lá sem token.
-  Roda no deploy e no CI antes do build.
+- Os YAMLs de `src/data/` são **gitignored** (não commitados). `bun run content` encadeia
+  `sync:content` (baixa do repo privado `felipe-agomes/curriculo` via `CONTENT_REPO`/`CONTENT_TOKEN`;
+  `CONTENT_REPO` pode ser um caminho local) e `resolve:content` (aplica a view de `VITE_CV_VIEW` e
+  grava `src/data/resolved.yml`). Roda no deploy e no CI antes do build.
+- O app importa **apenas** `src/data/resolved.yml` (em `src/lib/profile.ts`); os YAMLs crus não vão
+  para o bundle. A resolução fica em `src/lib/cv.ts` (`resolveCv` + `applyOverrides`), usada pelo
+  script `scripts/resolve-content.ts`.
+- As views aceitam `overrides` (merge recursivo, listas substituem, `null` remove, seções de lista
+  endereçadas por `id`). Ids inexistentes são erro. O resolvido remove campos internos (`notes`).
 
 ## Convenções que diferem do padrão
 

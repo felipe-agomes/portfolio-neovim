@@ -98,17 +98,39 @@ build funciona sem `.env`:
 ## Integração com o currículo
 
 Os dados **não são commitados**: o repositório é público e contém só o código.
-A fonte da verdade é o repositório privado `curriculo`, e os YAMLs são baixados
-na hora do build pelo `bun run sync:content`:
+A fonte da verdade é o repositório privado `curriculo`. O pipeline `bun run content`
+faz duas coisas:
 
-- **Deploy/CI**: busca via GitHub API usando o secret **`CONTENT_TOKEN`**
-  (fine-grained, `Contents: Read` no `curriculo`).
-- **Dev local**: aponte `CONTENT_REPO` para o checkout local e rode o script
-  (sem token):
+1. **`sync:content`** baixa `profile.yml` e as views (`cv-java`, `cv-python`,
+   `portfolio`) — via GitHub API com o secret **`CONTENT_TOKEN`** (fine-grained,
+   `Contents: Read` no `curriculo`).
+2. **`resolve:content`** aplica a view selecionada por `VITE_CV_VIEW` (seleção de
+   itens + `overrides`) e grava **apenas** o resultado em `src/data/resolved.yml`.
+
+O app importa só o `resolved.yml`. Assim o bundle não carrega os YAMLs crus: a
+view Python não leva dados de Java, campos internos (`notes`) não vão para o ar
+e o que for escondido por `overrides` não aparece nem no JavaScript.
+
+- **Dev local**: aponte `CONTENT_REPO` para o checkout local e rode:
 
   ```bash
-  CONTENT_REPO=~/Work/curriculo bun run sync:content
+  CONTENT_REPO=~/Work/curriculo bun run content
   ```
+
+As views aceitam uma seção opcional `overrides` para sobrescrever campos da base:
+
+```yaml
+overrides:
+  experience:
+    admrh:
+      scale:
+        employees: null # remove o campo
+        largest_client: null
+```
+
+Objetos fazem merge recursivo, listas substituem e `null` remove (vale para
+campos anuláveis). Seções com lista (`experience`, `projects`, `skills`, ...)
+são endereçadas por `id`; id inexistente é erro.
 
 O workflow de deploy roda em `push`, **schedule diário** e `workflow_dispatch`
 (com input `cv_view`, que aceita `cv-java`, `cv-python` ou `portfolio`). Para
@@ -120,9 +142,10 @@ gh workflow run deploy.yml -f cv_view=cv-python
 
 ## Dados do perfil
 
-O perfil fica em `src/data/profile.yml` (gitignored) e é embutido no build —
-sem chamadas à API do GitHub e sem token no navegador. Para atualizar, edite o
-`data/profile.yml` no `curriculo` e rode o `sync:content`.
+O perfil fica em `src/data/profile.yml` (gitignored) e o site embute apenas o
+`src/data/resolved.yml` — sem chamadas à API do GitHub e sem token no navegador.
+Para atualizar, edite o `data/profile.yml` no `curriculo` e rode o
+`bun run content`.
 
 ## Licença
 

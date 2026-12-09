@@ -6,6 +6,19 @@ export interface CvExperienceView {
   show_stack?: boolean;
 }
 
+type OverriddenItem = Record<string, unknown>;
+
+export interface CvOverrides {
+  person?: Record<string, unknown>;
+  career?: Record<string, unknown>;
+  experience?: Record<string, OverriddenItem>;
+  projects?: Record<string, OverriddenItem>;
+  skills?: Record<string, OverriddenItem>;
+  education?: Record<string, OverriddenItem>;
+  certifications?: Record<string, OverriddenItem>;
+  spoken_languages?: Record<string, OverriddenItem>;
+}
+
 export interface CvView {
   lang: string;
   page_limit: number;
@@ -13,6 +26,7 @@ export interface CvView {
   summary?: string;
   long_bio?: string;
   objectives?: string;
+  overrides?: CvOverrides;
   highlight_skills: string[];
   sections: string[];
   experience: CvExperienceView[];
