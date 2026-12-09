@@ -349,9 +349,9 @@ projects:
   - id: job-scraper
     name: Job Scraper
     context: Pessoal
-    kind: personal
+    kind: open_source
     summary: |-
-      Web scraper configurável de vagas, orientado por conectores em YAML. Navega por portais, lida com paginação, extrai detalhes das vagas e exporta tudo para um relatório .xlsx.
+      Web scraper de vagas dirigido por conectores YAML: cada portal descreve navegação, paginação e campos a extrair, e o resultado vira um relatório .xlsx com uma aba por portal — sem código para adicionar um site novo.
     stack:
       - TypeScript
       - Bun
@@ -361,6 +361,21 @@ projects:
       - id: repo
         label: Código
         url: https://github.com/felipe-agomes/job-scraper
+    problem: |-
+      Buscar vagas manualmente em vários portais era repetitivo e demorado: cada site tem navegação, paginação e campos diferentes, e a coleta e consolidação eram feitas à mão.
+    solution: |-
+      Scraper dirigido por conectores YAML: cada portal descreve os passos (cliques e preenchimento), a paginação e os campos a extrair; a configuração define quais portais rodar e os termos, e o Playwright executa tudo e gera um .xlsx com uma aba por portal.
+    architecture: |-
+      find_job.json (portais + termos)
+            │
+            ▼
+      conector YAML (passos · paginação · campos)
+            │
+            ▼
+      Playwright (navega e extrai)
+            │
+            ▼
+      reports.xlsx (uma aba por portal)
 
 skills:
   - id: python
