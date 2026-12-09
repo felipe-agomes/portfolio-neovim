@@ -1,4 +1,5 @@
-import type { JSX } from "react";
+import { useState } from "react";
+import type { FormEvent, JSX } from "react";
 import { AtSign, MessageSquare, Send, User } from "lucide-react";
 import { ContactField } from "../components/ContactField";
 import { PageHeader } from "../components/PageHeader";
@@ -9,6 +10,19 @@ import { socialIcons } from "../config/socials";
 import { profile } from "../lib/profile";
 
 export function Contact(): JSX.Element {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+
+    const subject = encodeURIComponent(`Contato via portfólio: ${name}`);
+    const body = encodeURIComponent(`Nome: ${name}\nE-mail: ${email}\n\n${message}`);
+
+    window.location.href = `mailto:${profile.person.email}?subject=${subject}&body=${body}`;
+  };
+
   return (
     <div className="space-y-8 max-w-2xl mx-auto">
       <PageHeader title="Contact" badge="sh ./contact.sh" tone="orange" />
@@ -23,14 +37,23 @@ export function Contact(): JSX.Element {
           <span className="text-purple">sh contact.sh</span>
         </div>
 
-        <form className="space-y-6">
-          <ContactField id="input_yourName" label="Your Name" placeholder="name" icon={User} />
+        <form className="space-y-6" onSubmit={handleSubmit}>
+          <ContactField
+            id="input_yourName"
+            label="Your Name"
+            placeholder="name"
+            icon={User}
+            value={name}
+            onChange={setName}
+          />
           <ContactField
             id="input_yourEmail"
             label="Your Email"
             placeholder="email"
             icon={AtSign}
             type="email"
+            value={email}
+            onChange={setEmail}
           />
           <ContactField
             id="textarea_message"
@@ -38,10 +61,12 @@ export function Contact(): JSX.Element {
             placeholder="Send me a message..."
             icon={MessageSquare}
             multiline
+            value={message}
+            onChange={setMessage}
           />
 
           <button
-            type="button"
+            type="submit"
             className="w-full py-3 bg-accent text-deep font-bold text-sm uppercase flex items-center justify-center gap-2 hover:bg-cyan transition-colors group"
           >
             <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />

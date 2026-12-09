@@ -8,6 +8,8 @@ interface ContactFieldProps {
   icon: LucideIcon;
   type?: "text" | "email";
   multiline?: boolean;
+  value: string;
+  onChange: (value: string) => void;
 }
 
 const inputClass =
@@ -20,6 +22,8 @@ export function ContactField({
   icon: Icon,
   type = "text",
   multiline = false,
+  value,
+  onChange,
 }: ContactFieldProps): JSX.Element {
   return (
     <div className="group border-b border-line hover:border-accent transition-colors pb-2">
@@ -36,10 +40,19 @@ export function ContactField({
             id={id}
             rows={4}
             placeholder={placeholder}
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
             className={`${inputClass} resize-none`}
           />
         ) : (
-          <input id={id} type={type} placeholder={placeholder} className={inputClass} />
+          <input
+            id={id}
+            type={type}
+            placeholder={placeholder}
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            className={inputClass}
+          />
         )}
       </div>
     </div>
