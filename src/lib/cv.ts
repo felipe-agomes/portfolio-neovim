@@ -30,6 +30,8 @@ export function resolveCv(profile: Profile, view: CvView): ResolvedProfile {
       ...profile.career,
       headline: view.headline ?? profile.career.headline,
       summary: view.summary ?? profile.career.summary,
+      long_bio: view.long_bio ?? profile.career.long_bio,
+      objectives: view.objectives ?? profile.career.objectives,
     },
     experience,
     projects: pickById(profile.projects, view.projects),

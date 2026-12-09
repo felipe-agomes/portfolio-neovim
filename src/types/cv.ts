@@ -11,6 +11,8 @@ export interface CvView {
   page_limit: number;
   headline?: string;
   summary?: string;
+  long_bio?: string;
+  objectives?: string;
   highlight_skills: string[];
   sections: string[];
   experience: CvExperienceView[];
