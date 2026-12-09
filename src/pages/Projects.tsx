@@ -47,7 +47,10 @@ export function Projects(): JSX.Element {
           ))}
         </div>
 
-        <div className="w-full flex flex-wrap justify-center gap-6">
+        <div
+          data-testid="project-grid"
+          className="mx-auto grid w-full max-w-[984px] grid-cols-1 gap-6 sm:grid-cols-2"
+        >
           {items.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

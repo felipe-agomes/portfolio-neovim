@@ -39,6 +39,19 @@ describe("páginas", () => {
     expect(screen.getByRole("button", { name: /próxima página/i })).toBeInTheDocument();
   });
 
+  it("Projects usa duas colunas mesmo com número ímpar de cards", () => {
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>,
+    );
+
+    const grid = screen.getByTestId("project-grid");
+
+    expect(grid).toHaveClass("grid", "grid-cols-1", "sm:grid-cols-2");
+    expect(grid).not.toHaveClass("justify-center");
+  });
+
   it("Skills renderiza os grupos de skills", () => {
     render(<Skills />);
 

@@ -13,7 +13,7 @@ export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
   const { id, name, kind, summary, stack, notes, links = [] } = project;
 
   return (
-    <article className="w-full min-w-80 max-w-120 flex flex-col gap-4 text-accent">
+    <article className="w-full flex flex-col gap-4 text-accent">
       <div className="flex items-center gap-3">
         <h2>
           <Link to={projectPath(id)} className="hover:text-cyan transition-colors">
