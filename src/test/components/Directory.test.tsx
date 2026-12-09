@@ -48,6 +48,28 @@ describe("Directory", () => {
     expect(content.style.height).toBe("0px");
   });
 
+  it("inicia aberto quando contém o item selecionado", () => {
+    render(<Directory directory={mockDirectory} containsSelected />);
+
+    const content = screen.getByText("components").closest("button")!
+      .nextElementSibling as HTMLElement;
+
+    expect(content.style.height).toBe("auto");
+  });
+
+  it("abre quando a seleção passa a estar dentro do diretório", () => {
+    const { rerender } = render(<Directory directory={mockDirectory} containsSelected={false} />);
+
+    const content = (): HTMLElement =>
+      screen.getByText("components").closest("button")!.nextElementSibling as HTMLElement;
+
+    expect(content().style.height).toBe("0px");
+
+    rerender(<Directory directory={mockDirectory} containsSelected />);
+
+    expect(content().style.height).toBe("auto");
+  });
+
   it("exibe ChevronUp quando fechado e ChevronDown quando aberto", async () => {
     render(<Directory directory={mockDirectory} />);
 

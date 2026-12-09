@@ -75,6 +75,28 @@ describe("Layout", () => {
     );
   });
 
+  it("abre a árvore e destaca about_me ao entrar na raiz", () => {
+    renderLayout("/");
+
+    const about = screen.getByRole("button", { name: /^about_me\.md$/ });
+    const root = screen.getByText("portifolio").closest("button")!
+      .nextElementSibling as HTMLElement;
+
+    expect(root.style.height).toBe("auto");
+    expect(about).toHaveClass("bg-selected");
+  });
+
+  it("abre a árvore e destaca skills após recarregar em /skills", () => {
+    renderLayout("/skills");
+
+    const skills = screen.getByRole("button", { name: /^skills\.json$/ });
+    const root = screen.getByText("portifolio").closest("button")!
+      .nextElementSibling as HTMLElement;
+
+    expect(root.style.height).toBe("auto");
+    expect(skills).toHaveClass("bg-selected");
+  });
+
   it("abre e fecha a tab do arquivo", async () => {
     const user = userEvent.setup();
     renderLayout();

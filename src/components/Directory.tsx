@@ -7,13 +7,20 @@ interface DirectoryProps {
   directory: SidebarItem;
   children?: JSX.Element[];
   indent?: number;
+  containsSelected?: boolean;
 }
 
-export function Directory({ directory, children, indent = 0 }: DirectoryProps): JSX.Element {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+export function Directory({
+  directory,
+  children,
+  indent = 0,
+  containsSelected = false,
+}: DirectoryProps): JSX.Element {
+  const [userOpen, setUserOpen] = useState<boolean | null>(null);
+  const isOpen = userOpen ?? containsSelected;
 
   const toggleIsOpen = (): void => {
-    setIsOpen(!isOpen);
+    setUserOpen(!isOpen);
   };
 
   return (

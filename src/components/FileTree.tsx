@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { treeContainsId } from "../lib/tree";
 import { Directory } from "./Directory";
 import { File } from "./File";
 import type { SidebarItem } from "../types/ui";
@@ -28,7 +29,11 @@ export function FileTree({
   }
 
   return (
-    <Directory directory={item} indent={indent}>
+    <Directory
+      directory={item}
+      indent={indent}
+      containsSelected={selectedFileId !== undefined && treeContainsId(item, selectedFileId)}
+    >
       {item.children?.map((child) => (
         <FileTree
           key={child.id}

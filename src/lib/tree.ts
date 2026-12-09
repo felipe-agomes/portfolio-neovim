@@ -35,3 +35,11 @@ export function findItemByPath(node: SidebarItem, path: string): SidebarItem | u
 
   return undefined;
 }
+
+export function treeContainsId(node: SidebarItem, targetId: string): boolean {
+  if (node.id === targetId) {
+    return true;
+  }
+
+  return (node.children ?? []).some((child) => treeContainsId(child, targetId));
+}

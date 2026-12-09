@@ -30,4 +30,15 @@ describe("FileTree", () => {
     const button = await screen.findByRole("button", { name: /about.md/ });
     expect(button).toHaveClass("bg-selected");
   });
+
+  it("abre os diretórios que contêm o arquivo selecionado", async () => {
+    render(<FileTree item={tree} selectedFileId="file" onFileClick={vi.fn()} />);
+
+    const rootContent = screen.getByText("portfolio").closest("button")!
+      .nextElementSibling as HTMLElement;
+    const button = await screen.findByRole("button", { name: /about.md/ });
+
+    expect(rootContent.style.height).toBe("auto");
+    expect(button).toHaveClass("bg-selected");
+  });
 });
