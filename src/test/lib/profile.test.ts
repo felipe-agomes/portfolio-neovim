@@ -21,7 +21,7 @@ describe("profile resolvido", () => {
       "bpmn-yaml-editor-python",
       "payroll-performance-monitor",
       "payroll-comparator",
-      "jsf-test-cli",
+      "flow-test-cli-python",
       "protocol-integration",
       "job-scraper",
     ]);

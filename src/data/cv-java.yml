@@ -35,6 +35,7 @@ projects:
   - bpmn-yaml-editor-java
   - payroll-performance-monitor
   - payroll-comparator
+  - flow-test-cli-java
   - protocol-integration
 
 skills:

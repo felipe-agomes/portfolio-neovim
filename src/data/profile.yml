@@ -239,18 +239,60 @@ projects:
       - PL/SQL
       - Oracle
 
-  - id: jsf-test-cli
+  - id: flow-test-cli-java
     name: Automação de testes de fluxos
     context: ADMRH
     kind: work
     summary: |-
-      CLI que automatiza interações em telas JSF/PrimeFaces a partir de cenários descritos em YAML, usada para testar fluxos BPMN e reduzir conferências manuais.
+      CLI que automatiza o teste de ponta a ponta de um fluxo do FlowFast: percorre as tarefas, preenche os campos e valida o resultado conforme um cenário passo a passo descrito em YAML, substituindo o teste manual e repetitivo.
     stack:
       - Java
       - Spring Boot
       - Spring Shell
       - Playwright
       - YAML
+    problem: |-
+      Testar um fluxo completo do FlowFast — com várias tarefas e dezenas de campos — exigia navegar manualmente pela tela, preenchendo campo a campo: um processo lento e sujeito a erro a cada alteração.
+    solution: |-
+      CLI que lê um cenário de teste em YAML (passo a passo) e percorre as tarefas do fluxo, preenchendo os campos e validando o resultado automaticamente, dirigindo as telas JSF/PrimeFaces com Playwright.
+    architecture: |-
+      cenário.yml (passo a passo)
+            │ lê os passos
+            ▼
+      CLI ──▶ Playwright
+            │ navega e preenche
+            ▼
+      telas JSF/PrimeFaces (FlowFast)
+            │
+            ▼
+      validação do resultado
+
+  - id: flow-test-cli-python
+    name: Automação de testes de fluxos
+    context: ADMRH
+    kind: work
+    summary: |-
+      CLI em Python que automatiza o teste de ponta a ponta de um fluxo do FlowFast: percorre as tarefas, preenche os campos e valida o resultado conforme um cenário passo a passo descrito em YAML, substituindo o teste manual e repetitivo.
+    stack:
+      - Python
+      - Playwright
+      - PyYAML
+      - Pydantic
+    problem: |-
+      Testar um fluxo completo do FlowFast — com várias tarefas e dezenas de campos — exigia navegar manualmente pela tela, preenchendo campo a campo: um processo lento e sujeito a erro a cada alteração.
+    solution: |-
+      CLI que lê um cenário de teste em YAML (passo a passo) e percorre as tarefas do fluxo, preenchendo os campos e validando o resultado automaticamente, dirigindo as telas JSF/PrimeFaces com Playwright.
+    architecture: |-
+      cenário.yml (passo a passo)
+            │ lê os passos
+            ▼
+      CLI ──▶ Playwright
+            │ navega e preenche
+            ▼
+      telas JSF/PrimeFaces (FlowFast)
+            │
+            ▼
+      validação do resultado
 
   - id: protocol-integration
     name: Integração com sistema externo de protocolos
