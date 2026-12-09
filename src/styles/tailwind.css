@@ -25,3 +25,23 @@
   --color-red: #f7768e;
   --color-yellow: #e0af68;
 }
+
+/* Scrollbar discreta para blocos de código */
+.code-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-overlay) transparent;
+}
+
+.code-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.code-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-overlay);
+  border-radius: 9999px;
+}
+
+.code-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}

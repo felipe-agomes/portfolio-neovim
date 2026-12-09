@@ -175,7 +175,13 @@ projects:
     solution: |-
       CLI que serializa o fluxo (tarefas, campos, LOVs) em bundles YAML com refs locais, versionáveis via Git, e aplica as mudanças de volta ao Oracle com importar/atualizar/sincronizar — com de-para, dry-run e transação única (tudo ou nada).
     architecture: |-
-      Oracle (FlowFast WFL) ──exportar──▶ bundle YAML ──edição/Git──▶ bundle YAML ──importar/sincronizar──▶ Oracle
+      Oracle (FlowFast WFL)
+            │ exportar
+            ▼
+      bundle YAML ◀── edição via Git
+            │ importar / sincronizar
+            ▼
+      Oracle (FlowFast WFL)
     metrics:
       before: 2 a 3 dias
       after: menos de 1 minuto
@@ -198,7 +204,13 @@ projects:
     solution: |-
       CLI que serializa o fluxo (tarefas, campos, LOVs) em bundles YAML com refs locais, versionáveis via Git, e aplica as mudanças de volta ao Oracle com importar/atualizar/sincronizar — com de-para, dry-run e transação única (tudo ou nada).
     architecture: |-
-      Oracle (FlowFast WFL) ──exportar──▶ bundle YAML ──edição/Git──▶ bundle YAML ──importar/sincronizar──▶ Oracle
+      Oracle (FlowFast WFL)
+            │ exportar
+            ▼
+      bundle YAML ◀── edição via Git
+            │ importar / sincronizar
+            ▼
+      Oracle (FlowFast WFL)
     metrics:
       before: 2 a 3 dias
       after: menos de 1 minuto

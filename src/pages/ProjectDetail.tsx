@@ -95,7 +95,9 @@ export function ProjectDetail(): JSX.Element {
 
       {project.architecture && (
         <Section title="Arquitetura">
-          <pre className="text-cyan text-xs leading-5 overflow-x-auto">{project.architecture}</pre>
+          <pre className="code-scrollbar text-cyan text-xs leading-5 overflow-x-auto">
+            {project.architecture}
+          </pre>
         </Section>
       )}
 
@@ -118,8 +120,10 @@ export function ProjectDetail(): JSX.Element {
               <div key={example.id} className="space-y-2">
                 <p className="text-muted italic text-xs">{example.label}</p>
                 <div className="bg-deep border border-line rounded overflow-hidden text-xs font-mono">
-                  <pre className="p-3 text-bright overflow-x-auto">{example.request}</pre>
-                  <pre className="p-3 text-fg border-t border-line overflow-x-auto">
+                  <pre className="code-scrollbar p-3 text-bright overflow-x-auto">
+                    {example.request}
+                  </pre>
+                  <pre className="code-scrollbar p-3 text-fg border-t border-line overflow-x-auto">
                     {example.response}
                   </pre>
                 </div>
