@@ -32,7 +32,7 @@ experience:
     show_stack: true
 
 projects:
-  - bpmn-yaml-editor
+  - bpmn-yaml-editor-java
   - payroll-performance-monitor
   - payroll-comparator
   - protocol-integration

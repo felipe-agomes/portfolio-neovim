@@ -18,7 +18,7 @@ describe("profile resolvido", () => {
     expect(profile.experience.every((item) => item.achievements.length > 0)).toBe(true);
     expect(profile.projects.map((item) => item.id)).toEqual([
       "fastapi-tasks-api",
-      "bpmn-yaml-editor",
+      "bpmn-yaml-editor-python",
       "payroll-performance-monitor",
       "payroll-comparator",
       "jsf-test-cli",

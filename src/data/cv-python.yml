@@ -37,7 +37,7 @@ experience:
 
 projects:
   - fastapi-tasks-api
-  - bpmn-yaml-editor
+  - bpmn-yaml-editor-python
 
 skills:
   - python

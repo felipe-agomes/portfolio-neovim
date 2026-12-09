@@ -84,13 +84,10 @@ experience:
           after: null
       - id: admrh-bpmn-yaml
         text: |-
-          Desenvolvimento de ferramenta de exportação, edição em massa e importação de fluxos BPMN em YAML, reduzindo a migração de homologação para produção de 2 a 3 dias para menos de 1 minuto.
+          Automatização da migração de fluxos BPMN entre homologação e produção, reduzindo o processo de 2 a 3 dias para menos de 1 minuto.
         tags:
           - automacao
           - bpmn
-        metrics:
-          before: 2 a 3 dias
-          after: menos de 1 minuto
       - id: admrh-integracao-rest
         text: |-
           Refatoração de integração REST com órgão público em camadas (cliente HTTP, gateway, mapper, repositório e serviço), com autenticação, retry e sincronização com Oracle.
@@ -160,31 +157,48 @@ projects:
           200 OK
           {"items": [...], "page": 2, "total": 42}
 
-  - id: bpmn-yaml-editor
+  - id: bpmn-yaml-editor-java
     name: Gerenciador de fluxos BPMN em YAML
     context: ADMRH
     kind: work
     summary: |-
-      CLI em Java 21/Spring Boot para exportar, editar em massa e importar fluxos BPMN do FlowFast WFL (Oracle) em YAML, com sincronização entre ambientes. Automatiza migrações e ajustes repetitivos, reduzindo erros e retrabalho.
+      CLI em Java 21/Spring Boot que exporta, importa, atualiza e sincroniza fluxos e tarefas do FlowFast WFL (Oracle) em bundles YAML versionáveis, com de-para entre ambientes.
     stack:
       - Java
+      - Spring Boot
+      - Spring Shell
+      - JPA
       - Oracle
       - YAML
-      - BPMN
-    notes: |-
-      O ganho principal foi trocar um processo manual de 2 a 3 dias por uma importação de menos de 1 minuto.
     problem: |-
-      A migração de fluxos BPMN entre homologação e produção era manual, levava de 2 a 3 dias e estava sujeita a erros.
+      Migrar fluxos BPMN entre homologação e produção era um processo manual: editar registros um a um na tela, sem versionamento nem rastreabilidade — levava de 2 a 3 dias e era sujeito a erros.
     solution: |-
-      CLI em Java 21/Spring Boot que exporta os fluxos do FlowFast WFL (Oracle) para YAML, permite edição em massa e importa de volta, com sincronização entre ambientes.
+      CLI que serializa o fluxo (tarefas, campos, LOVs) em bundles YAML com refs locais, versionáveis via Git, e aplica as mudanças de volta ao Oracle com importar/atualizar/sincronizar — com de-para, dry-run e transação única (tudo ou nada).
     architecture: |-
-      FlowFast WFL (Oracle)
-            │  export
-            ▼
-      YAML versionado ◀──▶ edição em massa (CLI)
-            │  import
-            ▼
-      FlowFast WFL (Oracle)
+      Oracle (FlowFast WFL) ──exportar──▶ bundle YAML ──edição/Git──▶ bundle YAML ──importar/sincronizar──▶ Oracle
+    metrics:
+      before: 2 a 3 dias
+      after: menos de 1 minuto
+
+  - id: bpmn-yaml-editor-python
+    name: Gerenciador de fluxos BPMN em YAML
+    context: ADMRH
+    kind: work
+    summary: |-
+      CLI em Python que exporta, importa, atualiza e sincroniza fluxos e tarefas do FlowFast WFL (Oracle) em bundles YAML versionáveis, com de-para entre ambientes.
+    stack:
+      - Python
+      - SQLAlchemy
+      - Alembic
+      - oracledb
+      - Pydantic
+      - YAML
+    problem: |-
+      Migrar fluxos BPMN entre homologação e produção era um processo manual: editar registros um a um na tela, sem versionamento nem rastreabilidade — levava de 2 a 3 dias e era sujeito a erros.
+    solution: |-
+      CLI que serializa o fluxo (tarefas, campos, LOVs) em bundles YAML com refs locais, versionáveis via Git, e aplica as mudanças de volta ao Oracle com importar/atualizar/sincronizar — com de-para, dry-run e transação única (tudo ou nada).
+    architecture: |-
+      Oracle (FlowFast WFL) ──exportar──▶ bundle YAML ──edição/Git──▶ bundle YAML ──importar/sincronizar──▶ Oracle
     metrics:
       before: 2 a 3 dias
       after: menos de 1 minuto

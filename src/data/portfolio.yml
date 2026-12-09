@@ -26,7 +26,7 @@ experience:
 
 projects:
   - fastapi-tasks-api
-  - bpmn-yaml-editor
+  - bpmn-yaml-editor-python
   - payroll-performance-monitor
   - payroll-comparator
   - jsf-test-cli

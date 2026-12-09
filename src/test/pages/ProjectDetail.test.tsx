@@ -13,7 +13,7 @@ function renderDetail(projectId: string): void {
 
 describe("ProjectDetail", () => {
   it("renderiza as seções de um projeto detalhado", () => {
-    renderDetail("bpmn-yaml-editor");
+    renderDetail("bpmn-yaml-editor-python");
 
     expect(
       screen.getByRole("heading", { name: /Gerenciador de fluxos BPMN/i }),
