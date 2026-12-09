@@ -97,11 +97,18 @@ build funciona sem `.env`:
 
 ## Integração com o currículo
 
-O deploy roda `bun run sync:content` antes do build para baixar `profile.yml`
-e as views (`cv-java.yml`, `cv-python.yml`, `portfolio.yml`) do repositório
-privado `curriculo`. É necessário o
-secret **`CONTENT_TOKEN`** (fine-grained, `Contents: Read` nesse repositório).
-Sem o secret, o build usa os YAMLs commitados.
+Os dados **não são commitados**: o repositório é público e contém só o código.
+A fonte da verdade é o repositório privado `curriculo`, e os YAMLs são baixados
+na hora do build pelo `bun run sync:content`:
+
+- **Deploy/CI**: busca via GitHub API usando o secret **`CONTENT_TOKEN`**
+  (fine-grained, `Contents: Read` no `curriculo`).
+- **Dev local**: aponte `CONTENT_REPO` para o checkout local e rode o script
+  (sem token):
+
+  ```bash
+  CONTENT_REPO=~/Work/curriculo bun run sync:content
+  ```
 
 O workflow de deploy roda em `push`, **schedule diário** e `workflow_dispatch`
 (com input `cv_view`, que aceita `cv-java`, `cv-python` ou `portfolio`). Para
@@ -113,9 +120,9 @@ gh workflow run deploy.yml -f cv_view=cv-python
 
 ## Dados do perfil
 
-O perfil fica em `src/data/profile.yml` e é embutido no build (sem chamadas à
-API do GitHub e sem token no navegador). Para atualizar, basta substituir o
-arquivo pelo conteúdo atualizado do repositório `curriculo`.
+O perfil fica em `src/data/profile.yml` (gitignored) e é embutido no build —
+sem chamadas à API do GitHub e sem token no navegador. Para atualizar, edite o
+`data/profile.yml` no `curriculo` e rode o `sync:content`.
 
 ## Licença
 

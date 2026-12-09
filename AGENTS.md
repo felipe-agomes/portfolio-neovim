@@ -33,9 +33,10 @@ Portfólio pessoal com interface inspirada no Neovim (React 19 + Vite 7 + Tailwi
   `resolveCv` (src/lib/cv.ts) em um único objeto `profile` de nível de módulo. As env vars são apenas
   de **build** (`import.meta.env.VITE_*`, lidas em `src/config/env.ts`); todas têm valor padrão no
   código, então o build funciona sem `.env`.
-- `bun run sync:content` baixa novamente os quatro YAMLs do repo privado
-  `felipe-agomes/curriculo` (env `CONTENT_REPO`/`CONTENT_TOKEN`). Sem `CONTENT_TOKEN`, mantém os
-  arquivos commitados. Isso roda no workflow de deploy antes do build.
+- Os YAMLs de `src/data/` são **gitignored** (não commitados). `bun run sync:content` os baixa do repo
+  privado `felipe-agomes/curriculo` (env `CONTENT_REPO`/`CONTENT_TOKEN`) e grava em `src/data/`. O
+  `CONTENT_REPO` pode apontar para um caminho local (ex.: `~/Work/curriculo`), copiando de lá sem token.
+  Roda no deploy e no CI antes do build.
 
 ## Convenções que diferem do padrão
 

@@ -36,6 +36,11 @@ jobs:
       - name: Instalar dependências
         run: bun install --frozen-lockfile
 
+      - name: Sincronizar conteúdo
+        env:
+          CONTENT_TOKEN: ${{ secrets.CONTENT_TOKEN }}
+        run: bun run sync:content
+
       - name: Formatação
         run: bun run format:check
 

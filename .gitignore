@@ -29,3 +29,6 @@ dist-ssr
 
 # test coverage
 coverage
+
+# dados do currículo (sincronizados do repo privado, não commitados)
+src/data/*.yml
