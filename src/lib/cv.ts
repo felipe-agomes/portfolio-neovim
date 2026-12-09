@@ -16,12 +16,44 @@ function isJsonObject(value: unknown): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function mergePatch(target: JsonObject, patch: JsonObject): void {
+function isIdList(value: unknown): value is JsonObject[] {
+  return (
+    Array.isArray(value) && value.every((item) => isJsonObject(item) && typeof item.id === "string")
+  );
+}
+
+function patchIdList(items: JsonObject[], patch: JsonObject, path: string): void {
+  for (const [id, itemPatch] of Object.entries(patch)) {
+    const index = items.findIndex((item) => item.id === id);
+
+    if (index === -1) {
+      throw new Error(`overrides: '${id}' não existe em ${path}.`);
+    }
+
+    if (itemPatch === null) {
+      items.splice(index, 1);
+      continue;
+    }
+
+    if (!isJsonObject(itemPatch)) {
+      throw new Error(`overrides: ${path}.${id} deve ser um objeto ou null.`);
+    }
+
+    mergePatch(items[index]!, itemPatch, `${path}.${id}`);
+  }
+}
+
+function mergePatch(target: JsonObject, patch: JsonObject, path = ""): void {
   for (const [key, value] of Object.entries(patch)) {
+    const itemPath = path ? `${path}.${key}` : key;
+    const current = target[key];
+
     if (value === null) {
       target[key] = null;
-    } else if (isJsonObject(value) && isJsonObject(target[key])) {
-      mergePatch(target[key], value);
+    } else if (isJsonObject(value) && isIdList(current)) {
+      patchIdList(current, value, itemPath);
+    } else if (isJsonObject(value) && isJsonObject(current)) {
+      mergePatch(current, value, itemPath);
     } else {
       target[key] = structuredClone(value);
     }
@@ -44,26 +76,11 @@ export function applyOverrides(profile: Profile, overrides?: CvOverrides): Profi
     if ((LIST_SECTIONS as readonly string[]).includes(section)) {
       const items = data[section];
 
-      if (!Array.isArray(items)) {
+      if (!isIdList(items)) {
         throw new Error(`overrides: seção '${section}' inválida.`);
       }
 
-      const byId = new Map<string, JsonObject>();
-      for (const item of items) {
-        if (isJsonObject(item) && typeof item.id === "string") {
-          byId.set(item.id, item);
-        }
-      }
-
-      for (const [id, itemPatch] of Object.entries(patch)) {
-        const item = byId.get(id);
-
-        if (!item) {
-          throw new Error(`overrides: '${id}' não existe em ${section}.`);
-        }
-
-        mergePatch(item, itemPatch as JsonObject);
-      }
+      patchIdList(items, patch, section);
     } else {
       const target = data[section];
 
@@ -76,6 +93,13 @@ export function applyOverrides(profile: Profile, overrides?: CvOverrides): Profi
   }
 
   return data as unknown as Profile;
+}
+
+export function mergeViews(base: CvView, child: CvView): CvView {
+  const merged: CvView = { ...base, ...child };
+  delete merged.extends;
+
+  return merged;
 }
 
 function pickById<T extends { id: string }>(items: T[], ids: string[]): T[] {

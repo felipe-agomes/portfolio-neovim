@@ -28,20 +28,22 @@ Portfólio pessoal com interface inspirada no Neovim (React 19 + Vite 7 + Tailwi
   em `src/lib/profile.ts`). Os type guards desse arquivo lançam erro se a estrutura estiver errada —
   então o YAML resolvido deve manter os campos guardados (`person.name`, `career.headline`, arrays de
   experience/projects/skills, `highlightSkills`).
-- `VITE_CV_VIEW` (`cv-java`|`cv-python`|`portfolio`, padrão `portfolio`) seleciona qual visão guia o site,
-  mesclado com `profile.yml` via
-  `resolveCv` (src/lib/cv.ts) em um único objeto `profile` de nível de módulo. As env vars são apenas
-  de **build** (`import.meta.env.VITE_*`, lidas em `src/config/env.ts`); todas têm valor padrão no
-  código, então o build funciona sem `.env`.
+- `VITE_PORTFOLIO_VIEW` (`portfolio-java`|`portfolio-python`, padrão `portfolio-python`) seleciona qual
+  view do site guia o conteúdo, mesclada com `profile.yml` via `resolveCv` (src/lib/cv.ts) em um único
+  objeto `profile` de nível de módulo. As env vars são apenas de **build** (`import.meta.env.VITE_*`,
+  lidas em `src/config/env.ts`); todas têm valor padrão no código, então o build funciona sem `.env`.
+- Só views `portfolio-*` alimentam o site; `cv-*` existem para os PDFs do repo `curriculo`. Uma view de
+  portfólio pode `extends: cv-python` e declarar apenas as diferenças (o `mergeViews` aplica por cima).
 - Os YAMLs de `src/data/` são **gitignored** (não commitados). `bun run content` encadeia
   `sync:content` (baixa do repo privado `felipe-agomes/curriculo` via `CONTENT_REPO`/`CONTENT_TOKEN`;
-  `CONTENT_REPO` pode ser um caminho local) e `resolve:content` (aplica a view de `VITE_CV_VIEW` e
-  grava `src/data/resolved.yml`). Roda no deploy e no CI antes do build.
+  `CONTENT_REPO` pode ser um caminho local) e `resolve:content` (aplica a view de `VITE_PORTFOLIO_VIEW`,
+  resolve `extends` e grava `src/data/resolved.yml`). Roda no deploy e no CI antes do build.
 - O app importa **apenas** `src/data/resolved.yml` (em `src/lib/profile.ts`); os YAMLs crus não vão
-  para o bundle. A resolução fica em `src/lib/cv.ts` (`resolveCv` + `applyOverrides`), usada pelo
-  script `scripts/resolve-content.ts`.
-- As views aceitam `overrides` (merge recursivo, listas substituem, `null` remove, seções de lista
-  endereçadas por `id`). Ids inexistentes são erro. O resolvido remove campos internos (`notes`).
+  para o bundle. A resolução fica em `src/lib/cv.ts` (`mergeViews` + `resolveCv` + `applyOverrides`),
+  usada pelo script `scripts/resolve-content.ts`.
+- As views aceitam `overrides` (merge recursivo, listas comuns substituem, `null` remove, listas com
+  `id` — inclusive aninhadas como `achievements` — são patcheadas por id). Ids inexistentes são erro.
+  O resolvido remove campos internos (`notes`).
 
 ## Convenções que diferem do padrão
 
@@ -68,5 +70,5 @@ Portfólio pessoal com interface inspirada no Neovim (React 19 + Vite 7 + Tailwi
 ## CI / deploy
 
 - A branch padrão é **`master`**. O CI roda em push na master + PRs. O deploy (GitHub Pages) roda em push
-  na master, agendado diariamente e em `workflow_dispatch` com input `cv_view`.
-- Para publicar a visão Python: `gh workflow run deploy.yml -f cv_view=cv-python`.
+  na master, agendado diariamente e em `workflow_dispatch` com input `portfolio_view`.
+- Para publicar a visão Python: `gh workflow run deploy.yml -f portfolio_view=portfolio-python`.

@@ -1,18 +1,22 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { JSON_SCHEMA, dump, load } from "js-yaml";
-import { resolveCv } from "../src/lib/cv";
+import { mergeViews, resolveCv } from "../src/lib/cv";
 import type { CvView } from "../src/types/cv";
 import type { Profile } from "../src/types/profile";
 
-const VIEWS = ["cv-java", "cv-python", "portfolio"] as const;
+const VIEW_PREFIX = "portfolio-";
+const DEFAULT_VIEW = "portfolio-python";
 
-type CvViewKey = (typeof VIEWS)[number];
+const requested = process.env.VITE_PORTFOLIO_VIEW ?? DEFAULT_VIEW;
 
-const requested = process.env.VITE_CV_VIEW;
-const view: CvViewKey = VIEWS.includes(requested as CvViewKey)
-  ? (requested as CvViewKey)
-  : "portfolio";
+if (!requested.startsWith(VIEW_PREFIX)) {
+  throw new Error(
+    `VITE_PORTFOLIO_VIEW deve ser uma view ${VIEW_PREFIX}*, recebido '${requested}'.`,
+  );
+}
+
+const view = requested;
 
 function parseYaml<T>(content: string, name: string): T {
   const parsed: unknown = load(content, { schema: JSON_SCHEMA });
@@ -22,6 +26,12 @@ function parseYaml<T>(content: string, name: string): T {
   }
 
   return parsed as T;
+}
+
+async function readView(name: string): Promise<CvView> {
+  const content = await readFile(join("src/data", `${name}.yml`), "utf-8");
+
+  return parseYaml<CvView>(content, `${name}.yml`);
 }
 
 function stripInternal(value: unknown): unknown {
@@ -41,10 +51,24 @@ function stripInternal(value: unknown): unknown {
 }
 
 const profileYaml = await readFile("src/data/profile.yml", "utf-8");
-const viewYaml = await readFile(join("src/data", `${view}.yml`), "utf-8");
-
 const base = parseYaml<Profile>(profileYaml, "profile.yml");
-const cv = parseYaml<CvView>(viewYaml, `${view}.yml`);
+
+let cv = await readView(view);
+
+if (cv.extends) {
+  if (!cv.extends.startsWith("cv-")) {
+    throw new Error(`${view}.yml: extends deve apontar para uma view cv-*.`);
+  }
+
+  const parent = await readView(cv.extends);
+
+  if (parent.extends) {
+    throw new Error(`${cv.extends}.yml: a base de extends não pode estender outra view.`);
+  }
+
+  cv = mergeViews(parent, cv);
+}
+
 const resolved = resolveCv(base, cv);
 const document = { view, profile: stripInternal({ ...resolved }) };
 

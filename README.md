@@ -93,7 +93,7 @@ build funciona sem `.env`:
 | `VITE_BASE_PATH`       | Base do build (GitHub Pages)                         |
 | `VITE_PAGE_SIZE`       | Itens por página em Projects                         |
 | `VITE_GIT_BRANCH`      | Branch exibida na statusline                         |
-| `VITE_CV_VIEW`         | Visão do site: `cv-java`, `cv-python` ou `portfolio` |
+| `VITE_PORTFOLIO_VIEW`  | View do site: `portfolio-java` ou `portfolio-python` |
 
 ## Integração com o currículo
 
@@ -102,10 +102,15 @@ A fonte da verdade é o repositório privado `curriculo`. O pipeline `bun run co
 faz duas coisas:
 
 1. **`sync:content`** baixa `profile.yml` e as views (`cv-java`, `cv-python`,
-   `portfolio`) — via GitHub API com o secret **`CONTENT_TOKEN`** (fine-grained,
-   `Contents: Read` no `curriculo`).
-2. **`resolve:content`** aplica a view selecionada por `VITE_CV_VIEW` (seleção de
-   itens + `overrides`) e grava **apenas** o resultado em `src/data/resolved.yml`.
+   `portfolio-java`, `portfolio-python`) — via GitHub API com o secret
+   **`CONTENT_TOKEN`** (fine-grained, `Contents: Read` no `curriculo`).
+2. **`resolve:content`** aplica a view selecionada por `VITE_PORTFOLIO_VIEW`
+   (resolvendo `extends`, a seleção de itens e `overrides`) e grava **apenas** o
+   resultado em `src/data/resolved.yml`.
+
+O site só consome views `portfolio-*`; as `cv-*` existem apenas para gerar PDF no
+repositório `curriculo`. Uma view de portfólio pode usar `extends: cv-python` e
+declarar só as diferenças (textos internos da empresa, por exemplo).
 
 O app importa só o `resolved.yml`. Assim o bundle não carrega os YAMLs crus: a
 view Python não leva dados de Java, campos internos (`notes`) não vão para o ar
@@ -128,16 +133,18 @@ overrides:
         largest_client: null
 ```
 
-Objetos fazem merge recursivo, listas substituem e `null` remove (vale para
-campos anuláveis). Seções com lista (`experience`, `projects`, `skills`, ...)
-são endereçadas por `id`; id inexistente é erro.
+Objetos fazem merge recursivo, listas comuns substituem e `null` remove (vale para
+campos anuláveis). Listas de itens com `id` (ex.: `achievements`, `links`) são
+patcheadas por `id` em qualquer profundidade, e `id: null` remove o item. Seções de
+lista do topo (`experience`, `projects`, `skills`, ...) também são endereçadas por
+`id`; id inexistente é erro.
 
 O workflow de deploy roda em `push`, **schedule diário** e `workflow_dispatch`
-(com input `cv_view`, que aceita `cv-java`, `cv-python` ou `portfolio`). Para
-publicar a visão Python:
+(com input `portfolio_view`, que aceita `portfolio-java` ou `portfolio-python`).
+Para publicar a visão Python:
 
 ```bash
-gh workflow run deploy.yml -f cv_view=cv-python
+gh workflow run deploy.yml -f portfolio_view=portfolio-python
 ```
 
 ## Dados do perfil

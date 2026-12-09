@@ -20,6 +20,7 @@ export interface CvOverrides {
 }
 
 export interface CvView {
+  extends?: string;
   lang: string;
   page_limit: number;
   headline?: string;

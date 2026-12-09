@@ -4,7 +4,13 @@ import { basename, join } from "node:path";
 
 const repository = process.env.CONTENT_REPO ?? "felipe-agomes/curriculo";
 const token = process.env.CONTENT_TOKEN;
-const files = ["data/profile.yml", "data/cv-java.yml", "data/cv-python.yml", "data/portfolio.yml"];
+const files = [
+  "data/profile.yml",
+  "data/cv-java.yml",
+  "data/cv-python.yml",
+  "data/portfolio-java.yml",
+  "data/portfolio-python.yml",
+];
 
 function keepExisting(reason: string): never {
   console.warn(`${reason} Mantendo os YAMLs existentes.`);

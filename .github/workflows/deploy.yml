@@ -7,11 +7,11 @@ on:
     - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
-      cv_view:
-        description: "Visão do currículo"
+      portfolio_view:
+        description: "Visão do portfólio"
         type: choice
-        options: [cv-java, cv-python, portfolio]
-        default: portfolio
+        options: [portfolio-java, portfolio-python]
+        default: portfolio-python
 
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     env:
-      VITE_CV_VIEW: ${{ inputs.cv_view || vars.CV_VIEW || 'portfolio' }}
+      VITE_PORTFOLIO_VIEW: ${{ inputs.portfolio_view || vars.PORTFOLIO_VIEW || 'portfolio-python' }}
       CONTENT_TOKEN: ${{ secrets.CONTENT_TOKEN }}
     steps:
       - name: Checkout

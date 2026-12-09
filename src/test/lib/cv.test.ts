@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyOverrides, resolveCv } from "../../lib/cv";
+import { applyOverrides, mergeViews, resolveCv } from "../../lib/cv";
 import type { CvOverrides, CvView } from "../../types/cv";
 import type { Profile } from "../../types/profile";
 
@@ -127,6 +127,48 @@ describe("applyOverrides", () => {
     const profile = { ...createProfile(), experience: null } as unknown as Profile;
 
     expect(() => applyOverrides(profile, { experience: {} })).toThrow("inválida");
+  });
+
+  it("patcheia itens aninhados por id", () => {
+    const profile = applyOverrides(createProfile(), {
+      experience: { admrh: { achievements: { a1: { text: "Outro" } } } },
+    });
+
+    expect(profile.experience[0]?.achievements[0]?.text).toBe("Outro");
+  });
+
+  it("remove itens aninhados com null", () => {
+    const profile = applyOverrides(createProfile(), {
+      experience: { admrh: { achievements: { a1: null } } },
+    });
+
+    expect(profile.experience[0]?.achievements).toEqual([]);
+  });
+
+  it("rejeita id aninhado inexistente com o caminho", () => {
+    expect(() =>
+      applyOverrides(createProfile(), {
+        experience: { admrh: { achievements: { nada: {} } } },
+      }),
+    ).toThrow("experience.admrh.achievements");
+  });
+});
+
+describe("mergeViews", () => {
+  it("sobrepõe apenas os campos declarados na view filha", () => {
+    const base = createView();
+    const child = {
+      extends: "cv-java",
+      headline: "Desenvolvedor Python",
+      experience: [{ id: "admrh", bullets: ["a1"] }],
+    } as unknown as CvView;
+
+    const merged = mergeViews(base, child);
+
+    expect(merged.extends).toBeUndefined();
+    expect(merged.headline).toBe("Desenvolvedor Python");
+    expect(merged.experience).toEqual([{ id: "admrh", bullets: ["a1"] }]);
+    expect(merged.projects).toEqual(base.projects);
   });
 });
 

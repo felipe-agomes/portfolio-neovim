@@ -2,14 +2,12 @@ import { JSON_SCHEMA, load } from "js-yaml";
 import resolvedYaml from "../data/resolved.yml?raw";
 import type { ResolvedProfile } from "../types/cv";
 
-type CvViewKey = "cv-java" | "cv-python" | "portfolio";
-
 interface ResolvedDocument {
-  view: CvViewKey;
+  view: string;
   profile: ResolvedProfile;
 }
 
-const VIEWS: readonly CvViewKey[] = ["cv-java", "cv-python", "portfolio"];
+const VIEW_PREFIX = "portfolio-";
 
 function isResolvedProfile(value: unknown): value is ResolvedProfile {
   if (typeof value !== "object" || value === null) {
@@ -37,7 +35,7 @@ function isResolvedDocument(value: unknown): value is ResolvedDocument {
 
   return (
     typeof document.view === "string" &&
-    (VIEWS as readonly string[]).includes(document.view) &&
+    document.view.startsWith(VIEW_PREFIX) &&
     isResolvedProfile(document.profile)
   );
 }
@@ -54,5 +52,5 @@ function parseDocument(yaml: string): ResolvedDocument {
 
 const document = parseDocument(resolvedYaml);
 
-export const cvView = document.view;
+export const portfolioView = document.view;
 export const profile = document.profile;
