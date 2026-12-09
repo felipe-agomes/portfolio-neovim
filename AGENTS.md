@@ -24,15 +24,16 @@ Portfólio pessoal com interface inspirada no Neovim (React 19 + Vite 7 + Tailwi
 
 ## Dados e fluxo de conteúdo
 
-- Os dados do site ficam em `src/data/{profile.yml,cv.yml,cv-python.yml}`, importados com `?raw` e
-  parseados (js-yaml `JSON_SCHEMA`) no carregamento do módulo em `src/lib/profile.ts`. Os type guards
+- Os dados do site ficam em `src/data/{profile.yml,cv-java.yml,cv-python.yml,portfolio.yml}`, importados
+  com `?raw` e parseados (js-yaml `JSON_SCHEMA`) no carregamento do módulo em `src/lib/profile.ts`. Os type guards
   desse arquivo lançam erro se a estrutura do YAML estiver errada — então edições no YAML devem manter
   os campos guardados (`person.name`, `career.headline`, arrays de experience/projects/skills, etc.).
-- `VITE_CV_VIEW` (`java`|`python`) seleciona qual currículo guia o site, mesclado com `profile.yml` via
+- `VITE_CV_VIEW` (`cv-java`|`cv-python`|`portfolio`, padrão `portfolio`) seleciona qual visão guia o site,
+  mesclado com `profile.yml` via
   `resolveCv` (src/lib/cv.ts) em um único objeto `profile` de nível de módulo. As env vars são apenas
   de **build** (`import.meta.env.VITE_*`, lidas em `src/config/env.ts`); todas têm valor padrão no
   código, então o build funciona sem `.env`.
-- `bun run sync:content` baixa novamente os três YAMLs do repo privado
+- `bun run sync:content` baixa novamente os quatro YAMLs do repo privado
   `felipe-agomes/curriculo` (env `CONTENT_REPO`/`CONTENT_TOKEN`). Sem `CONTENT_TOKEN`, mantém os
   arquivos commitados. Isso roda no workflow de deploy antes do build.
 
@@ -62,4 +63,4 @@ Portfólio pessoal com interface inspirada no Neovim (React 19 + Vite 7 + Tailwi
 
 - A branch padrão é **`master`**. O CI roda em push na master + PRs. O deploy (GitHub Pages) roda em push
   na master, agendado diariamente e em `workflow_dispatch` com input `cv_view`.
-- Para publicar a visão Python: `gh workflow run deploy.yml -f cv_view=python`.
+- Para publicar a visão Python: `gh workflow run deploy.yml -f cv_view=cv-python`.

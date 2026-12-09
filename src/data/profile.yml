@@ -388,4 +388,4 @@ spoken_languages:
       Informação mantida na base de conhecimento, mas omitida do PDF por decisão do candidato.
 
 notes: |-
-  Base de conhecimento da carreira. Informações que não aparecem no currículo ficam nos campos `notes`, `long_bio`, `objectives` e nos itens não selecionados em `cv.yml`.
+  Base de conhecimento da carreira. Informações que não aparecem no currículo ficam nos campos `notes`, `long_bio`, `objectives` e nos itens não selecionados em `cv-java.yml`.

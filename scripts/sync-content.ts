@@ -3,7 +3,7 @@ import { basename } from "node:path";
 
 const repository = process.env.CONTENT_REPO ?? "felipe-agomes/curriculo";
 const token = process.env.CONTENT_TOKEN;
-const files = ["data/profile.yml", "data/cv.yml", "data/cv-python.yml"];
+const files = ["data/profile.yml", "data/cv-java.yml", "data/cv-python.yml", "data/portfolio.yml"];
 
 function keepCommitted(reason: string): never {
   console.warn(`${reason} Mantendo os YAMLs commitados.`);

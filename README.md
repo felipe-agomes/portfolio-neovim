@@ -65,7 +65,7 @@ src/
 ├── components/   # Layout, Sidebar, Tabline, Statusline e UI
 ├── pages/        # About, Projects, Skills, Contact
 ├── config/       # env, labels e árvore de navegação
-├── data/         # profile.yml, cv.yml e cv-python.yml
+├── data/         # profile.yml + views (cv-java, cv-python, portfolio)
 ├── lib/          # perfil e utilitários
 ├── types/        # tipos de domínio, UI e conteúdo
 ├── styles/       # Tailwind e fontes
@@ -85,27 +85,30 @@ vite/
 Copie `.env.example` para `.env`. Todas têm valores padrão no código, então o
 build funciona sem `.env`:
 
-| Variável               | Descrição                    |
-| ---------------------- | ---------------------------- |
-| `VITE_APP_TITLE`       | Título da página e OG title  |
-| `VITE_APP_DESCRIPTION` | Descrição e OG description   |
-| `VITE_APP_VERSION`     | Versão exibida no About      |
-| `VITE_BASE_PATH`       | Base do build (GitHub Pages) |
-| `VITE_PAGE_SIZE`       | Itens por página em Projects |
-| `VITE_GIT_BRANCH`      | Branch exibida na statusline |
+| Variável               | Descrição                                            |
+| ---------------------- | ---------------------------------------------------- |
+| `VITE_APP_TITLE`       | Título da página e OG title                          |
+| `VITE_APP_DESCRIPTION` | Descrição e OG description                           |
+| `VITE_APP_VERSION`     | Versão exibida no About                              |
+| `VITE_BASE_PATH`       | Base do build (GitHub Pages)                         |
+| `VITE_PAGE_SIZE`       | Itens por página em Projects                         |
+| `VITE_GIT_BRANCH`      | Branch exibida na statusline                         |
+| `VITE_CV_VIEW`         | Visão do site: `cv-java`, `cv-python` ou `portfolio` |
 
 ## Integração com o currículo
 
-O deploy roda `bun run sync:content` antes do build para baixar `profile.yml`,
-`cv.yml` e `cv-python.yml` do repositório privado `curriculo`. É necessário o
+O deploy roda `bun run sync:content` antes do build para baixar `profile.yml`
+e as views (`cv-java.yml`, `cv-python.yml`, `portfolio.yml`) do repositório
+privado `curriculo`. É necessário o
 secret **`CONTENT_TOKEN`** (fine-grained, `Contents: Read` nesse repositório).
 Sem o secret, o build usa os YAMLs commitados.
 
 O workflow de deploy roda em `push`, **schedule diário** e `workflow_dispatch`
-(com input `cv_view`). Para publicar a visão Python:
+(com input `cv_view`, que aceita `cv-java`, `cv-python` ou `portfolio`). Para
+publicar a visão Python:
 
 ```bash
-gh workflow run deploy.yml -f cv_view=python
+gh workflow run deploy.yml -f cv_view=cv-python
 ```
 
 ## Dados do perfil

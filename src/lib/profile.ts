@@ -1,6 +1,7 @@
 import { JSON_SCHEMA, load } from "js-yaml";
-import cvJavaYaml from "../data/cv.yml?raw";
+import cvJavaYaml from "../data/cv-java.yml?raw";
 import cvPythonYaml from "../data/cv-python.yml?raw";
+import portfolioYaml from "../data/portfolio.yml?raw";
 import profileYaml from "../data/profile.yml?raw";
 import type { CvView } from "../types/cv";
 import type { Profile } from "../types/profile";
@@ -49,11 +50,19 @@ function parse<T>(yaml: string, guard: (value: unknown) => value is T, name: str
 
 const baseProfile = parse(profileYaml, isProfile, "profile.yml");
 
-const cvViews: Record<"java" | "python", CvView> = {
-  java: parse(cvJavaYaml, isCvView, "cv.yml"),
-  python: parse(cvPythonYaml, isCvView, "cv-python.yml"),
+type CvViewKey = "cv-java" | "cv-python" | "portfolio";
+
+const cvViews: Record<CvViewKey, CvView> = {
+  "cv-java": parse(cvJavaYaml, isCvView, "cv-java.yml"),
+  "cv-python": parse(cvPythonYaml, isCvView, "cv-python.yml"),
+  portfolio: parse(portfolioYaml, isCvView, "portfolio.yml"),
 };
 
-export const cvView = import.meta.env.VITE_CV_VIEW === "python" ? "python" : "java";
+const envView = import.meta.env.VITE_CV_VIEW;
+
+export const cvView: CvViewKey =
+  envView === "cv-java" || envView === "cv-python" || envView === "portfolio"
+    ? envView
+    : "portfolio";
 
 export const profile = resolveCv(baseProfile, cvViews[cvView]);

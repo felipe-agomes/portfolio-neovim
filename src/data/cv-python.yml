@@ -38,8 +38,6 @@ experience:
 projects:
   - fastapi-tasks-api
   - bpmn-yaml-editor
-  - job-scraper
-  - protocol-integration
 
 skills:
   - python

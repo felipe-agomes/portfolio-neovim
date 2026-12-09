@@ -10,8 +10,8 @@ on:
       cv_view:
         description: "Visão do currículo"
         type: choice
-        options: [java, python]
-        default: java
+        options: [cv-java, cv-python, portfolio]
+        default: portfolio
 
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     env:
-      VITE_CV_VIEW: ${{ inputs.cv_view || vars.CV_VIEW || 'java' }}
+      VITE_CV_VIEW: ${{ inputs.cv_view || vars.CV_VIEW || 'portfolio' }}
       CONTENT_TOKEN: ${{ secrets.CONTENT_TOKEN }}
     steps:
       - name: Checkout

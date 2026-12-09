@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { cvView, profile } from "../../lib/profile";
 
 describe("profile resolvido", () => {
-  it("usa a view java por padrão", () => {
-    expect(cvView).toBe("java");
+  it("usa a view portfolio por padrão", () => {
+    expect(cvView).toBe("portfolio");
     expect(profile.highlightSkills).toContain("Java");
   });
 
@@ -13,12 +13,20 @@ describe("profile resolvido", () => {
     expect(profile.person.links.length).toBeGreaterThan(0);
   });
 
-  it("filtra experiência, projetos e skills pela view", () => {
+  it("seleciona todos os projetos e skills da view portfolio", () => {
     expect(profile.experience.length).toBeGreaterThan(0);
     expect(profile.experience.every((item) => item.achievements.length > 0)).toBe(true);
-    expect(profile.projects.map((item) => item.id)).toContain("bpmn-yaml-editor");
-    expect(profile.projects.map((item) => item.id)).not.toContain("fastapi-tasks-api");
+    expect(profile.projects.map((item) => item.id)).toEqual([
+      "fastapi-tasks-api",
+      "bpmn-yaml-editor",
+      "payroll-performance-monitor",
+      "payroll-comparator",
+      "jsf-test-cli",
+      "protocol-integration",
+      "job-scraper",
+    ]);
     expect(profile.skills.map((item) => item.id)).toEqual([
+      "python",
       "languages",
       "frameworks",
       "databases",
@@ -28,7 +36,7 @@ describe("profile resolvido", () => {
     ]);
   });
 
-  it("aplica headline/summary da view", () => {
+  it("mantém headline/summary da base", () => {
     expect(profile.career.headline).toContain("Java");
     expect(profile.career.summary).toBeTruthy();
   });
