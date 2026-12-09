@@ -220,13 +220,28 @@ projects:
     context: ADMRH
     kind: work
     summary: |-
-      Monitor de tempo por fórmula, tempo médio por servidor e tempo total do cálculo da folha, usado para identificar gargalos.
+      Instrumenta o cálculo de folha e mede, por fórmula e por servidor, o tempo de cada etapa — com totais e médias — para localizar exatamente onde o processamento é lento e orientar otimizações.
     stack:
       - Java
+      - JPA
       - PL/SQL
       - Oracle
-    notes: |-
-      A ferramenta revelou fórmulas que levavam até 1 minuto por colaborador.
+    problem: |-
+      O cálculo de folha ficava cada vez mais lento, mas sem medição não havia como saber qual fórmula era o gargalo — otimizações eram feitas no escuro.
+    solution: |-
+      Monitor que registra o tempo de cada etapa (grupo/fórmula) em centésimos de segundo, com funções de total e média por execução e por grupo, e tela com tempo total da folha, tempo total da execução e tempo médio por servidor.
+    architecture: |-
+      cálculo de folha
+            │  registra início/fim (ticks)
+            ▼
+      monitor_performance (duração em centésimos)
+            │
+            ├──▶ tempo total da execução
+            ├──▶ tempo médio por servidor
+            └──▶ tempo por fórmula (grupo)
+    metrics:
+      before: gargalos invisíveis
+      after: fórmula de até 1 min/colaborador identificada
 
   - id: payroll-comparator
     name: Comparador de cálculos de folha
