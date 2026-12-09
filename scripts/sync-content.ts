@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 const repository = process.env.CONTENT_REPO ?? "felipe-agomes/curriculo";
@@ -60,6 +60,8 @@ async function syncFromApi(): Promise<void> {
     console.log(`sincronizado: ${basename(file)}`);
   }
 }
+
+await mkdir("src/data", { recursive: true });
 
 const localDirectory = resolveLocalRepository();
 
