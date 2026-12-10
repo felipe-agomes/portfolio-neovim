@@ -6,6 +6,7 @@ import { env } from "../config/env";
 import { fileTree } from "../config/navigation";
 import { paths } from "../config/paths";
 import { findItemById, findItemByPath, findItemTrail } from "../lib/tree";
+import { readTabIds, writeTabIds } from "../lib/tabStorage";
 import { useBreakpoints } from "../lib/useBreakpoints";
 import type { EditorItem, SidebarItem } from "../types/ui";
 import { LineNumbers } from "./LineNumbers";
@@ -19,8 +20,15 @@ export function Layout(): JSX.Element {
   const selectedFile = findItemByPath(fileTree, location.pathname);
   const [tabs, setTabs] = useState<EditorItem[]>(() => {
     const current = findItemByPath(fileTree, location.pathname);
+    const stored = readTabIds()
+      .map((id) => findItemById(fileTree, id))
+      .filter((item): item is SidebarItem => item?.type === "file");
 
-    return current ? [current] : [];
+    if (current && !stored.some((tab) => tab.id === current.id)) {
+      return [...stored, current];
+    }
+
+    return stored;
   });
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -32,6 +40,10 @@ export function Layout(): JSX.Element {
 
     document.title = `${fileName} — ${env.appTitle}`;
   }, [selectedFile]);
+
+  useEffect(() => {
+    writeTabIds(tabs.map((tab) => tab.id));
+  }, [tabs]);
 
   const updateViewport = useCallback((): void => {
     const element = scrollRef.current;

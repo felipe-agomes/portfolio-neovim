@@ -79,6 +79,54 @@ describe("Layout", () => {
     );
   });
 
+  it("restaura as tabs após recarregar", async () => {
+    const user = userEvent.setup();
+    const first = renderLayout();
+
+    await user.click(screen.getByText("portifolio"));
+    await user.click(await screen.findByText("projects"));
+    await user.click(await screen.findByText("RESUME.md"));
+
+    expect(await screen.findByRole("tab", { name: /RESUME.md/ })).toBeInTheDocument();
+
+    first.unmount();
+    renderLayout();
+
+    expect(screen.getByRole("tab", { name: /about_me\.md/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /RESUME.md/ })).toBeInTheDocument();
+  });
+
+  it("não restaura uma tab fechada", async () => {
+    const user = userEvent.setup();
+    const first = renderLayout();
+
+    await user.click(screen.getByText("portifolio"));
+    await user.click(await screen.findByText("projects"));
+    await user.click(await screen.findByText("RESUME.md"));
+
+    await user.click(screen.getByRole("button", { name: /fechar RESUME.md/i }));
+
+    first.unmount();
+    renderLayout();
+
+    expect(screen.queryByRole("tab", { name: /RESUME.md/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /about_me\.md/ })).toBeInTheDocument();
+  });
+
+  it("ignora ids desconhecidos ao restaurar as tabs", () => {
+    sessionStorage.setItem(
+      "portfolio-neovim:tabs",
+      JSON.stringify(["nao-existe", "skills", "projects"]),
+    );
+
+    renderLayout();
+
+    expect(screen.getByRole("tab", { name: /skills.json/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /about_me\.md/ })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /nao-existe/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /^projects$/ })).not.toBeInTheDocument();
+  });
+
   it("mostra o caminho completo do arquivo na statusline", () => {
     renderLayout("/skills");
 
