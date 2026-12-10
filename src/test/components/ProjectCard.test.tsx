@@ -59,10 +59,16 @@ describe("ProjectCard", () => {
     );
   });
 
+  it("colore a badge de acordo com o tipo", () => {
+    renderCard({ kind: "work" });
+
+    expect(screen.getByText("trabalho")).toHaveClass("text-yellow");
+  });
+
   it("mostra o selo privado em projeto de trabalho sem links", () => {
     renderCard({ kind: "work" });
 
-    expect(screen.getByText("privado")).toBeInTheDocument();
+    expect(screen.getByText("privado")).toHaveClass("text-red");
   });
 
   it("não mostra o selo em projeto pessoal sem links", () => {

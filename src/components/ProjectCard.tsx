@@ -2,9 +2,9 @@ import type { JSX } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { Link } from "react-router";
 import { projectPath } from "../config/paths";
-import { PROJECT_KIND_LABELS } from "../config/projectKind";
 import type { Project } from "../types/profile";
 import { PrivateRepoBadge } from "./PrivateRepoBadge";
+import { ProjectKindBadge } from "./ProjectKindBadge";
 
 interface ProjectCardProps {
   project: Project;
@@ -23,9 +23,7 @@ export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
           </Link>
         </h2>
         <p className="text-muted italic">{`// ${id}`}</p>
-        <span className="px-2 py-0.5 rounded bg-overlay text-[10px] uppercase tracking-wider text-muted">
-          {PROJECT_KIND_LABELS[kind]}
-        </span>
+        <ProjectKindBadge kind={kind} />
         {isPrivate && <PrivateRepoBadge />}
       </div>
 

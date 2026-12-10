@@ -3,8 +3,8 @@ import { ExternalLink, Github } from "lucide-react";
 import { useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { PrivateRepoBadge } from "../components/PrivateRepoBadge";
+import { ProjectKindBadge } from "../components/ProjectKindBadge";
 import { app } from "../config/app";
-import { PROJECT_KIND_LABELS } from "../config/projectKind";
 import { profile } from "../lib/profile";
 
 interface SectionProps {
@@ -46,9 +46,7 @@ export function ProjectDetail(): JSX.Element {
       />
 
       <div className="flex flex-wrap items-center gap-3 text-xs">
-        <span className="px-2 py-0.5 rounded bg-overlay text-muted uppercase tracking-wider">
-          {PROJECT_KIND_LABELS[project.kind]}
-        </span>
+        <ProjectKindBadge kind={project.kind} />
         <span className="text-muted italic">{`// ${project.context}`}</span>
 
         {project.links && project.links.length > 0 && (
