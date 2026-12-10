@@ -20,6 +20,7 @@ describe("profile resolvido", () => {
       "fastapi-tasks-api",
       "bpmn-yaml-editor-python",
       "flow-test-cli-python",
+      "jobgrep",
     ]);
     expect(profile.skills.map((item) => item.id)).toEqual([
       "python",
