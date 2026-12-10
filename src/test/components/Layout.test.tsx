@@ -81,6 +81,13 @@ describe("Layout", () => {
     expect(screen.getByText("~/portfolio/skills.json")).toBeInTheDocument();
   });
 
+  it("usa a scrollbar customizada no editor e na sidebar", () => {
+    renderLayout();
+
+    expect(screen.getByTestId("editor-scroll")).toHaveClass("vim-scrollbar");
+    expect(screen.getByTestId("sidebar")).toHaveClass("vim-scrollbar");
+  });
+
   it("atualiza o percentual da statusline conforme o scroll", () => {
     renderLayout();
 

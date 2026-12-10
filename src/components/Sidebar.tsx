@@ -14,7 +14,10 @@ interface SidebarProps {
 
 export function Sidebar({ fileTree, selectedFileId, onFileClick }: SidebarProps): JSX.Element {
   return (
-    <div className="w-64 bg-panel border-r-4 border-surface flex flex-col h-full select-none overflow-y-auto">
+    <div
+      data-testid="sidebar"
+      className="w-64 bg-panel border-r-4 border-surface flex flex-col h-full select-none overflow-y-auto vim-scrollbar"
+    >
       <div className="flex items-center justify-between p-2 px-3 text-muted uppercase text-xs font-bold tracking-wider">
         <span>{app.labels.explorer}</span>
       </div>

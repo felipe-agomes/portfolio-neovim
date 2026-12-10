@@ -21,6 +21,14 @@ describe("Tabline", () => {
     );
   });
 
+  it("esconde a barra de rolagem horizontal", () => {
+    const { container } = render(
+      <Tabline tabs={tabs} onTabClick={vi.fn()} onCloseClick={vi.fn()} />,
+    );
+
+    expect(container.firstElementChild).toHaveClass("no-scrollbar");
+  });
+
   it("repassa o clique na tab", async () => {
     const handleTabClick = vi.fn();
     render(<Tabline tabs={tabs} onTabClick={handleTabClick} onCloseClick={vi.fn()} />);

@@ -45,3 +45,42 @@
 .code-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Scrollbar global no estilo do editor: trilho invisível e polegar fino */
+.vim-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-overlay) transparent;
+}
+
+.vim-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.vim-scrollbar::-webkit-scrollbar-track,
+.vim-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.vim-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+
+.vim-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-overlay);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+
+.vim-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-accent);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

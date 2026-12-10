@@ -125,7 +125,7 @@ export function Layout(): JSX.Element {
           <div
             ref={scrollRef}
             data-testid="editor-scroll"
-            className="flex-1 overflow-auto"
+            className="flex-1 overflow-auto vim-scrollbar"
             onScroll={updateViewport}
           >
             <div ref={contentRef} className="w-full h-full px-8">
