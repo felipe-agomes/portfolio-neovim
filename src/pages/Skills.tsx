@@ -15,7 +15,11 @@ export function Skills(): JSX.Element {
           <p className="text-fg">{"{"}</p>
 
           {profile.skills.map((group) => (
-            <div key={group.id} className="pl-6 group hover:bg-line transition-colors -mx-8 px-8">
+            <div
+              key={group.id}
+              data-testid={`skill-group-${group.id}`}
+              className="pl-6 group hover:bg-line transition-colors"
+            >
               <span className="text-cyan">"{group.id}"</span>: <span className="text-fg">[</span>
               <div className="pl-6 flex flex-wrap gap-x-4 gap-y-1">
                 {group.items.map((item, index) => (

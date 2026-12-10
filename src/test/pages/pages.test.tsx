@@ -58,6 +58,19 @@ describe("páginas", () => {
     expect(screen.getByRole("heading", { name: /skills/i })).toBeInTheDocument();
   });
 
+  it("Skills mantém a indentação do JSON sem deslocar as chaves", () => {
+    render(<Skills />);
+
+    const group = screen.getByTestId("skill-group-python");
+
+    expect(group).toHaveClass("pl-6");
+    expect(group).not.toHaveClass("-mx-8");
+    expect(group).not.toHaveClass("px-8");
+
+    const items = screen.getByText(/"Python"/).parentElement;
+    expect(items).toHaveClass("pl-6", "flex", "flex-wrap");
+  });
+
   it("Contact renderiza o terminal de contato", () => {
     render(<Contact />);
 
