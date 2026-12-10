@@ -32,3 +32,6 @@ coverage
 
 # dados do currículo (sincronizados do repo privado, não commitados)
 src/data/*.yml
+
+# gravações/demos geradas localmente
+artifacts/
