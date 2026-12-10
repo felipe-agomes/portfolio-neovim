@@ -75,6 +75,13 @@ describe("Layout", () => {
     );
   });
 
+  it("atualiza o título do documento com o arquivo da rota", () => {
+    renderLayout("/skills");
+
+    expect(document.title).toContain("skills.json");
+    expect(document.title).toContain("Felipe de Almeida Gomes");
+  });
+
   it("abre a árvore e destaca about_me ao entrar na raiz", () => {
     renderLayout("/");
 

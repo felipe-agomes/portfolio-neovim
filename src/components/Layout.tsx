@@ -1,7 +1,8 @@
 import type { JSX } from "react";
-import { Suspense, useCallback, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { app } from "../config/app";
+import { env } from "../config/env";
 import { fileTree } from "../config/navigation";
 import { paths } from "../config/paths";
 import { findItemById, findItemByPath } from "../lib/tree";
@@ -21,6 +22,12 @@ export function Layout(): JSX.Element {
 
     return current ? [current] : [];
   });
+
+  useEffect(() => {
+    const fileName = selectedFile?.name ?? "404";
+
+    document.title = `${fileName} — ${env.appTitle}`;
+  }, [selectedFile]);
 
   const addTab = useCallback((file: SidebarItem): void => {
     setTabs((prevTabs) =>

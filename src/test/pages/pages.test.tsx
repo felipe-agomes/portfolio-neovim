@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { About } from "../../pages/About";
 import { Contact } from "../../pages/Contact";
 import { Experience } from "../../pages/Experience";
+import { NotFound } from "../../pages/NotFound";
 import { Projects } from "../../pages/Projects";
 import { Skills } from "../../pages/Skills";
 import { profile } from "../../lib/profile";
@@ -75,5 +76,16 @@ describe("páginas", () => {
     render(<Contact />);
 
     expect(screen.getByRole("heading", { name: /contact/i })).toBeInTheDocument();
+  });
+
+  it("NotFound mostra o erro e o atalho para about_me", () => {
+    render(
+      <MemoryRouter>
+        <NotFound />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/E484/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /about_me\.md/ })).toHaveAttribute("href", "/");
   });
 });

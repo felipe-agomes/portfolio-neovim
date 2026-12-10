@@ -2,6 +2,7 @@ import { lazy } from "react";
 import type { ComponentType } from "react";
 import { createBrowserRouter } from "react-router";
 import { Layout } from "./components/Layout";
+import { RouteError } from "./components/RouteError";
 import { paths } from "./config/paths";
 
 interface PageModule {
@@ -32,11 +33,16 @@ const Contact = lazy(async (): Promise<PageModule> => ({
   default: (await import("./pages/Contact")).Contact,
 }));
 
+const NotFound = lazy(async (): Promise<PageModule> => ({
+  default: (await import("./pages/NotFound")).NotFound,
+}));
+
 export const router = createBrowserRouter(
   [
     {
       path: "/",
       Component: Layout,
+      ErrorBoundary: RouteError,
       children: [
         { index: true, Component: About },
         { path: paths.experience, Component: Experience },
@@ -44,6 +50,7 @@ export const router = createBrowserRouter(
         { path: `${paths.projects}/:projectId`, Component: ProjectDetail },
         { path: paths.skills, Component: Skills },
         { path: paths.contact, Component: Contact },
+        { path: "*", Component: NotFound },
       ],
     },
   ],

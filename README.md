@@ -90,6 +90,7 @@ build funciona sem `.env`:
 | `VITE_APP_TITLE`       | Título da página e OG title                          |
 | `VITE_APP_DESCRIPTION` | Descrição e OG description                           |
 | `VITE_APP_VERSION`     | Versão exibida no About                              |
+| `VITE_APP_URL`         | URL canônica/OG (padrão: GitHub Pages do projeto)    |
 | `VITE_BASE_PATH`       | Base do build (GitHub Pages)                         |
 | `VITE_PAGE_SIZE`       | Itens por página em Projects                         |
 | `VITE_GIT_BRANCH`      | Branch exibida na statusline                         |
