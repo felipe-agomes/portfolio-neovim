@@ -105,38 +105,19 @@ describe("Layout", () => {
 
     expect(screen.getByTestId("status-percent")).toHaveTextContent("50%");
     expect(screen.getByText("Ln 11, Col 1")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /na linha 11$/ })).toHaveClass("bg-line/50");
   });
 
-  it("marca e desmarca breakpoint com a tecla b", () => {
+  it("marca e desmarca breakpoint com hover e a tecla b", () => {
     renderLayout();
 
-    const lineOne = (): HTMLElement => screen.getByRole("button", { name: /na linha 1$/ });
+    const lineTwo = screen.getByRole("button", { name: /na linha 2$/ });
+
+    fireEvent.mouseEnter(lineTwo);
+    fireEvent.keyDown(window, { key: "b" });
+    expect(lineTwo).toHaveAttribute("aria-pressed", "true");
 
     fireEvent.keyDown(window, { key: "b" });
-    expect(lineOne()).toHaveAttribute("aria-pressed", "true");
-
-    fireEvent.keyDown(window, { key: "b" });
-    expect(lineOne()).toHaveAttribute("aria-pressed", "false");
-  });
-
-  it("ignora a tecla b dentro de um campo de texto", async () => {
-    const user = userEvent.setup();
-
-    renderLayout();
-
-    const input = document.createElement("input");
-
-    document.body.append(input);
-    await user.click(input);
-    fireEvent.keyDown(input, { key: "b" });
-
-    expect(screen.getByRole("button", { name: /na linha 1$/ })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-
-    input.remove();
+    expect(lineTwo).toHaveAttribute("aria-pressed", "false");
   });
 
   it("mantém breakpoints por arquivo ao navegar", async () => {
@@ -144,23 +125,17 @@ describe("Layout", () => {
 
     renderLayout("/skills");
 
+    const lineOne = (): HTMLElement => screen.getByRole("button", { name: /na linha 1$/ });
+
+    fireEvent.mouseEnter(lineOne());
     fireEvent.keyDown(window, { key: "b" });
-    expect(screen.getByRole("button", { name: /na linha 1$/ })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    expect(lineOne()).toHaveAttribute("aria-pressed", "true");
 
     await user.click(screen.getByRole("button", { name: /^experience\.md$/ }));
-    expect(screen.getByRole("button", { name: /na linha 1$/ })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
+    expect(lineOne()).toHaveAttribute("aria-pressed", "false");
 
     await user.click(screen.getByRole("button", { name: /^skills\.json$/ }));
-    expect(screen.getByRole("button", { name: /na linha 1$/ })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    expect(lineOne()).toHaveAttribute("aria-pressed", "true");
   });
 
   it("atualiza o título do documento com o arquivo da rota", () => {

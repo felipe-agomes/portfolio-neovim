@@ -7,7 +7,6 @@ import { fileTree } from "../config/navigation";
 import { paths } from "../config/paths";
 import { findItemById, findItemByPath, findItemTrail } from "../lib/tree";
 import { useBreakpoints } from "../lib/useBreakpoints";
-import { isEditableElement } from "../lib/useEditorMode";
 import type { EditorItem, SidebarItem } from "../types/ui";
 import { LineNumbers } from "./LineNumbers";
 import { Sidebar } from "./Sidebar";
@@ -73,26 +72,6 @@ export function Layout(): JSX.Element {
     ? [app.projectPath, ...trail.slice(1)].join("/")
     : location.pathname;
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent): void => {
-      if (
-        event.key.toLowerCase() !== "b" ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey ||
-        isEditableElement(event.target as Element | null)
-      ) {
-        return;
-      }
-
-      toggleBreakpoint(viewport.line);
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggleBreakpoint, viewport.line]);
-
   const addTab = useCallback((file: SidebarItem): void => {
     setTabs((prevTabs) =>
       prevTabs.some((tab) => tab.id === file.id) ? prevTabs : [...prevTabs, file],
@@ -141,7 +120,6 @@ export function Layout(): JSX.Element {
           <LineNumbers
             count={app.editorLineCount}
             active={breakpoints}
-            currentLine={viewport.line}
             onToggle={toggleBreakpoint}
           />
 
