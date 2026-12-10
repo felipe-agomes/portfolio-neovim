@@ -6,7 +6,7 @@ const COMMAND_TIMEOUT = 2_000;
 
 const EDITABLE_TAGS = ["INPUT", "TEXTAREA", "SELECT"];
 
-function isEditable(element: Element | null): boolean {
+export function isEditableElement(element: Element | null): boolean {
   return (
     element instanceof HTMLElement &&
     (element.isContentEditable || EDITABLE_TAGS.includes(element.tagName))
@@ -14,7 +14,7 @@ function isEditable(element: Element | null): boolean {
 }
 
 function normalOrInsert(): EditorMode {
-  return isEditable(document.activeElement) ? "INSERT" : "NORMAL";
+  return isEditableElement(document.activeElement) ? "INSERT" : "NORMAL";
 }
 
 function normalOrVisual(): EditorMode {
@@ -56,7 +56,7 @@ export function useEditorMode(): EditorMode {
         return;
       }
 
-      if (event.key === ":" && !isEditable(event.target as Element | null)) {
+      if (event.key === ":" && !isEditableElement(event.target as Element | null)) {
         clearCommandTimer();
         setMode("COMMAND");
         commandTimer.current = window.setTimeout(() => {
