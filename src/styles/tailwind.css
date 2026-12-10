@@ -84,3 +84,26 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Entrada da cmdline flutuante */
+@keyframes cmdline-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cmdline-enter {
+  animation: cmdline-in 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmdline-enter {
+    animation: none;
+  }
+}

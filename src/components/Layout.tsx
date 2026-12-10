@@ -8,7 +8,9 @@ import { paths } from "../config/paths";
 import { findItemById, findItemByPath, findItemTrail } from "../lib/tree";
 import { readTabIds, writeTabIds } from "../lib/tabStorage";
 import { useBreakpoints } from "../lib/useBreakpoints";
+import { isEditableElement } from "../lib/useEditorMode";
 import type { EditorItem, SidebarItem } from "../types/ui";
+import { Cmdline } from "./Cmdline";
 import { LineNumbers } from "./LineNumbers";
 import { Sidebar } from "./Sidebar";
 import { Statusline } from "./Statusline";
@@ -33,7 +35,12 @@ export function Layout(): JSX.Element {
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState({ percent: 100, line: 1 });
-  const { active: breakpoints, toggle: toggleBreakpoint } = useBreakpoints(location.pathname);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const {
+    active: breakpoints,
+    toggle: toggleBreakpoint,
+    clear: clearBreakpoints,
+  } = useBreakpoints(location.pathname);
 
   useEffect(() => {
     const fileName = selectedFile?.name ?? "404";
@@ -44,6 +51,25 @@ export function Layout(): JSX.Element {
   useEffect(() => {
     writeTabIds(tabs.map((tab) => tab.id));
   }, [tabs]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key !== ":" || event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+
+      if (isEditableElement(event.target as Element | null)) {
+        return;
+      }
+
+      event.preventDefault();
+      setCommandOpen(true);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const updateViewport = useCallback((): void => {
     const element = scrollRef.current;
@@ -114,6 +140,19 @@ export function Layout(): JSX.Element {
     }
   };
 
+  const handleCloseCurrent = (): void => {
+    if (selectedFile) {
+      handleCloseClick(selectedFile);
+    }
+  };
+
+  const handleCloseAll = (): void => {
+    const about = findItemById(fileTree, "about");
+
+    setTabs(about ? [about] : []);
+    void navigate(paths.about);
+  };
+
   return (
     <div className="flex flex-col h-screen w-full bg-surface text-fg font-mono select-none relative overflow-hidden">
       <Tabline
@@ -149,7 +188,22 @@ export function Layout(): JSX.Element {
           </div>
         </main>
       </div>
-      <Statusline item={selectedFile} path={displayPath} viewport={viewport} />
+      <Statusline
+        item={selectedFile}
+        path={displayPath}
+        viewport={viewport}
+        modeOverride={commandOpen ? "COMMAND" : undefined}
+      />
+
+      {commandOpen && (
+        <Cmdline
+          onClose={() => setCommandOpen(false)}
+          openFile={handleFileClick}
+          closeTab={handleCloseCurrent}
+          closeAll={handleCloseAll}
+          clearBreakpoints={clearBreakpoints}
+        />
+      )}
     </div>
   );
 }

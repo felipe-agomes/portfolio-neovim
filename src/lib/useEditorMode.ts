@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export type EditorMode = "NORMAL" | "INSERT" | "VISUAL" | "COMMAND";
-
-const COMMAND_TIMEOUT = 2_000;
 
 const EDITABLE_TAGS = ["INPUT", "TEXTAREA", "SELECT"];
 
@@ -23,58 +21,35 @@ function normalOrVisual(): EditorMode {
   return selection.length > 0 ? "VISUAL" : normalOrInsert();
 }
 
-/** Simula o modo do editor conforme foco em campos, seleção de texto e `:`. */
+/** Simula o modo do editor conforme foco em campos e seleção de texto. */
 export function useEditorMode(): EditorMode {
   const [mode, setMode] = useState<EditorMode>("NORMAL");
-  const commandTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    const clearCommandTimer = (): void => {
-      if (commandTimer.current !== undefined) {
-        window.clearTimeout(commandTimer.current);
-        commandTimer.current = undefined;
-      }
+    const handleFocusIn = (event: FocusEvent): void => {
+      setMode(isEditableElement(event.target as Element | null) ? "INSERT" : "NORMAL");
     };
 
-    const syncFocus = (): void => {
-      clearCommandTimer();
-      setMode(normalOrInsert());
+    const handleFocusOut = (event: FocusEvent): void => {
+      setMode(isEditableElement(event.relatedTarget as Element | null) ? "INSERT" : "NORMAL");
     };
 
-    const syncSelection = (): void => {
-      if (commandTimer.current !== undefined) {
-        return;
-      }
-
-      setMode(normalOrVisual());
-    };
+    const syncSelection = (): void => setMode(normalOrVisual());
 
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === "Escape") {
-        clearCommandTimer();
         setMode(normalOrVisual());
-        return;
-      }
-
-      if (event.key === ":" && !isEditableElement(event.target as Element | null)) {
-        clearCommandTimer();
-        setMode("COMMAND");
-        commandTimer.current = window.setTimeout(() => {
-          setMode(normalOrVisual());
-          commandTimer.current = undefined;
-        }, COMMAND_TIMEOUT);
       }
     };
 
-    document.addEventListener("focusin", syncFocus);
-    document.addEventListener("focusout", syncFocus);
+    document.addEventListener("focusin", handleFocusIn);
+    document.addEventListener("focusout", handleFocusOut);
     document.addEventListener("selectionchange", syncSelection);
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      clearCommandTimer();
-      document.removeEventListener("focusin", syncFocus);
-      document.removeEventListener("focusout", syncFocus);
+      document.removeEventListener("focusin", handleFocusIn);
+      document.removeEventListener("focusout", handleFocusOut);
       document.removeEventListener("selectionchange", syncSelection);
       document.removeEventListener("keydown", handleKeyDown);
     };

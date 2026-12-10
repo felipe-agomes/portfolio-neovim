@@ -18,6 +18,7 @@ interface StatuslineProps {
   item?: EditorItem;
   path?: string;
   viewport?: Viewport;
+  modeOverride?: EditorMode;
 }
 
 const MODE_STYLES: Record<EditorMode, string> = {
@@ -27,10 +28,11 @@ const MODE_STYLES: Record<EditorMode, string> = {
   COMMAND: "bg-orange text-deep",
 };
 
-export function Statusline({ item, path, viewport }: StatuslineProps): JSX.Element {
+export function Statusline({ item, path, viewport, modeOverride }: StatuslineProps): JSX.Element {
   const ext = item?.name.match(/\.([^.]+)$/)?.[1]?.toLowerCase();
   const filetype = app.filetypes[ext ?? ""] ?? app.statusline.defaultFiletype;
-  const mode = useEditorMode();
+  const detectedMode = useEditorMode();
+  const mode = modeOverride ?? detectedMode;
   const [copied, setCopied] = useState(false);
 
   const currentTime = useClock();

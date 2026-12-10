@@ -7,6 +7,7 @@ type BreakpointMap = Record<string, number[]>;
 interface UseBreakpointsResult {
   active: ReadonlySet<number>;
   toggle: (line: number) => void;
+  clear: () => void;
 }
 
 function readStored(): BreakpointMap {
@@ -61,5 +62,9 @@ export function useBreakpoints(pathname: string): UseBreakpointsResult {
 
   const active = useMemo(() => new Set(breakpoints[pathname] ?? []), [breakpoints, pathname]);
 
-  return { active, toggle };
+  const clear = useCallback((): void => {
+    setBreakpoints((current) => ({ ...current, [pathname]: [] }));
+  }, [pathname]);
+
+  return { active, toggle, clear };
 }

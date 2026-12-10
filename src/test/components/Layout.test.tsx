@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { RenderResult } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -184,6 +184,41 @@ describe("Layout", () => {
 
     await user.click(screen.getByRole("button", { name: /^skills\.json$/ }));
     expect(lineOne()).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("abre o cmdline com : e navega com :e", async () => {
+    const user = userEvent.setup();
+
+    renderLayout();
+
+    fireEvent.keyDown(window, { key: ":" });
+
+    const input = await screen.findByLabelText(/linha de comando/i);
+
+    expect(screen.getByTestId("status-mode")).toHaveTextContent("COMMAND");
+
+    await user.type(input, "e skills{Enter}");
+
+    expect(await screen.findByText("skills")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /skills.json/ })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/linha de comando/i)).not.toBeInTheDocument();
+  });
+
+  it("fecha o cmdline com Escape", async () => {
+    const user = userEvent.setup();
+
+    renderLayout();
+
+    fireEvent.keyDown(window, { key: ":" });
+    const input = await screen.findByLabelText(/linha de comando/i);
+
+    await user.click(input);
+    await user.keyboard("{Escape}");
+
+    await waitFor(() =>
+      expect(screen.queryByLabelText(/linha de comando/i)).not.toBeInTheDocument(),
+    );
+    expect(screen.getByTestId("status-mode")).toHaveTextContent("NORMAL");
   });
 
   it("atualiza o título do documento com o arquivo da rota", () => {

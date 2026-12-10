@@ -41,4 +41,21 @@ describe("useBreakpoints", () => {
 
     expect(second.result.current.active.has(7)).toBe(true);
   });
+
+  it("limpa apenas os breakpoints do arquivo atual", () => {
+    const { result, rerender } = renderHook(({ path }) => useBreakpoints(path), {
+      initialProps: { path: "/skills" },
+    });
+
+    act(() => result.current.toggle(2));
+    rerender({ path: "/experience" });
+    act(() => result.current.toggle(4));
+
+    rerender({ path: "/skills" });
+    act(() => result.current.clear());
+    expect(result.current.active.size).toBe(0);
+
+    rerender({ path: "/experience" });
+    expect(result.current.active.has(4)).toBe(true);
+  });
 });

@@ -84,7 +84,7 @@ describe("Statusline", () => {
     vi.unstubAllGlobals();
   });
 
-  it("muda o modo conforme o foco e o comando", async () => {
+  it("muda o modo conforme o foco", async () => {
     const user = userEvent.setup();
 
     render(
@@ -97,11 +97,14 @@ describe("Statusline", () => {
     await user.click(screen.getByRole("textbox", { name: "campo" }));
     expect(screen.getByTestId("status-mode")).toHaveTextContent("INSERT");
 
-    fireEvent.keyDown(document, { key: ":" });
-    expect(screen.getByTestId("status-mode")).toHaveTextContent("COMMAND");
-
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.getByTestId("status-mode")).toHaveTextContent("INSERT");
+  });
+
+  it("usa o modo forçado quando o cmdline está aberto", () => {
+    render(<Statusline modeOverride="COMMAND" />);
+
+    expect(screen.getByTestId("status-mode")).toHaveTextContent("COMMAND");
   });
 
   it("entra em VISUAL quando há texto selecionado", () => {
