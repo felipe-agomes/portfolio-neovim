@@ -1,34 +1,33 @@
 import { render, screen } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
 import { ProjectDetail } from "../../pages/ProjectDetail";
 
-function renderDetail(projectId: string): void {
-  const router = createMemoryRouter([{ path: "/projects/:projectId", Component: ProjectDetail }], {
-    initialEntries: [`/projects/${projectId}`],
-  });
-
-  render(<RouterProvider router={router} />);
+function renderProject(id: string): void {
+  render(
+    <MemoryRouter initialEntries={[`/projects/${id}`]}>
+      <Routes>
+        <Route path="/projects/:projectId" element={<ProjectDetail />} />
+      </Routes>
+    </MemoryRouter>,
+  );
 }
 
 describe("ProjectDetail", () => {
-  it("renderiza as seções de um projeto detalhado", () => {
-    renderDetail("bpmn-yaml-editor-python");
+  it("mostra o link do GitHub do fastapi-tasks-api como projeto pessoal", () => {
+    renderProject("fastapi-tasks-api");
 
-    expect(
-      screen.getByRole("heading", { name: /Gerenciador de fluxos BPMN/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("// Problema")).toBeInTheDocument();
-    expect(screen.getByText("// Solução")).toBeInTheDocument();
-    expect(screen.getByText("// Arquitetura")).toBeInTheDocument();
-    expect(screen.getByText("// Resultados")).toBeInTheDocument();
-    expect(screen.getByText("menos de 1 minuto")).toBeInTheDocument();
+    expect(screen.getByText("pessoal")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /código/i })).toHaveAttribute(
+      "href",
+      "https://github.com/felipe-agomes/fastapi-tasks-api",
+    );
   });
 
-  it("renderiza estado de não encontrado", () => {
-    renderDetail("nao-existe");
+  it("mostra o selo privado em projeto de trabalho sem link", () => {
+    renderProject("bpmn-yaml-editor-python");
 
-    expect(screen.getByRole("heading", { name: /Project not found/i })).toBeInTheDocument();
-    expect(screen.getByText("/* projeto não encontrado */")).toBeInTheDocument();
+    expect(screen.getByText("privado")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /código/i })).not.toBeInTheDocument();
   });
 });

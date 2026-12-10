@@ -41,4 +41,33 @@ describe("ProjectCard", () => {
 
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
+
+  it("renderiza o link do repositório", () => {
+    renderCard({
+      links: [
+        {
+          id: "fastapi-tasks-api-repo",
+          label: "Código",
+          url: "https://github.com/felipe-agomes/fastapi-tasks-api",
+        },
+      ],
+    });
+
+    expect(screen.getByRole("link", { name: /código/i })).toHaveAttribute(
+      "href",
+      "https://github.com/felipe-agomes/fastapi-tasks-api",
+    );
+  });
+
+  it("mostra o selo privado em projeto de trabalho sem links", () => {
+    renderCard({ kind: "work" });
+
+    expect(screen.getByText("privado")).toBeInTheDocument();
+  });
+
+  it("não mostra o selo em projeto pessoal sem links", () => {
+    renderCard({ kind: "personal" });
+
+    expect(screen.queryByText("privado")).not.toBeInTheDocument();
+  });
 });

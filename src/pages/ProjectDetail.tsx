@@ -2,6 +2,7 @@ import type { JSX } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { PrivateRepoBadge } from "../components/PrivateRepoBadge";
 import { app } from "../config/app";
 import { PROJECT_KIND_LABELS } from "../config/projectKind";
 import { profile } from "../lib/profile";
@@ -32,6 +33,9 @@ export function ProjectDetail(): JSX.Element {
       </div>
     );
   }
+
+  const hasLinks = Boolean(project.links && project.links.length > 0);
+  const isPrivate = project.kind === "work" && !hasLinks;
 
   return (
     <div className="space-y-8 max-w-3xl mx-auto">
@@ -67,6 +71,8 @@ export function ProjectDetail(): JSX.Element {
             })}
           </span>
         )}
+
+        {isPrivate && <PrivateRepoBadge />}
       </div>
 
       <p className="text-fg leading-relaxed">{project.summary}</p>
