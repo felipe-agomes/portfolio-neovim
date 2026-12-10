@@ -41,6 +41,8 @@ export function LineNumbers({ count, active, onToggle }: LineNumbersProps): JSX.
     >
       {lines.map((line) => {
         const marked = active.has(line);
+        const label =
+          hoveredLine === null || line === hoveredLine ? line : Math.abs(line - hoveredLine);
 
         return (
           <button
@@ -63,7 +65,7 @@ export function LineNumbers({ count, active, onToggle }: LineNumbersProps): JSX.
                   : "scale-50 border border-overlay opacity-0 group-hover:scale-100 group-hover:opacity-100"
               }`}
             />
-            {line}
+            {label}
           </button>
         );
       })}

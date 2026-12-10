@@ -46,6 +46,37 @@ describe("LineNumbers", () => {
     }
   });
 
+  it("mostra números absolutos sem hover", () => {
+    renderLines(3);
+
+    expect(screen.getByRole("button", { name: /na linha 1$/ })).toHaveTextContent(/^1$/);
+    expect(screen.getByRole("button", { name: /na linha 2$/ })).toHaveTextContent(/^2$/);
+    expect(screen.getByRole("button", { name: /na linha 3$/ })).toHaveTextContent(/^3$/);
+  });
+
+  it("mostra números relativos durante o hover", () => {
+    renderLines(3);
+
+    fireEvent.mouseEnter(screen.getByRole("button", { name: /na linha 3$/ }));
+
+    expect(screen.getByRole("button", { name: /na linha 1$/ })).toHaveTextContent(/^2$/);
+    expect(screen.getByRole("button", { name: /na linha 2$/ })).toHaveTextContent(/^1$/);
+    expect(screen.getByRole("button", { name: /na linha 3$/ })).toHaveTextContent(/^3$/);
+  });
+
+  it("restaura os números absolutos ao sair da gutter", () => {
+    renderLines(3);
+
+    const lineThree = screen.getByRole("button", { name: /na linha 3$/ });
+
+    fireEvent.mouseEnter(lineThree);
+    fireEvent.mouseLeave(lineThree.parentElement!);
+
+    expect(screen.getByRole("button", { name: /na linha 1$/ })).toHaveTextContent(/^1$/);
+    expect(screen.getByRole("button", { name: /na linha 2$/ })).toHaveTextContent(/^2$/);
+    expect(screen.getByRole("button", { name: /na linha 3$/ })).toHaveTextContent(/^3$/);
+  });
+
   it("alterna com a tecla b a linha sob o mouse", () => {
     const onToggle = vi.fn();
 
