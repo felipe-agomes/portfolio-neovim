@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findItemById, findItemByPath, treeContainsId } from "../../lib/tree";
+import { findItemById, findItemByPath, findItemTrail, treeContainsId } from "../../lib/tree";
 import type { SidebarItem } from "../../types/ui";
 
 const tree: SidebarItem = {
@@ -26,6 +26,13 @@ describe("tree", () => {
     expect(findItemByPath(tree, "/projects")?.id).toBe("resume");
     expect(findItemById(tree, "nao-existe")).toBeUndefined();
     expect(findItemByPath(tree, "/nao-existe")).toBeUndefined();
+  });
+
+  it("monta a trilha de nomes até o item", () => {
+    expect(findItemTrail(tree, "root")).toEqual(["portfolio"]);
+    expect(findItemTrail(tree, "p1")).toEqual(["portfolio", "projects", "p1.md"]);
+    expect(findItemTrail(tree, "resume")).toEqual(["portfolio", "projects", "RESUME.md"]);
+    expect(findItemTrail(tree, "nao-existe")).toEqual([]);
   });
 
   it("detecta se um diretório contém o id, inclusive em subpastas", () => {

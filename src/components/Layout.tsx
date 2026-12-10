@@ -1,11 +1,11 @@
 import type { JSX } from "react";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { app } from "../config/app";
 import { env } from "../config/env";
 import { fileTree } from "../config/navigation";
 import { paths } from "../config/paths";
-import { findItemById, findItemByPath } from "../lib/tree";
+import { findItemById, findItemByPath, findItemTrail } from "../lib/tree";
 import type { EditorItem, SidebarItem } from "../types/ui";
 import { Sidebar } from "./Sidebar";
 import { Statusline } from "./Statusline";
@@ -22,12 +22,54 @@ export function Layout(): JSX.Element {
 
     return current ? [current] : [];
   });
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [viewport, setViewport] = useState({ percent: 100, line: 1 });
 
   useEffect(() => {
     const fileName = selectedFile?.name ?? "404";
 
     document.title = `${fileName} — ${env.appTitle}`;
   }, [selectedFile]);
+
+  const updateViewport = useCallback((): void => {
+    const element = scrollRef.current;
+
+    if (!element) {
+      return;
+    }
+
+    const maxScroll = element.scrollHeight - element.clientHeight;
+    const percent = maxScroll > 0 ? Math.round((element.scrollTop / maxScroll) * 100) : 100;
+    const line = Math.floor(element.scrollTop / 24) + 1;
+
+    setViewport({ percent, line });
+  }, []);
+
+  useEffect(() => {
+    const element = scrollRef.current;
+
+    if (element) {
+      element.scrollTop = 0;
+    }
+
+    updateViewport();
+
+    const content = contentRef.current;
+    const observer =
+      typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(updateViewport);
+
+    if (content) {
+      observer?.observe(content);
+    }
+
+    return () => observer?.disconnect();
+  }, [location.pathname, updateViewport]);
+
+  const trail = selectedFile ? findItemTrail(fileTree, selectedFile.id) : [];
+  const displayPath = selectedFile
+    ? [app.projectPath, ...trail.slice(1)].join("/")
+    : location.pathname;
 
   const addTab = useCallback((file: SidebarItem): void => {
     setTabs((prevTabs) =>
@@ -80,8 +122,13 @@ export function Layout(): JSX.Element {
             ))}
           </div>
 
-          <div className="flex-1 overflow-auto">
-            <div className="w-full h-full px-8">
+          <div
+            ref={scrollRef}
+            data-testid="editor-scroll"
+            className="flex-1 overflow-auto"
+            onScroll={updateViewport}
+          >
+            <div ref={contentRef} className="w-full h-full px-8">
               <Suspense fallback={<p className="p-8 text-muted">Carregando...</p>}>
                 <Outlet />
               </Suspense>
@@ -89,7 +136,7 @@ export function Layout(): JSX.Element {
           </div>
         </main>
       </div>
-      <Statusline item={selectedFile} />
+      <Statusline item={selectedFile} path={displayPath} viewport={viewport} />
     </div>
   );
 }

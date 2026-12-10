@@ -13,11 +13,17 @@ export const app = {
     socials: "Socials",
   },
   statusline: {
-    mode: "NORMAL",
     shell: "neovim",
     encoding: "UTF-8",
-    zoom: "100% ☰",
     defaultFiletype: "projeto",
+    diagnostics: {
+      errors: 0,
+      warnings: 0,
+    },
+  },
+  links: {
+    repo: "https://github.com/felipe-agomes/portfolio-neovim",
+    neovim: "https://neovim.io",
   },
   filetypes,
 };

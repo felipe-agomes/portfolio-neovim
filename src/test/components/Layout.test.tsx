@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import type { RenderResult } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -73,6 +73,27 @@ describe("Layout", () => {
       "aria-selected",
       "true",
     );
+  });
+
+  it("mostra o caminho completo do arquivo na statusline", () => {
+    renderLayout("/skills");
+
+    expect(screen.getByText("~/portfolio/skills.json")).toBeInTheDocument();
+  });
+
+  it("atualiza o percentual da statusline conforme o scroll", () => {
+    renderLayout();
+
+    const scroller = screen.getByTestId("editor-scroll");
+
+    Object.defineProperty(scroller, "scrollHeight", { value: 1_000, configurable: true });
+    Object.defineProperty(scroller, "clientHeight", { value: 500, configurable: true });
+    scroller.scrollTop = 250;
+
+    fireEvent.scroll(scroller);
+
+    expect(screen.getByTestId("status-percent")).toHaveTextContent("50%");
+    expect(screen.getByText("Ln 11, Col 1")).toBeInTheDocument();
   });
 
   it("atualiza o título do documento com o arquivo da rota", () => {
