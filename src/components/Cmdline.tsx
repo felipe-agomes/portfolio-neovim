@@ -142,7 +142,7 @@ export function Cmdline({
         aria-hidden="true"
       />
 
-      <div className="fixed inset-x-0 bottom-8 z-50 flex justify-center px-4 pointer-events-none">
+      <div className="fixed inset-x-0 top-10 z-50 flex justify-center px-4 pointer-events-none">
         <div
           role="dialog"
           aria-modal="true"
@@ -153,7 +153,7 @@ export function Cmdline({
             <ul
               role="listbox"
               aria-label="Sugestões"
-              className="absolute bottom-full mb-2 w-full overflow-hidden rounded-lg border border-line bg-panel shadow-2xl"
+              className="absolute top-full mt-2 w-full overflow-hidden rounded-lg border border-line bg-panel shadow-2xl"
             >
               {suggestions.map((suggestion, index) => (
                 <li key={suggestion.value} role="option" aria-selected={index === selected}>
